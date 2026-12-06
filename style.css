@@ -1,0 +1,174 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Inter", system-ui, sans-serif;
+    background: #fff;
+    color: #111214;
+}
+
+.eventList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 390px), 1fr));
+    gap: 20px;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+event-card {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 22px;
+    background: #f5f6f8;
+    border-radius: 16px;
+}
+
+.eventCard__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.eventCard__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 16px;
+}
+
+/* main.js gắn trạng thái vào class của chấm: eventCard__statusDot--xxx */
+[class^="eventCard__statusDot--"] {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+/* Nền của pill chọn theo chấm nằm bên trong */
+.eventCard__status:has(.eventCard__statusDot--ongoing) {
+    background: #111214;
+    color: #fff;
+}
+
+.eventCard__statusDot--ongoing {
+    background: #4ade80;
+}
+
+.eventCard__status:has(.eventCard__statusDot--upcoming) {
+    background: #e4e7ec;
+    color: #111214;
+}
+
+.eventCard__statusDot--upcoming {
+    background: #f59e0b;
+}
+
+.eventCard__status:has(.eventCard__statusDot--ended),
+.eventCard__status:has(.eventCard__statusDot--default) {
+    background: #e9eaed;
+    color: #6b6f77;
+}
+
+.eventCard__statusDot--ended,
+.eventCard__statusDot--default {
+    background: #9ca0a8;
+}
+
+.eventCard__classify {
+    font-size: 14px;
+    color: #5f636b;
+}
+
+.eventCard__title {
+    margin-top: 14px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 24px;
+}
+
+.eventCard__desc {
+    margin: 14px 0 13px;
+    font-size: 14px;
+    line-height: 22px;
+    color: #5f636b;
+}
+
+.eventCard__hr {
+    margin-top: auto;
+    border: 0;
+    border-top: 1px solid #e1e3e7;
+}
+
+.eventCard__date,
+.eventCard__venue {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 20px;
+    color: #2f3238;
+}
+
+.eventCard__date {
+    margin-top: 12px;
+}
+
+.eventCard__venue {
+    margin-top: 6px;
+}
+
+.eventCard__icon {
+    display: flex;
+    flex-shrink: 0;
+    color: #4b4f57;
+}
+
+.eventCard__icon img {
+    width: 17px;
+    height: 17px;
+}
+
+.eventCard__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.eventCard__organizers {
+    font-size: 13px;
+    color: #5f636b;
+}
+
+.eventCard__detail {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    color: #111214;
+    text-decoration: none;
+}
+
+.eventCard__detail img {
+    width: 15px;
+    height: 15px;
+    transition: transform 0.2s;
+}
+
+.eventCard__detail:hover img {
+    transform: translateX(3px);
+}

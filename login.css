@@ -1,0 +1,381 @@
+body {
+    background: #111214;
+    color: #fff;
+}
+
+.login {
+    display: grid;
+    grid-template-columns: 680fr 760fr;
+    min-height: 100vh;
+}
+
+/* ===== Cột trái ===== */
+.login__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 48px 64px;
+    background: #17181b;
+    border-right: 1px solid #2a2c30;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand__logo {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #f5f6f8;
+}
+
+.brand__logo img {
+    width: 20px;
+    height: 20px;
+}
+
+.brand__name {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 24px;
+}
+
+.brand__tagline {
+    font-size: 12px;
+    line-height: 16px;
+    color: #8b8e96;
+}
+
+.hero {
+    width: 100%;
+    max-width: 552px;
+    margin: auto 0;
+}
+
+.hero__title {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 48px;
+}
+
+.hero__desc {
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 24px;
+    color: #8b8e96;
+}
+
+.hero__events {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 68px;
+}
+
+.login__copyright {
+    font-size: 12px;
+    color: #62656d;
+}
+
+/* ===== event-card trong trang đăng nhập ===== */
+.hero__events event-card {
+    color: #111214;
+}
+
+.hero__events .eventCard__status:has(.eventCard__statusDot--upcoming) {
+    background: #111214;
+    color: #fff;
+}
+
+.hero__events .eventCard__statusDot--upcoming {
+    background: #9ca0a8;
+}
+
+/* ===== Dạng gọn: chỉ khi role="sighin-overview" ===== */
+.hero__events event-card[role="sighin-overview"] {
+    padding: 18px 20px;
+    border-radius: 14px;
+}
+
+.hero__events event-card[role="sighin-overview"] .eventCard__oranizationInfo {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 18px;
+}
+
+.hero__events event-card[role="sighin-overview"] .eventCard__status {
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 15px;
+}
+
+.hero__events event-card[role="sighin-overview"] [class^="eventCard__statusDot--"] {
+    width: 6px;
+    height: 6px;
+}
+
+.hero__events event-card[role="sighin-overview"] .eventCard__classify {
+    font-size: 12px;
+}
+
+.hero__events event-card[role="sighin-overview"] .eventCard__title {
+    margin-top: 11px;
+    font-size: 17px;
+}
+
+.hero__events event-card[role="sighin-overview"] .eventCard__date,
+.hero__events event-card[role="sighin-overview"] .eventCard__venue {
+    margin-top: 8px;
+    gap: 6px;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.hero__events event-card[role="sighin-overview"] .eventCard__icon img {
+    width: 14px;
+    height: 14px;
+}
+
+.hero__events event-card[role="sighin-overview"] .eventCard__desc,
+.hero__events event-card[role="sighin-overview"] .eventCard__hr,
+.hero__events event-card[role="sighin-overview"] .eventCard__footer {
+    display: none;
+}
+
+
+.login__panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 48px 24px;
+}
+
+.form {
+    width: 100%;
+    max-width: 380px;
+}
+
+.form__title {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 36px;
+}
+
+.form__subtitle {
+    margin: 6px 0 20px;
+    font-size: 14px;
+    line-height: 20px;
+    color: #8b8e96;
+}
+
+.form__label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    color: #8b8e96;
+}
+.login__alert{
+    display: none;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    color: #ff8b8b;
+}
+.field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 45px;
+    padding: 0 15px;
+    background: #1e1f23;
+    border: 1px solid #2e3035;
+    border-radius: 10px;
+}
+
+.field + .form__label {
+    margin-top: 22px;
+}
+
+.field:focus-within {
+    border-color: #8b8e96;
+}
+
+.field__icon {
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+}
+
+.field__input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    color: #fff;
+}
+
+.field__input::placeholder {
+    color: #6b6e76;
+}
+
+.field__toggle {
+    display: grid;
+    place-items: center;
+    min-width: 17px;
+    height: 24px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.form__options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 22px 0;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.form__remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.form__remember input {
+    width: 18px;
+    height: 18px;
+    accent-color: #f5f6f8;
+}
+
+.form__link {
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+}
+
+.form__link:hover {
+    text-decoration: underline;
+}
+
+.button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.button--primary {
+    height: 45px;
+    border: 0;
+    background: #f5f6f8;
+    color: #111214;
+}
+
+.button--primary img {
+    width: 15px;
+    height: 15px;
+}
+
+.button--primary:hover {
+    background: #dfe1e5;
+}
+
+.button--google {
+    height: 50px;
+    border: 1px solid #3a3c42;
+    background: transparent;
+    color: #fff;
+}
+
+.button--google:hover {
+    background: #1e1f23;
+}
+
+.button__google {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    color: #111214;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form__divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 21px 0;
+    font-size: 12px;
+    color: #6b6e76;
+}
+
+.form__divider::before,
+.form__divider::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid #2a2c30;
+}
+
+.form__signup {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 13px;
+    color: #8b8e96;
+}
+
+@media (max-width: 960px) {
+    .login {
+        grid-template-columns: 1fr;
+    }
+
+    .login__panel {
+        order: -1;
+    }
+
+    .login__intro {
+        padding: 32px 24px;
+        border-right: 0;
+        border-top: 1px solid #2a2c30;
+    }
+
+    .hero__title {
+        font-size: 28px;
+        line-height: 36px;
+    }
+
+    .hero__title br {
+        display: none;
+    }
+
+    .hero__events {
+        margin-top: 32px;
+    }
+}
