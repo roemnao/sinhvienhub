@@ -16,7 +16,7 @@ customElements.define("event-card", class extends HTMLElement {
         };
 
         for (const key in card) {
-            card[key] = this.getAttribute(key) ?? card[key];
+            card[key] = this.getAttribute(key) || card[key];
         }
         if(card.status == "upcoming"){
             status.modifier = "upcoming";

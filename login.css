@@ -9,7 +9,6 @@ body {
     min-height: 100vh;
 }
 
-/* ===== Cột trái ===== */
 .login__intro {
     display: flex;
     flex-direction: column;
@@ -82,7 +81,6 @@ body {
     color: #62656d;
 }
 
-/* ===== event-card trong trang đăng nhập ===== */
 .hero__events event-card {
     color: #111214;
 }
@@ -96,7 +94,6 @@ body {
     background: #9ca0a8;
 }
 
-/* ===== Dạng gọn: chỉ khi role="sighin-overview" ===== */
 .hero__events event-card[role="sighin-overview"] {
     padding: 18px 20px;
     border-radius: 14px;

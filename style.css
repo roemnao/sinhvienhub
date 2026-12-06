@@ -7,7 +7,7 @@
 }
 
 body {
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: sans-serif;
     background: #fff;
     color: #111214;
 }
@@ -47,14 +47,12 @@ event-card {
     line-height: 16px;
 }
 
-/* main.js gắn trạng thái vào class của chấm: eventCard__statusDot--xxx */
-[class^="eventCard__statusDot--"] {
+[class^="eventCard__statusDot"] {
     width: 7px;
     height: 7px;
     border-radius: 50%;
 }
 
-/* Nền của pill chọn theo chấm nằm bên trong */
 .eventCard__status:has(.eventCard__statusDot--ongoing) {
     background: #111214;
     color: #fff;
@@ -152,7 +150,7 @@ event-card {
 }
 
 .eventCard__detail {
-    display: inline-flex;
+    display: flex;
     flex-shrink: 0;
     align-items: center;
     gap: 6px;
