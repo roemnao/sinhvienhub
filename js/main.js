@@ -8,7 +8,6 @@ customElements.define("event-card", class extends HTMLElement {
             date: "Không có ngày",
             venue: "Không có địa điểm",
             organizers: "Không có nhà tổ chức",
-            note: ""
         };
         let statusText = {
             ongoing: "Đang diễn ra",
@@ -22,8 +21,6 @@ customElements.define("event-card", class extends HTMLElement {
 
         let modifier = statusText[card.status] ? card.status : "ended";
         let text = statusText[card.status] || "Không xác định";
-        let note = card.note ? `<p class="eventCard__note">${card.note}</p>` : "";
-
         this.innerHTML = `
             <div class="eventCard__header">
                 <span class="eventCard__status--${modifier}">
@@ -39,7 +36,6 @@ customElements.define("event-card", class extends HTMLElement {
                 <p class="eventCard__meta"><img class="eventCard__icon" src="assets/icons/calender.svg" alt="">${card.date}</p>
                 <p class="eventCard__meta"><img class="eventCard__icon" src="assets/icons/pin.svg" alt="">${card.venue}</p>
             </div>
-            ${note}
             <div class="eventCard__footer">
                 <p class="eventCard__organizers">${card.organizers}</p>
                 <a class="eventCard__detail" href="#">Chi tiết <img class="eventCard__arrow" src="assets/icons/right-arrow.svg" alt=""></a>
@@ -48,8 +44,12 @@ customElements.define("event-card", class extends HTMLElement {
     }
 });
 
+const logout = document.getElementById("logout")
 if (!location.pathname == "/" || location.pathname.endsWith("/index") || location.pathname.endsWith("/index.html")) {
     db.auth.getSession().then(function(result) {
         if (!result.data.session) location.href = "/";
     });
 }
+logout.onclick = await db.auth.signOut();
+
+
