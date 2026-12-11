@@ -47,3 +47,9 @@ customElements.define("event-card", class extends HTMLElement {
         `;
     }
 });
+
+if (!location.pathname == "/" || location.pathname.endsWith("/index") || location.pathname.endsWith("/index.html")) {
+    db.auth.getSession().then(function(result) {
+        if (!result.data.session) location.href = "/";
+    });
+}

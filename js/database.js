@@ -2,6 +2,8 @@ const db = supabase.createClient(
     "https://uqfcdqsrqytejjrbjdan.supabase.co",
     "sb_publishable_vPGi6-cDZ_LBcOb1JcAsgw_JLa7-NzU"
 );
+
+
 async function loadData() {
     const result = await db.from("settings").select("prefs").maybeSingle();
     const row = result.data;
