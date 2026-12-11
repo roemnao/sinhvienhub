@@ -14,7 +14,7 @@ submit.onclick = function() {
 google.onclick = async function() {
     await db.auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo: https://uqfcdqsrqytejjrbjdan.supabase.co/auth/v1/callback},
+        options: { redirectTo: "https://uqfcdqsrqytejjrbjdan.supabase.co/auth/v1/callback" },
     });
 };
 
