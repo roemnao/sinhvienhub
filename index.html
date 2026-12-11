@@ -4,42 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
     <title>The Board</title>
 </head>
 <body>
     <main class="login">
         <section class="login__intro">
             <header class="brand">
-                <div class="brand__logo"><img src="assets/logo.svg" alt="logo"></div>
-                <div>
+                <div class="brand__logo"><img class="brand__image" src="assets/logo.svg" alt="logo"></div>
+                <div class="brand__text">
                     <p class="brand__name">The Board</p>
                     <p class="brand__tagline">Bảng tin sinh viên</p>
                 </div>
             </header>
 
             <div class="hero">
-                <h1 class="hero__title">Mọi thông báo của trường,<br>một nơi duy nhất.</h1>
+                <h1 class="hero__title">Mọi thông báo của trường, một nơi duy nhất.</h1>
                 <p class="hero__desc">Theo dõi sự kiện, học bổng và thông báo từ các khoa, phòng ban. Không bỏ lỡ tin quan trọng.</p>
 
                 <div class="hero__events">
-                    <event-card
-                        role="sighin-overview"
-                        status="ongoing"
-                        classify="Học thuật"
-                        title="Hội thảo Trí tuệ nhân tạo 2026"
-                        date="Hôm nay 08:00"
-                        venue="Hội trường A2"
-                    ></event-card>
-                    <event-card
-                        role="sighin-overview"
-                        status="upcoming"
-                        classify="Học bổng"
-                        title="Xét học bổng Khuyến khích học tập"
-                        date="08/12 – 15/12"
-                        venue="Phòng CTSV"
-                    ></event-card>
+                    <event-card class="eventCard--mini" status="ongoing" classify="Học thuật" title="Hội thảo Trí tuệ nhân tạo 2026" date="Hôm nay 08:00" venue="Hội trường A2"></event-card>
+                    <event-card class="eventCard--mini" status="upcoming" classify="Học bổng" title="Xét học bổng Khuyến khích học tập" date="08/12 – 15/12" venue="Phòng CTSV"></event-card>
                 </div>
             </div>
 
@@ -68,21 +54,21 @@
 
                 <div class="form__options">
                     <label class="form__remember">
-                        <input type="checkbox" name="remember" checked>
+                        <input class="form__checkbox" type="checkbox" name="remember" checked>
                         Ghi nhớ đăng nhập
                     </label>
                     <a class="form__link" href="#">Quên mật khẩu?</a>
                 </div>
                 <p class="login__alert" id="login__alert">*Đăng nhập thất bại, email hoặc mật khẩu không đúng vui lòng thử lại*</p>
 
-                <button class="button button--primary" id="submit" type="button">
+                <button class="button--primary" id="submit" type="button">
                     Đăng nhập
-                    <img src="assets/icons/right-arrow.svg" alt="">
+                    <img class="button__icon" src="assets/icons/right-arrow.svg" alt="">
                 </button>
 
                 <div class="form__divider">hoặc</div>
 
-                <button class="button button--google" type="button">
+                <button class="button--google" id="google" type="button">
                     <span class="button__google">G</span>
                     Đăng nhập bằng Google
                 </button>
@@ -91,8 +77,9 @@
             </form>
         </section>
     </main>
-
-    <script src="main.js"></script>
-    <script src="login.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/database.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/login.js"></script>
 </body>
 </html>

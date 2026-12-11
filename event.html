@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Sự kiện · The Board</title>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <a class="brand" href="event.html">
+                <div class="brand__logo"><img class="brand__image" src="assets/logo.svg" alt="logo"></div>
+                <div class="brand__text">
+                    <p class="brand__name">The Board</p>
+                    <p class="brand__tagline">Bảng tin sinh viên</p>
+                </div>
+            </a>
+
+            <p class="sidebar__label">MENU</p>
+            <nav class="menu">
+                <a class="menu__item--active" href="event.html">
+                    <img class="menu__icon" src="assets/icons/calendar-check.svg" alt="">
+                    <span class="menu__text">Sự kiện</span>
+                    <span class="menu__badge">12</span>
+                </a>
+                <a class="menu__item" href="#">
+                    <img class="menu__icon" src="assets/icons/bookmark.svg" alt="">
+                    <span class="menu__text">Đã lưu</span>
+                </a>
+                <a class="menu__item" href="setting.html">
+                    <img class="menu__icon" src="assets/icons/settings.svg" alt="">
+                    <span class="menu__text">Cài đặt</span>
+                </a>
+                <a class="menu__item" href="account.html">
+                    <img class="menu__icon" src="assets/icons/user.svg" alt="">
+                    <span class="menu__text">Tài khoản</span>
+                </a>
+            </nav>
+
+            <div class="user">
+                <span class="user__avatar">TT</span>
+                <span class="user__name">User name</span>
+                <a class="user__logout" href="index.html"><img class="user__icon" src="assets/icons/logout.svg" alt="Đăng xuất"></a>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="page">
+                <div class="page__heading">
+                    <h1 class="page__title">Sự kiện</h1>
+                    <p class="page__desc"><span class="tabs__count">#</span> sự kiện đang diễn ra và sắp diễn ra, tổng hợp từ các khoa và phòng ban</p>
+                </div>
+                <label class="search">
+                    <img class="search__icon" src="assets/icons/search.svg" alt="">
+                    <input class="search__input" id="search" type="text" placeholder="Tìm sự kiện, địa điểm...">
+                </label>
+            </header>
+
+            <div class="toolbar">
+                <div class="tabs">
+                    <label class="tabs__item">
+                        <input class="tabs__input" type="radio" name="status" value="all" checked>
+                        <span class="tabs__text">Tất cả<span class="tabs__count">#</span></span>
+                    </label>
+                    <label class="tabs__item">
+                        <input class="tabs__input" type="radio" name="status" value="ongoing">
+                        <span class="tabs__text">Đang diễn ra<span class="tabs__count">#</span></span>
+                    </label>
+                    <label class="tabs__item">
+                        <input class="tabs__input" type="radio" name="status" value="upcoming">
+                        <span class="tabs__text">Sắp diễn ra<span class="tabs__count">#</span></span>
+                    </label>
+                </div>
+
+                <div class="filters">
+                    <button class="select" type="button">
+                        <span class="select__label">Khoa:</span>
+                        <span class="select__value">Tất cả</span>
+                        <img class="select__icon" src="assets/icons/chevron-down.svg" alt="">
+                    </button>
+                    <button class="select" type="button">
+                        <span class="select__label">Loại:</span>
+                        <span class="select__value">Tất cả</span>
+                        <img class="select__icon" src="assets/icons/chevron-down.svg" alt="">
+                    </button>
+                    <button class="select" type="button">
+                        <span class="select__label">Thời gian:</span>
+                        <span class="select__value">Tuần này</span>
+                        <img class="select__icon" src="assets/icons/chevron-down.svg" alt="">
+                    </button>
+                    <button class="iconButton" type="button">
+                        <img class="iconButton__icon" src="assets/icons/filter.svg" alt="Bộ lọc">
+                    </button>
+                </div>
+            </div>
+
+            <div class="activeFilter">
+                <span class="activeFilter__label">Đang lọc:</span>
+                <button class="tag" type="button">
+                    Tuần này
+                    <img class="tag__icon" src="assets/icons/close.svg" alt="">
+                </button>
+            </div>
+
+            <article class="featured">
+                <div class="featured__date">
+                    <span class="featured__month">THG 12</span>
+                    <span class="featured__day">05</span>
+                    <span class="featured__weekday">Thứ Bảy</span>
+                </div>
+                <div class="featured__body">
+                    <div class="featured__top">
+                        <span class="featured__badge"><img class="featured__star" src="assets/icons/star.svg" alt="">Nổi bật</span>
+                        <span class="featured__status">Sắp diễn ra · còn 2 ngày</span>
+                    </div>
+                    <h2 class="featured__title">Ngày hội Việc làm &amp; Thực tập 2026</h2>
+                    <p class="featured__desc">Hơn 60 doanh nghiệp tuyển dụng trực tiếp, phỏng vấn tại chỗ và tư vấn CV miễn phí cho sinh viên năm 3, năm 4.</p>
+                    <div class="featured__info">
+                        <span class="featured__meta"><img class="featured__icon" src="assets/icons/calender.svg" alt="">07:30 – 16:30</span>
+                        <span class="featured__meta"><img class="featured__icon" src="assets/icons/pin.svg" alt="">Sân vận động trung tâm</span>
+                    </div>
+                </div>
+                <a class="featured__button" href="#">
+                    Đăng ký tham gia
+                    <img class="featured__arrow" src="assets/icons/arrow-white.svg" alt="">
+                </a>
+            </article>
+
+            <div class="section">
+                <h2 class="section__title">Tất cả sự kiện</h2>
+                <button class="section__sort" type="button">Sắp xếp: Gần nhất ▾</button>
+            </div>
+
+            <div class="eventList">
+                <event-card class="eventCard" status="ongoing" classify="Học thuật" title="Hội thảo Trí tuệ nhân tạo 2026" disc="Chia sẻ từ chuyên gia đầu ngành về ứng dụng AI trong nghiên cứu và học tập." date="11:00 – 14:30 Hôm nay" venue="Hội trường A2, Cơ sở 1" organizers="Khoa CNTT"></event-card>
+                <event-card class="eventCard" status="ongoing" classify="Thể thao" title="Giải bóng đá Sinh viên mở rộng" disc="Vòng bảng lượt 2. Cổ vũ đội tuyển khoa của bạn tại sân trường." date="14:00 – 17:00 Hôm nay" venue="Sân bóng Cơ sở 2" organizers="Đoàn trường"></event-card>
+                <event-card class="eventCard" status="ongoing" classify="Hành chính" title="Mở cổng đăng ký học phần HK2" disc="Sinh viên đăng ký học phần theo lịch của khoa. Hạn chót 06/12." date="14:00 – 17:00 Hôm nay" venue="Cổng đào tạo trực tuyến" organizers="Phòng Đào tạo"></event-card>
+                <event-card class="eventCard" status="upcoming" classify="Học bổng" title="Xét học bổng Khuyến khích học tập" disc="Nộp hồ sơ bảng điểm và minh chứng hoạt động trước hạn." date="Từ 08/12 – 15/12" venue="Phòng CTSV, Nhà B1" organizers="Phòng CTSV"></event-card>
+                <event-card class="eventCard" status="upcoming" classify="Văn hoá" title="Đêm nhạc Chào Xuân 2027" disc="Chương trình văn nghệ do CLB Âm nhạc tổ chức, vào cửa tự do." date="19:00 - 23:00 Thứ Sáu, 11/12" venue="Nhà văn hoá Sinh viên" organizers="CLB Âm nhạc"></event-card>
+                <event-card class="eventCard" status="upcoming" classify="Kỹ năng" title="Workshop: Viết CV chuẩn ATS" disc="Hướng dẫn trình bày CV và LinkedIn thu hút nhà tuyển dụng." date="09:00 Chủ Nhật, 13/12" venue="Phòng 304, Nhà C" organizers="TT Hỗ trợ SV"></event-card>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/database.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/event.js"></script>
+</body>
+</html>

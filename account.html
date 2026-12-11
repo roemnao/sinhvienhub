@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Tài khoản · The Board</title>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <a class="brand" href="event.html">
+                <div class="brand__logo"><img class="brand__image" src="assets/logo.svg" alt="logo"></div>
+                <div class="brand__text">
+                    <p class="brand__name">The Board</p>
+                    <p class="brand__tagline">Bảng tin sinh viên</p>
+                </div>
+            </a>
+
+            <p class="sidebar__label">MENU</p>
+            <nav class="menu">
+                <a class="menu__item" href="event.html">
+                    <img class="menu__icon" src="assets/icons/calendar-check.svg" alt="">
+                    <span class="menu__text">Sự kiện</span>
+                    <span class="menu__badge">12</span>
+                </a>
+                <a class="menu__item" href="#">
+                    <img class="menu__icon" src="assets/icons/bookmark.svg" alt="">
+                    <span class="menu__text">Đã lưu</span>
+                </a>
+                <a class="menu__item" href="setting.html">
+                    <img class="menu__icon" src="assets/icons/settings.svg" alt="">
+                    <span class="menu__text">Cài đặt</span>
+                </a>
+                <a class="menu__item--active" href="account.html">
+                    <img class="menu__icon" src="assets/icons/user.svg" alt="">
+                    <span class="menu__text">Tài khoản</span>
+                </a>
+            </nav>
+
+            <div class="user">
+                <span class="user__avatar">TT</span>
+                <span class="user__name">User name</span>
+                <a class="user__logout" href="index.html"><img class="user__icon" src="assets/icons/logout.svg" alt="Đăng xuất"></a>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="page">
+                <div class="page__heading">
+                    <h1 class="page__title">Tài khoản</h1>
+                    <p class="page__desc">Thông tin cá nhân và bảo mật</p>
+                </div>
+            </header>
+
+            <div class="account">
+                <section class="profile">
+                    <span class="profile__avatar">TT</span>
+                    <h2 class="profile__name">User name</h2>
+                    <button class="button--outline" type="button">
+                        <img class="button__icon" src="assets/icons/edit.svg" alt="">
+                        Chỉnh sửa
+                    </button>
+                </section>
+
+                <section class="panel">
+                    <div class="panel__header--plain">
+                        <h2 class="panel__title">Thông tin cá nhân</h2>
+                    </div>
+                    <div class="infoGrid">
+                        <div class="infoGrid__field">
+                            <label class="infoGrid__label" for="fullname">Họ và tên</label>
+                            <div class="input"><input class="input__control" id="fullname" type="text" value="Trần Thanh"></div>
+                        </div>
+                        <div class="infoGrid__field">
+                            <label class="infoGrid__label" for="studentId">Mã số sinh viên</label>
+                            <div class="input--locked">
+                                <input class="input__control" id="studentId" type="text" value="2251xxxx" disabled>
+                                <img class="input__icon" src="assets/icons/lock.svg" alt="">
+                            </div>
+                        </div>
+                        <div class="infoGrid__field">
+                            <label class="infoGrid__label" for="schoolEmail">Email trường</label>
+                            <div class="input--locked">
+                                <input class="input__control" id="schoolEmail" type="email" value="thanh.tran@student.edu.vn" disabled>
+                                <img class="input__icon" src="assets/icons/lock.svg" alt="">
+                            </div>
+                        </div>
+                        <div class="infoGrid__field">
+                            <label class="infoGrid__label" for="phone">Số điện thoại</label>
+                            <div class="input"><input class="input__control" id="phone" type="tel" value="09xx xxx xxx"></div>
+                        </div>
+                        <div class="infoGrid__field">
+                            <label class="infoGrid__label" for="faculty">Khoa</label>
+                            <div class="input--locked">
+                                <input class="input__control" id="faculty" type="text" value="Công nghệ Thông tin" disabled>
+                                <img class="input__icon" src="assets/icons/lock.svg" alt="">
+                            </div>
+                        </div>
+                        <div class="infoGrid__field">
+                            <label class="infoGrid__label" for="className">Lớp / Khoá</label>
+                            <div class="input--locked">
+                                <input class="input__control" id="className" type="text" value="K67-CNTT2" disabled>
+                                <img class="input__icon" src="assets/icons/lock.svg" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel__header">
+                        <h2 class="panel__title">Bảo mật</h2>
+                    </div>
+                    <div class="option">
+                        <span class="option__icon"><img class="option__image" src="assets/icons/lock-light.svg" alt=""></span>
+                        <div class="option__text">
+                            <p class="option__title">Mật khẩu</p>
+                            <p class="option__desc">Cập nhật lần cuối 3 tháng trước</p>
+                        </div>
+                        <button class="button--outline" type="button">Đổi mật khẩu</button>
+                    </div>
+                    <div class="option">
+                        <span class="option__icon"><img class="option__image" src="assets/icons/monitor.svg" alt=""></span>
+                        <div class="option__text">
+                            <p class="option__title">Phiên đăng nhập</p>
+                            <p class="option__desc">2 thiết bị đang hoạt động</p>
+                        </div>
+                        <button class="button--outline" type="button">Đăng xuất tất cả</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/database.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
