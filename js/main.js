@@ -44,12 +44,18 @@ customElements.define("event-card", class extends HTMLElement {
     }
 });
 
-const logout = document.getElementById("logout")
-if (!location.pathname == "/" || location.pathname.endsWith("/index") || location.pathname.endsWith("/index.html")) {
+if (!(location.pathname == "/" || location.pathname.endsWith("/index") || location.pathname.endsWith("/index.html"))) {
     db.auth.getSession().then(function(result) {
         if (!result.data.session) location.href = "/";
     });
 }
-logout.onclick = await db.auth.signOut();
+
+const logout = document.getElementById("logout");
+if (logout) {
+    logout.onclick = async function(tag) {
+        await db.auth.signOut();
+        location.href = "/";
+    };
+}
 
 
