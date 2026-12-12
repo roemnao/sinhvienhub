@@ -10,7 +10,7 @@ async function loadUserData() {
 }
 
 async function saveUserData(obj) {
-    const lastData = loadUserData();
+    const lastData = await loadUserData();
     const auth = await db.auth.getUser();
     const user = auth.data.user;
     const result = await db.from("settings").upsert({ user_id: user.id, user_name: obj.userName || lastData.userName});

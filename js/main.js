@@ -67,7 +67,7 @@ customElements.define("event-card", class extends HTMLElement {
                 </div>
                 <div class="eventCard__footer">
                     <p class="eventCard__organizers">${card.organizers}</p>
-                    <a class="eventCard__detail" href=${card.link}>Chi tiết <img class="eventCard__arrow" src="assets/icons/right-arrow.svg" alt=""></a>
+                    <a class="eventCard__detail" href="${card.link}">Chi tiết <img class="eventCard__arrow" src="assets/icons/right-arrow.svg" alt=""></a>
                 </div>`
         };
     }
@@ -129,4 +129,4 @@ function loadweb(){
     });
 }
 
-
+loadweb();

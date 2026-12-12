@@ -20,7 +20,7 @@ google.onclick = async function() {
 
 
 db.auth.getSession().then(function(result) {
-    if (result.data.session) location.href = "event";
+    if (result.data.session) location.href = "event.html";
 });
 
 createEventCard("eventCard--mini", 2);
