@@ -101,9 +101,9 @@ function createEventCard(role, count) {
                         day: events[i].start_time ? splitDate(events[i].start_time).day : "", 
                         month: events[i].start_time ? splitDate(events[i].start_time).month : "", 
                         weekday: events[i].start_time ? splitDate(events[i].start_time).weekday : "", 
-                        remaining: events[i].start_time ? Math.max(0, Math.ceil((new Date(events[i].start_time) - Date.now()) / 86400000)) : ""};
-            for (const [name, value] of Object.entries(tmp)) {
-                card.setAttribute(name, value);
+                        remaining: String((new Date(events[i].start_time) - Date.now()) / 8640000)};
+            for (const key in tmp) {
+                card.setAttribute(key, tmp[key]);
             }
             document.getElementById("events").appendChild(card);
         }
