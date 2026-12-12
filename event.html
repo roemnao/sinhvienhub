@@ -40,8 +40,8 @@
             </nav>
 
             <div class="user">
-                <span class="user__avatar">TT</span>
-                <span class="user__name">User name</span>
+                <div class="user__avatar"><img src="#" id="avatar" alt="avatar"></div>
+                <div class="user__name" id="userName">User name</div>
                 <a class="user__logout" id="logout" href="#"><img class="user__icon" src="assets/icons/logout.svg" alt="Đăng xuất"></a>
             </div>
         </aside>
@@ -104,42 +104,15 @@
                 </button>
             </div>
 
-            <article class="featured">
-                <div class="featured__date">
-                    <span class="featured__month">THG 12</span>
-                    <span class="featured__day">05</span>
-                    <span class="featured__weekday">Thứ Bảy</span>
-                </div>
-                <div class="featured__body">
-                    <div class="featured__top">
-                        <span class="featured__badge"><img class="featured__star" src="assets/icons/star.svg" alt="">Nổi bật</span>
-                        <span class="featured__status">Sắp diễn ra · còn 2 ngày</span>
-                    </div>
-                    <h2 class="featured__title">Ngày hội Việc làm &amp; Thực tập 2026</h2>
-                    <p class="featured__desc">Hơn 60 doanh nghiệp tuyển dụng trực tiếp, phỏng vấn tại chỗ và tư vấn CV miễn phí cho sinh viên năm 3, năm 4.</p>
-                    <div class="featured__info">
-                        <span class="featured__meta"><img class="featured__icon" src="assets/icons/calender.svg" alt="">07:30 – 16:30</span>
-                        <span class="featured__meta"><img class="featured__icon" src="assets/icons/pin.svg" alt="">Sân vận động trung tâm</span>
-                    </div>
-                </div>
-                <a class="featured__button" href="#">
-                    Đăng ký tham gia
-                    <img class="featured__arrow" src="assets/icons/arrow-white.svg" alt="">
-                </a>
-            </article>
+            <event-card class="eventCard--featured" status="upcoming" title="Ngày hội Việc làm &amp; Thực tập 2026" disc="Hơn 60 doanh nghiệp tuyển dụng trực tiếp, phỏng vấn tại chỗ và tư vấn CV miễn phí cho sinh viên năm 3, năm 4." date="07:30 – 16:30" venue="Sân vận động trung tâm" month="THG 12" day="05" weekday="Thứ Bảy" remaining="còn 2 ngày" link="#"></event-card>
 
             <div class="section">
                 <h2 class="section__title">Tất cả sự kiện</h2>
                 <button class="section__sort" type="button">Sắp xếp: Gần nhất ▾</button>
             </div>
 
-            <div class="eventList">
-                <event-card class="eventCard" status="ongoing" classify="Học thuật" title="Hội thảo Trí tuệ nhân tạo 2026" disc="Chia sẻ từ chuyên gia đầu ngành về ứng dụng AI trong nghiên cứu và học tập." date="11:00 – 14:30 Hôm nay" venue="Hội trường A2, Cơ sở 1" organizers="Khoa CNTT"></event-card>
-                <event-card class="eventCard" status="ongoing" classify="Thể thao" title="Giải bóng đá Sinh viên mở rộng" disc="Vòng bảng lượt 2. Cổ vũ đội tuyển khoa của bạn tại sân trường." date="14:00 – 17:00 Hôm nay" venue="Sân bóng Cơ sở 2" organizers="Đoàn trường"></event-card>
-                <event-card class="eventCard" status="ongoing" classify="Hành chính" title="Mở cổng đăng ký học phần HK2" disc="Sinh viên đăng ký học phần theo lịch của khoa. Hạn chót 06/12." date="14:00 – 17:00 Hôm nay" venue="Cổng đào tạo trực tuyến" organizers="Phòng Đào tạo"></event-card>
-                <event-card class="eventCard" status="upcoming" classify="Học bổng" title="Xét học bổng Khuyến khích học tập" disc="Nộp hồ sơ bảng điểm và minh chứng hoạt động trước hạn." date="Từ 08/12 – 15/12" venue="Phòng CTSV, Nhà B1" organizers="Phòng CTSV"></event-card>
-                <event-card class="eventCard" status="upcoming" classify="Văn hoá" title="Đêm nhạc Chào Xuân 2027" disc="Chương trình văn nghệ do CLB Âm nhạc tổ chức, vào cửa tự do." date="19:00 - 23:00 Thứ Sáu, 11/12" venue="Nhà văn hoá Sinh viên" organizers="CLB Âm nhạc"></event-card>
-                <event-card class="eventCard" status="upcoming" classify="Kỹ năng" title="Workshop: Viết CV chuẩn ATS" disc="Hướng dẫn trình bày CV và LinkedIn thu hút nhà tuyển dụng." date="09:00 Chủ Nhật, 13/12" venue="Phòng 304, Nhà C" organizers="TT Hỗ trợ SV"></event-card>
+            <div class="eventList" id="events">
+                
             </div>
         </main>
     </div>

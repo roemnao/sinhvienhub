@@ -14,7 +14,7 @@ submit.onclick = function() {
 google.onclick = async function() {
     await db.auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo: "https://uqfcdqsrqytejjrbjdan.supabase.co/auth/v1/callback" },
+        options: { redirectTo: "https://svhub.vercel.app/event" },
     });
 };
 
@@ -23,3 +23,4 @@ db.auth.getSession().then(function(result) {
     if (result.data.session) location.href = "event";
 });
 
+createEventCard("eventCard--mini", 2);

@@ -590,7 +590,7 @@ img {
     height: 10px;
 }
 
-.featured {
+.eventCard--featured {
     display: flex;
     align-items: center;
     gap: 32px;
@@ -601,7 +601,7 @@ img {
     color: #111214;
 }
 
-.featured__date {
+.eventCard--featured .eventCard__date {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -614,33 +614,32 @@ img {
     color: #fff;
 }
 
-.featured__month,
-.featured__weekday {
+.eventCard--featured .eventCard__month,
+.eventCard--featured .eventCard__weekday {
     font-size: 11px;
     line-height: 14px;
     color: #c9ccd2;
 }
 
-.featured__day {
+.eventCard--featured .eventCard__day {
     font-size: 30px;
     font-weight: 700;
     line-height: 38px;
 }
 
-.featured__body {
+.eventCard--featured .eventCard__body {
     flex: 1;
     min-width: 0;
 }
 
-.featured__top {
-    display: flex;
-    align-items: center;
+.eventCard--featured .eventCard__header {
+    justify-content: flex-start;
     gap: 8px;
     font-size: 12px;
     color: #5f636b;
 }
 
-.featured__badge {
+.eventCard--featured .eventCard__badge {
     display: flex;
     align-items: center;
     gap: 4px;
@@ -652,67 +651,52 @@ img {
     font-weight: 700;
 }
 
-.featured__star {
+.eventCard--featured .eventCard__star {
     width: 10px;
     height: 10px;
 }
 
-.featured__title {
+.eventCard--featured .eventCard__title {
     margin-top: 8px;
     font-size: 24px;
-    font-weight: 700;
     line-height: 32px;
 }
 
-.featured__desc {
-    margin-top: 6px;
+.eventCard--featured .eventCard__desc {
+    margin: 6px 0 0;
     font-size: 14px;
     line-height: 20px;
-    color: #5f636b;
 }
 
-.featured__info {
-    display: flex;
+.eventCard--featured .eventCard__info {
+    flex-direction: row;
     flex-wrap: wrap;
     column-gap: 22px;
     row-gap: 6px;
     margin-top: 12px;
 }
 
-.featured__meta {
-    display: flex;
-    align-items: center;
+.eventCard--featured .eventCard__meta {
     gap: 8px;
     font-size: 13px;
-    color: #2f3238;
 }
 
-.featured__icon {
+.eventCard--featured .eventCard__icon {
     width: 15px;
     height: 15px;
 }
 
-.featured__button {
-    display: flex;
-    align-items: center;
+.eventCard--featured .eventCard__detail {
     gap: 10px;
-    flex-shrink: 0;
     height: 42px;
     padding: 0 18px;
     border-radius: 10px;
     background: #111214;
     color: #fff;
-    font-size: 14px;
-    font-weight: 600;
 }
 
-.featured__button:hover {
+.eventCard--featured .eventCard__detail:hover {
     background: #2a2c30;
-}
-
-.featured__arrow {
-    width: 15px;
-    height: 15px;
 }
 
 .section {
@@ -1084,7 +1068,7 @@ img {
         grid-template-columns: 1fr;
     }
 
-    .featured {
+    .eventCard--featured {
         flex-wrap: wrap;
     }
 }

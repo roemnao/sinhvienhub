@@ -1,13 +1,18 @@
 customElements.define("event-card", class extends HTMLElement {
     connectedCallback() {
         let card = {
-            status: "",
+            status: "ended",
             classify: "Không có loại",
             title: "Không có tiêu đề",
             disc: "Không có mô tả",
             date: "Không có ngày",
             venue: "Không có địa điểm",
             organizers: "Không có nhà tổ chức",
+            link: "#",
+            day: "00" , 
+            month: "THG 0", 
+            weekday: "Chủ nhật",
+            remaining: "0"
         };
         let statusText = {
             ongoing: "Đang diễn ra",
@@ -19,43 +24,109 @@ customElements.define("event-card", class extends HTMLElement {
             card[key] = this.getAttribute(key) || card[key];
         }
 
-        let modifier = statusText[card.status] ? card.status : "ended";
         let text = statusText[card.status] || "Không xác định";
-        this.innerHTML = `
-            <div class="eventCard__header">
-                <span class="eventCard__status--${modifier}">
-                    <span class="eventCard__dot--${modifier}"></span>
-                    ${text}
-                </span>
-                <p class="eventCard__classify">${card.classify}</p>
-            </div>
-            <h3 class="eventCard__title">${card.title}</h3>
-            <p class="eventCard__desc">${card.disc}</p>
-            <hr class="eventCard__line">
-            <div class="eventCard__info">
-                <p class="eventCard__meta"><img class="eventCard__icon" src="assets/icons/calender.svg" alt="">${card.date}</p>
-                <p class="eventCard__meta"><img class="eventCard__icon" src="assets/icons/pin.svg" alt="">${card.venue}</p>
-            </div>
-            <div class="eventCard__footer">
-                <p class="eventCard__organizers">${card.organizers}</p>
-                <a class="eventCard__detail" href="#">Chi tiết <img class="eventCard__arrow" src="assets/icons/right-arrow.svg" alt=""></a>
-            </div>
-        `;
+        
+        if (this.classList.contains("eventCard--featured")) {
+            this.innerHTML = `
+                <div class="eventCard__date">
+                    <div class="eventCard__month">${card.month}</div>
+                    <div class="eventCard__day">${card.day}</div>
+                    <div class="eventCard__weekday">${card.weekday}</div>
+                </div>
+                <div class="eventCard__body">
+                    <div class="eventCard__header">
+                        <div class="eventCard__badge"><img class="eventCard__star" src="assets/icons/star.svg" alt="">Nổi bật</div>
+                        <div class="eventCard__state">sắp diễn ra - còn ${card.remaining} ngày</div>
+                    </div>
+                    <h3 class="eventCard__title">${card.title}</h3>
+                    <p class="eventCard__desc">${card.disc}</p>
+                    <div class="eventCard__info">
+                        <p class="eventCard__meta"><img class="eventCard__icon" src="assets/icons/calender.svg" alt="">${card.date}</p>
+                        <p class="eventCard__meta"><img class="eventCard__icon" src="assets/icons/pin.svg" alt="">${card.venue}</p>
+                    </div>
+                </div>
+                <a class="eventCard__detail" href="${card.link}">Đăng ký tham gia <img class="eventCard__arrow" src="assets/icons/arrow-white.svg" alt=""></a>
+            `;
+        }
+
+        else {
+            this.innerHTML = `
+                <div class="eventCard__header">
+                    <div class="eventCard__status--${card.status}">
+                        <div class="eventCard__dot--${card.status}"></div>
+                        ${text}
+                    </div>
+                    <p class="eventCard__classify">${card.classify}</p>
+                </div>
+                <h3 class="eventCard__title">${card.title}</h3>
+                <p class="eventCard__desc">${card.disc}</p>
+                <hr class="eventCard__line">
+                <div class="eventCard__info">
+                    <p class="eventCard__meta"><img class="eventCard__icon" src="assets/icons/calender.svg" alt="">${card.date}</p>
+                    <p class="eventCard__meta"><img class="eventCard__icon" src="assets/icons/pin.svg" alt="">${card.venue}</p>
+                </div>
+                <div class="eventCard__footer">
+                    <p class="eventCard__organizers">${card.organizers}</p>
+                    <a class="eventCard__detail" href=${card.link}>Chi tiết <img class="eventCard__arrow" src="assets/icons/right-arrow.svg" alt=""></a>
+                </div>`
+        };
     }
 });
+function splitDate(iso) {
+    const tmp = new Date(iso);
+    return {
+        month:   "THG " + (tmp.getMonth() + 1),                                    
+        day:     String(tmp.getDate()).padStart(2, "0"),                           
+        weekday: tmp.toLocaleDateString("vi-VN", { weekday: "long" }),             
+        time:    tmp.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }), 
+        year:    tmp.getFullYear()                                                 
+    };
+}
+//eventCard eventCard--mini
+function createEventCard(role, count) {
+    loadEvents().then(function(events){
+        for(let i = 0; i < count; i++){
+            if(!events[i]) break;
+            let card = document.createElement("event-card");
+            card.className = role;
 
-if (!(location.pathname == "/" || location.pathname.endsWith("/index") || location.pathname.endsWith("/index.html"))) {
-    db.auth.getSession().then(function(result) {
-        if (!result.data.session) location.href = "/";
+            let tmp =   {status: events[i].status ?? "",
+                        classify: events[i].classify ?? "", 
+                        title: events[i].title ?? "", 
+                        disc: events[i].disc ?? "", 
+                        date: events[i].date ?? "", 
+                        venue: events[i].venue ?? "", 
+                        organizers: events[i].organizers ?? "",  
+                        link: events[i].link ?? "", 
+                        day: events[i].start_time ? splitDate(events[i].start_time).day : "", 
+                        month: events[i].start_time ? splitDate(events[i].start_time).month : "", 
+                        weekday: events[i].start_time ? splitDate(events[i].start_time).weekday : "", 
+                        remaining: events[i].start_time ? Math.max(0, Math.ceil((new Date(events[i].start_time) - Date.now()) / 86400000)) : ""};
+            for (const [name, value] of Object.entries(tmp)) {
+                card.setAttribute(name, value);
+            }
+            document.getElementById("events").appendChild(card);
+        }
     });
 }
+function loadweb(){
+    
+    if (!(location.pathname == "/" || location.pathname.endsWith("/index") || location.pathname.endsWith("/index.html"))) {
+        db.auth.getSession().then(function(result) {
+            if (!result.data.session) location.href = "/";
+        });
+    }
 
-const logout = document.getElementById("logout");
-if (logout) {
-    logout.onclick = async function(tag) {
-        await db.auth.signOut();
-        location.href = "/";
-    };
+    const logout = document.getElementById("logout");
+    if (logout) {
+        logout.onclick = async function(tag) {
+            await db.auth.signOut();
+            location.href = "/";
+        };
+    }
+    loadUserData().then(function(user){
+        document.getElementById("userName").textContent = user.user_name || "User name";
+    });
 }
 
 

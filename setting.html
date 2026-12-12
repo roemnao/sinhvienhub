@@ -40,9 +40,9 @@
             </nav>
 
             <div class="user">
-                <span class="user__avatar">TT</span>
-                <span class="user__name">User name</span>
-                <a class="user__logout" id="logout"  href="#"><img class="user__icon" src="assets/icons/logout.svg" alt="Đăng xuất"></a>
+                <div class="user__avatar"><img src="#" id="avatar" alt="avatar"></div>
+                <div class="user__name" id="userName">User name</div>
+                <a class="user__logout" id="logout" href="#"><img class="user__icon" src="assets/icons/logout.svg" alt="Đăng xuất"></a>
             </div>
         </aside>
 
@@ -148,9 +148,7 @@
                 <aside class="preview">
                     <h2 class="panel__title">Xem trước</h2>
                     <p class="preview__desc">Thông báo bạn sẽ nhận với cài đặt hiện tại</p>
-                    <div class="preview__list">
-                        <event-card class="eventCard--mini" status="upcoming" classify="Học bổng" title="Xét học bổng Khuyến khích học tập" date="08/12" venue="Nhà B1" note="Nhắc trước 1 giờ · Email + Trình duyệt"></event-card>
-                        <event-card class="eventCard--mini" status="ongoing" classify="Hành chính" title="Mở cổng đăng ký học phần HK2" date="Đến 06/12" venue="Trực tuyến" note="Gửi ngay · Email"></event-card>
+                    <div class="preview__list" id="events">
                     </div>
                     <div class="preview__actions">
                         <button class="button--light" type="button">Lưu thay đổi</button>
@@ -163,5 +161,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/database.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/setting.js"></script>
 </body>
 </html>
