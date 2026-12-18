@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Đã lưu</title>
+</head>
+<body>
+     <div class="app">
+        <aside class="sidebar">
+            <a class="brand" href="event.html">
+                <div class="brand__logo"><img class="brand__image" src="assets/logo.svg" alt="logo"></div>
+                <div class="brand__text">
+                    <p class="brand__name">svhub</p>
+                    <p class="brand__tagline">Bảng tin sinh viên</p>
+                </div>
+            </a>
+
+            <p class="sidebar__label">MENU</p>
+            <nav class="menu">
+                <a class="menu__item" href="event.html">
+                    <img class="menu__icon" src="assets/icons/calendar-check.svg" alt="">
+                    <span class="menu__text">Sự kiện</span>
+                    <span class="menu__badge">12</span>
+                </a>
+                <a class="menu__item--active" href="#">
+                    <img class="menu__icon" src="assets/icons/bookmark.svg" alt="">
+                    <span class="menu__text">Đã lưu</span>
+                </a>
+                <a class="menu__item" href="setting.html">
+                    <img class="menu__icon" src="assets/icons/settings.svg" alt="">
+                    <span class="menu__text">Cài đặt</span>
+                </a>
+                <a class="menu__item" href="account.html">
+                    <img class="menu__icon" src="assets/icons/user.svg" alt="">
+                    <span class="menu__text">Tài khoản</span>
+                </a>
+            </nav>
+
+            <div class="user">
+                <div class="user__avatar"><img src="#" id="avatar" alt="avatar"></div>
+                <div class="user__name" id="userName">User name</div>
+                <a class="user__logout" id="logout" href="#"><img class="user__icon" src="assets/icons/logout.svg" alt="Đăng xuất"></a>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="page">
+                <div class="page__heading">
+                    <h1 class="page__title">Sự kiện đã lưu</h1>
+                    <p class="page__desc">Xem lại những sự kiện bạn quan tâm.</p>
+                </div>
+                <label class="search">
+                    <img class="search__icon" src="assets/icons/search.svg" alt="">
+                    <input class="search__input" id="search" type="text" placeholder="Tìm sự kiện, địa điểm...">
+                </label>
+            </header>
+
+            <div class="eventList" id="events">
+                
+            </div>
+        </main>
+    </div>
+</body>
+</html>
