@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,7 @@
     <title>Đã lưu</title>
 </head>
 <body>
-     <div class="app">
+    <div class="app">
         <aside class="sidebar">
             <a class="brand" href="event.html">
                 <div class="brand__logo"><img class="brand__image" src="assets/logo.svg" alt="logo"></div>
@@ -26,7 +26,7 @@
                     <span class="menu__badge">12</span>
                 </a>
                 <a class="menu__item--active" href="#">
-                    <img class="menu__icon" src="assets/icons/bookmark.svg" alt="">
+                    <img class="menu__icon" src="assets/icons/bookmark-active.svg" alt="">
                     <span class="menu__text">Đã lưu</span>
                 </a>
                 <a class="menu__item" href="setting.html">
@@ -58,10 +58,18 @@
                 </label>
             </header>
 
-            <div class="eventList" id="events">
-                
-            </div>
+            <section class="savedBody">
+                <p class="saved__count"><span id="savedCount">1</span> sự kiện đã lưu</p>
+                <div class="eventList" id="events">
+                    
+                </div>
+            </section>
         </main>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/database.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/saved.js"></script>
 </body>
 </html>

@@ -1,0 +1,1 @@
+createEventCard("eventCard", 1);

@@ -1059,6 +1059,17 @@ img {
     height: 15px;
 }
 
+.savedBody {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.saved__count {
+    font-size: 14px;
+    color: #D6D8DE;
+}
+
 @media (max-width: 1200px) {
     .eventList {
         grid-template-columns: repeat(2, 1fr);
