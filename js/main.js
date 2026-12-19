@@ -26,7 +26,37 @@ customElements.define("event-card", class extends HTMLElement {
 
         let text = statusText[card.status] || "Không xác định";
         
-        if (this.classList.contains("eventCard--featured")) {
+        if (this.classList.contains("eventCard--saved")) {
+            this.innerHTML = `
+                <div class="eventCard__date">
+                    <div class="eventCard__month">${card.month}</div>
+                    <div class="eventCard__day">${card.day}</div>
+                    <div class="eventCard__weekday">${card.weekday}</div>
+                </div>
+                <div class="eventCard__body">
+                    <div class="eventCard__header">
+                        <div class="eventCard__badge"><img class="eventCard__star" src="assets/icons/star.svg" alt="">Nổi bật</div>
+                        <div class="eventCard__state">Sắp diễn ra · còn ${card.remaining} ngày</div>
+                        <span class="eventCard__bell"><img src="assets/icons/bell.svg" alt=""></span>
+                    </div>
+                    <h3 class="eventCard__title">${card.title}</h3>
+                    <p class="eventCard__desc">${card.disc}</p>
+                    <div class="eventCard__info">
+                        <p class="eventCard__meta"><img class="eventCard__icon" src="assets/icons/calender.svg" alt="">${card.date}</p>
+                        <p class="eventCard__meta"><img class="eventCard__icon" src="assets/icons/pin.svg" alt="">${card.venue}</p>
+                    </div>
+                </div>
+                <div class="eventCard__actions">
+                    <a class="eventCard__detail" href="${card.link}">Xem chi tiết <img class="eventCard__arrow" src="assets/icons/arrow-white.svg" alt=""></a>
+                    <button class="eventCard__savedBtn" type="button">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="#4b3610" stroke="#4b3610" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                        Đã lưu
+                    </button>
+                </div>
+            `;
+        }
+
+        else if (this.classList.contains("eventCard--featured")) {
             this.innerHTML = `
                 <div class="eventCard__date">
                     <div class="eventCard__month">${card.month}</div>
@@ -130,3 +160,4 @@ function loadweb(){
 }
 
 loadweb();
+
