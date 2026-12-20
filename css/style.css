@@ -1668,9 +1668,6 @@ img {
     color: #dc2626;
 }
 
-[hidden] {
-    display: none !important;
-}
 
 @media (max-width: 960px) {
     .detailGrid {
