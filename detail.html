@@ -130,10 +130,47 @@
                     <div class="detailAside__section">
                         <p class="detailAside__label">Thời gian</p>
                         <p class="detailAside__value">Thứ Bảy, 05/12/2026 · 07:30 – 16:30</p>
+
                         <button class="remindBtn" type="button">
                             <img class="remindBtn__icon" src="assets/icons/bell.svg" alt="">
                             Nhắc tôi
                         </button>
+
+                        <div class="remindPopover" id="remindPopover" hidden>
+                            <p class="remindPopover__title">
+                                <img class="remindBtn__icon" src="assets/icons/bell.svg" alt="">
+                                Nhắc trước sự kiện
+                            </p>
+
+                            <div class="remindPopover__options">
+                                <button class="remindOpt" type="button" data-value="15m">15 phút</button>
+                                <button class="remindOpt remindOpt--active" type="button" data-value="1h">1 giờ</button>
+                                <button class="remindOpt" type="button" data-value="1d">1 ngày</button>
+                            </div>
+
+                            <p class="remindPopover__note" id="remindNote">
+                                Do giờ yên lặng, thông báo đẩy sẽ đến lúc 07:00 thay vì 06:30.
+                            </p>
+
+                            <div class="remindPopover__actions">
+                                <button class="remindPopover__cancel" id="remindCancel" type="button">Hủy</button>
+                                <button class="remindPopover__confirm" id="remindConfirm" type="button">Đặt nhắc</button>
+                            </div>
+                        </div>
+
+                        <div class="remindDone" id="remindDone" hidden>
+                            <div class="remindDone__box">
+                                <span class="remindDone__check">✓</span>
+                                <div class="remindDone__text">
+                                    <p class="remindDone__title" id="remindDoneTitle">Đã đặt nhắc · trước 1 giờ</p>
+                                    <p class="remindDone__sub" id="remindDoneSub">Thông báo đẩy lúc 07:00 do giờ yên lặng.</p>
+                                </div>
+                            </div>
+                            <div class="remindDone__actions">
+                                <button class="remindDone__change" id="remindChange" type="button">Đổi giờ nhắc</button>
+                                <button class="remindDone__off" id="remindOff" type="button">Tắt nhắc</button>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="detailAside__section">
