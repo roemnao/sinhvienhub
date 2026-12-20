@@ -1,1 +1,1 @@
-createEventCard("eventCard", 1);
+//createEventCard("eventCard", 1);
