@@ -76,7 +76,7 @@ customElements.define("event-card", class extends HTMLElement {
                     </div>
                 </div>
                 <div class="eventCard__actions">
-                    <a class="eventCard__detail" href="${card.link}">Đăng ký tham gia <img class="eventCard__arrow" src="assets/icons/arrow-white.svg" alt=""></a>
+                    <a class="eventCard__detail" href="${card.link}">Xem chi tiết <img class="eventCard__arrow" src="assets/icons/arrow-white.svg" alt=""></a>
                     <button class="eventCard__savedBtn" type="button">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="#4b3610" stroke="#4b3610" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
                         Đã lưu
