@@ -337,10 +337,6 @@ img {
     filter: brightness(0) invert(1);
 }
 
-.menu__item--active .menu__test svg {
-    stroke: #fff;
-}
-
 .menu__text {
     flex: 1;
 }
