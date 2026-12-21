@@ -338,7 +338,7 @@ img {
 }
 
 .menu__item--active .menu__test svg {
-    fill: #fff;
+    stroke: #fff;
 }
 
 .menu__text {
