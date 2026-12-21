@@ -335,6 +335,7 @@ img {
 
 .menu__item--active .menu__icon {
     filter: brightness(0) invert(1);
+    fill: #fff;
 }
 
 .menu__text {
