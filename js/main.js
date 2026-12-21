@@ -87,6 +87,9 @@ customElements.define("event-card", class extends HTMLElement {
         }
 
         else {
+            const isSaved = this.getAttribute("saved") === "true";
+            const isReminded = this.getAttribute("reminded") === "true";
+
             this.innerHTML = `
                 <div class="eventCard__header">
                     <div class="eventCard__status--${card.status}">
@@ -96,12 +99,12 @@ customElements.define("event-card", class extends HTMLElement {
                     <div class="eventCard__topRight">
                         <p class="eventCard__classify">${card.classify}</p>
                         <div class="eventCard__quickActions">
-                            <button class="eventCard__iconBtn eventCard__iconBtn--save" type="button" title="Lưu sự kiện">
+                            <span class="eventCard__iconBtn eventCard__iconBtn--save ${isSaved ? "is-saved" : ""}" title="${isSaved ? "Đã lưu" : "Chưa lưu"}">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-                            </button>
-                            <button class="eventCard__iconBtn eventCard__iconBtn--remind" type="button" title="Nhắc tôi">
+                            </span>
+                            <span class="eventCard__iconBtn eventCard__iconBtn--remind ${isReminded ? "is-reminded" : ""}" title="${isReminded ? "Đang nhắc" : "Chưa đặt nhắc"}">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-                            </button>
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -116,20 +119,6 @@ customElements.define("event-card", class extends HTMLElement {
                     <p class="eventCard__organizers">${card.organizers}</p>
                     <a class="eventCard__detail" href="${card.link}">Chi tiết <img class="eventCard__arrow" src="assets/icons/right-arrow.svg" alt=""></a>
                 </div>`;
-
-            // Bấm đổi trạng thái 2 nút Lưu và Nhắc
-            const saveBtn = this.querySelector(".eventCard__iconBtn--save");
-            const remindBtn = this.querySelector(".eventCard__iconBtn--remind");
-
-            saveBtn.addEventListener("click", function () {
-                const active = saveBtn.classList.toggle("is-saved");
-                saveBtn.title = active ? "Đã lưu" : "Lưu sự kiện";
-            });
-
-            remindBtn.addEventListener("click", function () {
-                const active = remindBtn.classList.toggle("is-reminded");
-                remindBtn.title = active ? "Đang nhắc" : "Nhắc tôi";
-            });
         }
     }
 });
@@ -143,7 +132,6 @@ function splitDate(iso) {
         year:    tmp.getFullYear()                                                 
     };
 }
-//eventCard eventCard--mini
 function createEventCard(role, count) {
     loadEvents().then(function(events){
         for(let i = 0; i < count; i++){
