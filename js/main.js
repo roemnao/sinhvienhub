@@ -177,11 +177,11 @@ async function initProfile() {
     return defaultUser;
 }
 async function loadweb(){
-        // if (!(location.pathname == "/" || location.pathname.endsWith("/index") || location.pathname.endsWith("/index.html"))) {
-        //     db.auth.getSession().then(function(result) {
-        //         if (!result.data.session) location.href = "/";
-        //     });
-        // }
+    if (!(location.pathname == "/" || location.pathname.endsWith("/index") || location.pathname.endsWith("/index.html"))) {
+        db.auth.getSession().then(function(result) {
+            if (!result.data.session) location.href = "/";
+        });
+    }
 
     const logout = document.getElementById("logout");
     if (logout) {
