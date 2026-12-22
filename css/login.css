@@ -123,6 +123,14 @@
     color: #fff;
 }
 
+.field__input:-webkit-autofill,
+.field__input:-webkit-autofill:hover,
+.field__input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #1e1f23 inset;
+    -webkit-text-fill-color: #fff;
+    caret-color: #fff;
+}
+
 .field__input::placeholder {
     color: #6b6e76;
 }
