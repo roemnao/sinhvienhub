@@ -1018,7 +1018,8 @@ img {
     width: 72px;
     height: 72px;
     border-radius: 50%;
-    background: #33353a center / cover;
+    background: #33353a;
+    object-fit: cover;
     font-size: 24px;
     font-weight: 700;
 }
