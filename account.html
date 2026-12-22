@@ -56,9 +56,9 @@
 
             <div class="account">
                 <section class="profile">
-                    <span class="profile__avatar">TT</span>
-                    <h2 class="profile__name">User name</h2>
-                    <button class="button--outline" type="button">
+                    <span class="profile__avatar" id="profileAvatar">TT</span>
+                    <h2 class="profile__name" id="profileName">User name</h2>
+                    <button class="button--outline" id="editProfileBtn" type="button">
                         <img class="button__icon" src="assets/icons/edit.svg" alt="">
                         Chỉnh sửa
                     </button>
@@ -71,40 +71,22 @@
                     <div class="infoGrid">
                         <div class="infoGrid__field">
                             <label class="infoGrid__label" for="fullname">Họ và tên</label>
-                            <div class="input"><input class="input__control" id="fullname" type="text" value="Trần Thanh"></div>
+                            <div class="input"><input class="input__control" id="fullname" type="text" placeholder="Nhập họ và tên"></div>
+                        </div>
+                        <div class="infoGrid__field">
+                            <label class="infoGrid__label" for="schoolEmail">Email</label>
+                            <div class="input">
+                                <input class="input__control" id="schoolEmail" type="email" placeholder="Nhập email">
+                            </div>
                         </div>
                         <div class="infoGrid__field">
                             <label class="infoGrid__label" for="studentId">Mã số sinh viên</label>
-                            <div class="input--locked">
-                                <input class="input__control" id="studentId" type="text" value="2251xxxx" disabled>
-                                <img class="input__icon" src="assets/icons/lock.svg" alt="">
+                            <div class="input">
+                                <input class="input__control" id="studentId" type="text" placeholder="Nhập mã số sinh viên">
                             </div>
                         </div>
-                        <div class="infoGrid__field">
-                            <label class="infoGrid__label" for="schoolEmail">Email trường</label>
-                            <div class="input--locked">
-                                <input class="input__control" id="schoolEmail" type="email" value="thanh.tran@student.edu.vn" disabled>
-                                <img class="input__icon" src="assets/icons/lock.svg" alt="">
-                            </div>
-                        </div>
-                        <div class="infoGrid__field">
-                            <label class="infoGrid__label" for="phone">Số điện thoại</label>
-                            <div class="input"><input class="input__control" id="phone" type="tel" value="09xx xxx xxx"></div>
-                        </div>
-                        <div class="infoGrid__field">
-                            <label class="infoGrid__label" for="faculty">Khoa</label>
-                            <div class="input--locked">
-                                <input class="input__control" id="faculty" type="text" value="Công nghệ Thông tin" disabled>
-                                <img class="input__icon" src="assets/icons/lock.svg" alt="">
-                            </div>
-                        </div>
-                        <div class="infoGrid__field">
-                            <label class="infoGrid__label" for="className">Lớp / Khoá</label>
-                            <div class="input--locked">
-                                <input class="input__control" id="className" type="text" value="K67-CNTT2" disabled>
-                                <img class="input__icon" src="assets/icons/lock.svg" alt="">
-                            </div>
-                        </div>
+                        
+                        
                     </div>
                 </section>
 
@@ -120,18 +102,33 @@
                         </div>
                         <button class="button--outline" type="button">Đổi mật khẩu</button>
                     </div>
-                    <div class="option">
-                        <span class="option__icon"><img class="option__image" src="assets/icons/monitor.svg" alt=""></span>
-                        <div class="option__text">
-                            <p class="option__title">Phiên đăng nhập</p>
-                            <p class="option__desc">2 thiết bị đang hoạt động</p>
-                        </div>
-                        <button class="button--outline" type="button">Đăng xuất tất cả</button>
-                    </div>
                 </section>
             </div>
         </main>
     </div>
+
+    <dialog class="modal" id="editProfile">
+        <form class="modal__card" id="editProfileForm" method="dialog">
+            <h2 class="modal__title">Chỉnh sửa hồ sơ</h2>
+
+            <div class="modal__avatarRow">
+                <img class="modal__avatar" id="avatarPreview" src="" alt="">
+                <label class="button--outline" for="avatarInput">Chọn ảnh</label>
+                <input id="avatarInput" type="file" accept="image/*" hidden>
+            </div>
+
+            <div class="infoGrid__field">
+                <label class="infoGrid__label" for="nameInput">Tên hiển thị</label>
+                <div class="input"><input class="input__control" id="nameInput" type="text" placeholder="Nhập tên" required></div>
+            </div>
+
+            <div class="modal__actions">
+                <button class="button--outline" type="button" id="cancelBtn">Hủy</button>
+                <button class="button--light" type="submit">Lưu</button>
+            </div>
+        </form>
+    </dialog>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/database.js"></script>
     <script src="js/main.js"></script>

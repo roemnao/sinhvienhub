@@ -50,7 +50,7 @@
             <header class="page">
                 <div class="page__heading">
                     <h1 class="page__title">Sự kiện</h1>
-                    <p class="page__desc"><span class="tabs__count">#</span> sự kiện đang diễn ra và sắp diễn ra, tổng hợp từ các khoa và phòng ban</p>
+                    <p class="page__desc"><span id="headerCount">#</span> sự kiện đang diễn ra và sắp diễn ra, tổng hợp từ các khoa và phòng ban</p>
                 </div>
                 <label class="search">
                     <img class="search__icon" src="assets/icons/search.svg" alt="">
@@ -59,37 +59,45 @@
             </header>
 
             <div class="toolbar">
-                <div class="tabs">
+                <div class="tabs" id="tabs">
                     <label class="tabs__item">
                         <input class="tabs__input" type="radio" name="status" value="all" checked>
-                        <span class="tabs__text">Tất cả<span class="tabs__count">#</span></span>
+                        <span class="tabs__text">Tất cả<span class="tabs__count" id="allCount">#</span></span>
                     </label>
                     <label class="tabs__item">
-                        <input class="tabs__input" type="radio" name="status" value="ongoing">
-                        <span class="tabs__text">Đang diễn ra<span class="tabs__count">#</span></span>
+                        <input class="tabs__input" type="radio" name="status" value="ongoing" id="ongoingTab">
+                        <span class="tabs__text">Đang diễn ra<span class="tabs__count" id="ongoingCount">#</span></span>
                     </label>
                     <label class="tabs__item">
-                        <input class="tabs__input" type="radio" name="status" value="upcoming">
-                        <span class="tabs__text">Sắp diễn ra<span class="tabs__count">#</span></span>
+                        <input class="tabs__input" type="radio" name="status" value="upcoming" id="upcomingTab">
+                        <span class="tabs__text">Sắp diễn ra<span class="tabs__count" id="upcomingCount">#</span></span>
                     </label>
                 </div>
 
-                <div class="filters">
-                    <button class="select" type="button">
-                        <span class="select__label">Khoa:</span>
-                        <span class="select__value">Tất cả</span>
-                        <img class="select__icon" src="assets/icons/chevron-down.svg" alt="">
-                    </button>
-                    <button class="select" type="button">
+                <div class="filters" id="filters">
+                    <label class="select">
+                        <span class="select__label">Tổ chức:</span>
+                        <select class="select__value" name="organizers" id="organizersSelect">
+                            <option value="all">Tất cả</option>
+                            <option value="Khoa Công nghệ thông tin">Khoa Công nghệ thông tin</option>
+                        </select>
+                    </label>
+                    <label class="select">
                         <span class="select__label">Loại:</span>
-                        <span class="select__value">Tất cả</span>
-                        <img class="select__icon" src="assets/icons/chevron-down.svg" alt="">
-                    </button>
-                    <button class="select" type="button">
+                        <select class="select__value" name="classify" id="classifySelect">
+                            <option value="all">Tất cả</option>
+                        </select>
+                    </label>
+                    <label class="select">
                         <span class="select__label">Thời gian:</span>
-                        <span class="select__value">Tuần này</span>
-                        <img class="select__icon" src="assets/icons/chevron-down.svg" alt="">
-                    </button>
+                        <select class="select__value" name="time" id="timeSelect">
+                            <option value="all">Tất cả</option>
+                            <option value="thisYear">Năm nay</option>
+                            <option value="thisMonth">Tháng này</option>
+                            <option value="thisWeek">Tuần này</option>
+                            <option value="today">Hôm nay</option>
+                        </select>
+                    </label>
                     <button class="iconButton" type="button">
                         <img class="iconButton__icon" src="assets/icons/filter.svg" alt="Bộ lọc">
                     </button>
@@ -104,8 +112,9 @@
                 </button>
             </div>
 
-            <event-card class="eventCard--featured" status="upcoming" title="Ngày hội Việc làm &amp; Thực tập 2026" disc="Hơn 60 doanh nghiệp tuyển dụng trực tiếp, phỏng vấn tại chỗ và tư vấn CV miễn phí cho sinh viên năm 3, năm 4." date="07:30 – 16:30" venue="Sân vận động trung tâm" month="THG 12" day="05" weekday="Thứ Bảy" remaining="còn 2 ngày" link="detail.html"></event-card>
-
+            <div class="eventList" id="events-featured">
+                
+            </div>
             <div class="section">
                 <h2 class="section__title">Tất cả sự kiện</h2>
                 <button class="section__sort" type="button">Sắp xếp: Gần nhất ▾</button>
