@@ -90,13 +90,26 @@ customElements.define("event-card", class extends HTMLElement {
         }
 
         else {
+            const isSaved = this.getAttribute("saved") === "true";
+            const isReminded = this.getAttribute("reminded") === "true";
+
             this.innerHTML = `
                 <div class="eventCard__header">
                     <div class="eventCard__status--${card.status}">
                         <div class="eventCard__dot--${card.status}"></div>
                         ${text}
                     </div>
-                    <p class="eventCard__classify">${card.classify}</p>
+                    <div class="eventCard__topRight">
+                        <p class="eventCard__classify">${card.classify}</p>
+                        <div class="eventCard__quickActions">
+                            <span class="eventCard__iconBtn eventCard__iconBtn--save ${isSaved ? "is-saved" : ""}" title="${isSaved ? "Đã lưu" : "Chưa lưu"}">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                            </span>
+                            <span class="eventCard__iconBtn eventCard__iconBtn--remind ${isReminded ? "is-reminded" : ""}" title="${isReminded ? "Đang nhắc" : "Chưa đặt nhắc"}">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                            </span>
+                        </div>
+                    </div>
                 </div>
                 <h3 class="eventCard__title">${card.title}</h3>
                 <p class="eventCard__desc">${card.disc}</p>
@@ -108,8 +121,8 @@ customElements.define("event-card", class extends HTMLElement {
                 <div class="eventCard__footer">
                     <p class="eventCard__organizers">${card.organizers}</p>
                     <a class="eventCard__detail" href="${card.link}">Chi tiết <img class="eventCard__arrow" src="assets/icons/right-arrow.svg" alt=""></a>
-                </div>`
-        };
+                </div>`;
+        }
     }
 });
 function splitDate(iso = "") {

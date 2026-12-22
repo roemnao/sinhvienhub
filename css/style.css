@@ -1411,7 +1411,7 @@ img {
     padding: 6px 12px;
     border-radius: 8px;
     border: 1px solid #e4e4e7;
-    background: #fff;
+    background: #f4f4f5;
     color: #111214;
     font-size: 12px;
     font-weight: 600;
@@ -1419,7 +1419,7 @@ img {
 }
 
 .remindBtn:hover {
-    background: #f4f4f5;
+    background: #ffff;
 }
 
 .remindBtn__icon {
@@ -1458,14 +1458,6 @@ img {
     background: #27272a;
 }
 
-.registerBtn--done {
-    background: #16a34a;
-}
-
-.registerBtn--done:hover {
-    background: #15803d;
-}
-
 .saveEventBtn {
     display: inline-flex;
     align-items: center;
@@ -1474,7 +1466,7 @@ img {
     width: 100%;
     height: 40px;
     border-radius: 10px;
-    border: 1px solid #e4e4e7;
+    border: 1px solid #D8DCE3;
     background: #fff;
     color: #111214;
     font-size: 13px;
@@ -1691,6 +1683,67 @@ img {
     color: #dc2626;
 }
 
+.eventCard__topRight {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.eventCard__quickActions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.eventCard__iconBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border-radius: 6px;
+    border: 1px solid #e4e4e7;
+    background: #fff;
+    color: #111214;
+    cursor: default;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.eventCard__iconBtn--save.is-saved {
+    background: #fef9e7;
+    border-color: #fde68a;
+    color: #4b3610;
+}
+
+.eventCard__iconBtn--save.is-saved svg {
+    fill: #4b3610;
+}
+
+.eventCard__iconBtn--remind.is-reminded {
+    background: #f4f4f5;
+    border-color: #e4e4e7;
+    color: #111214;
+}
+
+.eventCard__iconBtn--remind.is-reminded svg {
+    fill: #111214;
+}
+
+.registerBtn--done {
+    background: #f4f4f5;
+    border: 1px solid #e4e4e7;
+    color: #111214;
+}
+
+.registerBtn--done:hover {
+    background: #ffff;
+}
+
+.registerBtn__check {
+    color: #16a34a;
+    font-weight: 700;
+}
 
 @media (max-width: 960px) {
     .detailGrid {

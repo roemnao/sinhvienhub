@@ -23,7 +23,16 @@ async function saveUserData(obj) {
         avatar_url: obj.avatar_url || lastData.avatar_url,
         role: obj.role || lastData.role
     });
+
+async function saveEvents(obj) {
+    const { id, ...row } = obj;
+
+    const result = id
+        ? await db.from("events").update(row).eq("id", id).select()
+        : await db.from("events").insert(row).select();
+
     if (result.error) console.error(result.error.message);
+    return !result.error && result.data.length > 0;
 }
 async function saveAvatar(file) {
     const user = (await db.auth.getUser()).data.user;

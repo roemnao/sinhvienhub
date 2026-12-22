@@ -5,7 +5,7 @@ if (registerBtn) {
     registerBtn.addEventListener("click", function () {
         const isDone = registerBtn.classList.toggle("registerBtn--done");
         registerBtn.innerHTML = isDone
-            ? "✓ Đã đăng ký tham gia"
+            ? '<span class="registerBtn__check">✓</span> Đã đăng ký'
             : 'Đăng ký tham gia <img class="registerBtn__arrow" src="assets/icons/arrow-white.svg" alt="">';
     });
 }
