@@ -68,12 +68,12 @@ function createEventItem(event) {
         <div class="event-bottom">
             <div class="bottom-layout">
                 <div class="event-bottom-time">
-                    <img src="cal.svg" alt="Time">
+                    <img src="adminassets/cal.svg" alt="Time">
                     <p class="day"></p>
                     <p class="hour"></p>
                 </div>
                 <div class="event-bottom-address">
-                    <img src="pin.svg" alt="Location">
+                    <img src="adminassets/pin.svg" alt="Location">
                     <p></p>
                 </div>
             </div>
@@ -208,7 +208,7 @@ localButton.addEventListener("click", () => {
 render();
 
 $(".username").textContent = sessionStorage.getItem("name") || "User Name";
-$(".avatar").src = sessionStorage.getItem("avatar") || "Avatar.svg";
+$(".avatar").src = sessionStorage.getItem("avatar") || "adminassets/Avatar.svg";
 
 const logoutButton = $('img[alt="Đăng xuất"]');
 logoutButton.style.cursor = "pointer";
