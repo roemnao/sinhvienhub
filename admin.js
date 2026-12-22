@@ -220,5 +220,5 @@ logoutButton.addEventListener("click", () => {
     sessionStorage.removeItem("name");
     sessionStorage.removeItem("avatar");
 
-    location.replace("login.html"); // đổi thành tên file trang đăng nhập của nhóm
+    location.replace("login.html"); 
 });
