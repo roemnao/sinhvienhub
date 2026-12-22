@@ -1877,3 +1877,64 @@ img {
 .modal__avatar {
     object-fit: cover;
 }
+
+@supports (appearance: base-select) {
+    .select__value,
+    .select__value::picker(select) {
+        appearance: base-select;
+    }
+
+    .select__value {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        background: transparent;
+        padding: 0;
+        line-height: 1;
+    }
+
+    .select__value::picker-icon {
+        content: "";
+        width: 14px;
+        height: 14px;
+        margin-left: 6px;
+        background: url("../assets/icons/chevron-down.svg") no-repeat center / 14px;
+        transition: rotate 0.2s;
+    }
+
+    .select__value:open::picker-icon {
+        rotate: 180deg;
+    }
+
+    .select__value::picker(select) {
+        margin-top: 8px;
+        padding: 6px;
+        min-width: 220px;
+        max-height: 320px;
+        background: #1b1c20;
+        border: 1px solid #2e3035;
+        border-radius: 10px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .select__value option {
+        padding: 9px 12px;
+        border-radius: 6px;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    .select__value option:hover,
+    .select__value option:focus {
+        background: #2a2c31;
+    }
+
+    .select__value option:checked {
+        background: #33353a;
+        font-weight: 700;
+    }
+
+    .select__value option::checkmark {
+        content: "";
+    }
+}

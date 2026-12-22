@@ -60,9 +60,20 @@ function convertTimeRange(time = ""){
 
     return {start: start, end: end};
 }
+function createFilterOption(filerBy = "", events = [], outID = "") {
+    if (document.getElementById(outID).options.length > 1) return;
+    events = [...new Set(events.map(event => event[filerBy]))];
+    for(let i = 0; i < events.length; i++){
+        let card = document.createElement("option");
+        card.value = events[i];
+        card.textContent = events[i];
+        document.getElementById(outID).appendChild(card);
+    }
+}
 async function loadweb(){
     loadEvents().then(function(events){
-        
+        createFilterOption("organizers",events,"organizersSelect");
+        createFilterOption("classify",events,"classifySelect")
         events = applyFilter(events);
 
         const count = countStatus(events);
