@@ -23,6 +23,8 @@ async function saveUserData(obj) {
         avatar_url: obj.avatar_url || lastData.avatar_url,
         role: obj.role || lastData.role
     });
+    if (result.error) console.error(result.error.message);
+}
 
 async function saveEvents(obj) {
     const { id, ...row } = obj;
