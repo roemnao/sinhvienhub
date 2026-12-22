@@ -162,13 +162,23 @@ function createEventCard(role = "", events = [], count = 0, outID = "") {
         document.getElementById(outID).appendChild(card);
     }
 }
-function loadweb(){
-    
-        // if (!(location.pathname == "/" || location.pathname.endsWith("/index") || location.pathname.endsWith("/index.html"))) {
-        //     db.auth.getSession().then(function(result) {
-        //         if (!result.data.session) location.href = "/";
-        //     });
-        // }
+async function initProfile(data) {
+    if (data.user_id) return;
+
+    const meta = session.user.user_metadata;
+    await saveUserData({
+        user_name: meta.full_name || "user",
+        email: session.user.email,
+        avatar_url: meta.avatar_url || "https://uqfcdqsrqytejjrbjdan.supabase.co/storage/v1/object/public/avatars/avatermeme.jpg",
+        role: "user"
+    });
+}
+async function loadweb(){
+    if (!(location.pathname == "/" || location.pathname.endsWith("/index") || location.pathname.endsWith("/index.html"))) {
+        db.auth.getSession().then(function(result) {
+            if (!result.data.session) location.href = "/";
+        });
+    }
 
     const logout = document.getElementById("logout");
     if (logout) {
@@ -177,7 +187,9 @@ function loadweb(){
             location.href = "/";
         };
     }
+    
     loadUserData().then(function(user){
+        initProfile(user);
         document.getElementById("userName").textContent = user.user_name || "User name";
         document.getElementById("avatar").src = user.avatar_url || "";
     });

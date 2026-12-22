@@ -20,20 +20,7 @@ google.onclick = async function() {
 
 
 db.auth.getSession().then(async function(result) {
-    const session = result.data.session;
-    if (!session) return;
-
-    const data = await loadUserData();
-    if (!data.user_id) {                          
-        const meta = session.user.user_metadata;
-        await saveUserData({
-            user_name: meta.full_name || "user",
-            email: session.user.email,
-            avatar_url: meta.avatar_url || "https://uqfcdqsrqytejjrbjdan.supabase.co/storage/v1/object/public/avatars/avatermeme.jpg",
-            role: "user"
-        });
-    }
-    location.href = "event.html";
+    if (result.data.session) location.href = "event.html";
 });
 
 loadEvents().then(function(events){
