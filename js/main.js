@@ -162,16 +162,19 @@ function createEventCard(role = "", events = [], count = 0, outID = "") {
         document.getElementById(outID).appendChild(card);
     }
 }
-async function initProfile(data) {
-    if (data.user_id) return;
+async function initProfile() {
+    const session = (await db.auth.getSession()).data.session;
+    if (!session) return false;
 
     const meta = session.user.user_metadata;
-    await saveUserData({
+    const defaultUser = {
         user_name: meta.full_name || "user",
         email: session.user.email,
         avatar_url: meta.avatar_url || "https://uqfcdqsrqytejjrbjdan.supabase.co/storage/v1/object/public/avatars/avatermeme.jpg",
         role: "user"
-    });
+    }
+    await saveUserData(defaultUser);
+    return defaultUser;
 }
 async function loadweb(){
     if (!(location.pathname == "/" || location.pathname.endsWith("/index") || location.pathname.endsWith("/index.html"))) {
@@ -188,12 +191,14 @@ async function loadweb(){
         };
     }
     
-    loadUserData().then(function(user){
-        initProfile(user);
+    loadUserData().then(async function(user){
+        if (!user){
+            user = await initProfile();
+        }
+        if (!document.getElementById("userName")) return;
         document.getElementById("userName").textContent = user.user_name || "User name";
         document.getElementById("avatar").src = user.avatar_url || "";
     });
 }
 
 loadweb();
-

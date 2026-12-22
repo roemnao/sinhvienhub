@@ -48,6 +48,7 @@ function loadweb(){
     };
 
     loadUserData().then(function(user){
+        if (!user) return;
         avatar = user.avatar_url || "";
         showProfile(user.user_name || "User name", avatar);
     });
