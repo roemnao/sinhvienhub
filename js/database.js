@@ -6,11 +6,11 @@ const db = supabase.createClient(
 
 async function loadUserData() {
     const result = await db.from("settings").select("*").maybeSingle();
-    return result.data ?? [];
+    return result.data;
 }
 
 async function saveUserData(obj) {
-    const lastData = await loadUserData();
+    const lastData = (await loadUserData()) ?? {};
     const auth = await db.auth.getUser();
     const user = auth.data.user;
 
