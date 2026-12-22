@@ -9,24 +9,12 @@ async function loadUserData() {
     return result.data ?? [];
 }
 
-async function saveUserData(obj) {
-    const lastData = await loadUserData();
-    const auth = await db.auth.getUser();
-    const user = auth.data.user;
-    const result = await db.from("settings").upsert({ user_id: user.id, user_name: obj.userName || lastData.userName});
-    if (result.error) console.error(result.error.message);
-}
-async function loadEvents() {
-    const result = await db.from("events").select("*");
-    return result.data ?? []
-}
-
 
 async function saveEvents(obj) {
-    const row = { classify: obj.classify, title: obj.title, disc: obj.disc, date: obj.date };
+    const { id, ...row } = obj;
 
-    const result = obj.id
-        ? await db.from("events").update(row).eq("id", obj.id).select()
+    const result = id
+        ? await db.from("events").update(row).eq("id", id).select()
         : await db.from("events").insert(row).select();
 
     if (result.error) console.error(result.error.message);
