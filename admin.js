@@ -151,6 +151,16 @@ function submitEvent() {
         events = events.map((e) => (e.id === editingId ? { ...e, ...data } : e));
     } else {
         events.unshift({ id: Date.now().toString(), ...data });
+        
+          db.from("events").insert({
+        title: "[TEST] " + data.name,
+        classify: TYPES[data.type],
+        venue: data.address,
+        disc: data.description,
+        date: data.time.slice(11),   
+        start: new Date(data.time).toISOString(),
+        status: { status1: "ongoing", status2: "upcoming", status3: "ended" }[data.status]
+    }).then((result) => console.log(result));
     }
 
     saveEvents();
