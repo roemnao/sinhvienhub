@@ -19,8 +19,23 @@ google.onclick = async function() {
 };
 
 
-db.auth.getSession().then(function(result) {
-    if (result.data.session) location.href = "event.html";
+db.auth.getSession().then(async function(result) {
+    const session = result.data.session;
+    if (!session) return;
+
+    const data = await loadUserData();
+    if (!data.user_id) {                          
+        const meta = session.user.user_metadata;
+        await saveUserData({
+            user_name: meta.full_name || "user",
+            email: session.user.email,
+            avatar_url: meta.avatar_url || "https://uqfcdqsrqytejjrbjdan.supabase.co/storage/v1/object/public/avatars/avatermeme.jpg",
+            role: "user"
+        });
+    }
+    location.href = "event.html";
 });
 
-createEventCard("eventCard--mini", 2);
+loadEvents().then(function(events){
+    createEventCard("eventCard--mini", events, 2, "events");
+});
