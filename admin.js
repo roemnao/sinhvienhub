@@ -9,7 +9,6 @@ const inputAddress = $(".input-address");
 const inputDescription = $(".input-description");
 const inputStatus = $(".input-status");
 const btnSubmit = $(".btn-submit");
-const inputLink = $(".input-link");
 const eventList = $(".event-list");
 const localButton = $(".local-stronge");
 const localName = $(".local-name");
@@ -80,7 +79,6 @@ async function loadAdminEvents() {
         address: event.venue || "",
         description: event.disc || "",
         status: STATUS_KEYS[event.status] || "status1"
-        link: event.link || "",
     }));
 
     render();
@@ -88,29 +86,25 @@ async function loadAdminEvents() {
 
 
 function formatDate(value) {
-    if (!value) return {
-        day: "",
-        time: ""
-    };
-
     const date = new Date(value);
 
     return {
         day: date.toLocaleDateString("vi-VN", {
-            timeZone: "Asia/Ho_Chi_Minh",
             day: "2-digit",
             month: "2-digit",
-            year: "numeric"
+            year: "numeric",
+            timeZone: "Asia/Ho_Chi_Minh"
         }),
 
         time: date.toLocaleTimeString("vi-VN", {
-            timeZone: "Asia/Ho_Chi_Minh",
             hour: "2-digit",
             minute: "2-digit",
-            hour12: false
+            hour12: false,
+            timeZone: "Asia/Ho_Chi_Minh"
         })
     };
 }
+
 
 function createEventItem(event) {
     const item = document.createElement("div");
@@ -235,7 +229,7 @@ const row = {
     end: new Date(data.endTime).toISOString(),
     status: STATUS_DB[data.status],
     organizers: "BCN",
-    link: inputLink.value.trim() || null
+    link: "detail.html"
 };
 
     btnSubmit.disabled = true;
