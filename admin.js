@@ -79,7 +79,7 @@ async function loadAdminEvents() {
         time: toLocalDateTime(event.start),
         address: event.venue || "",
         description: event.disc || "",
-        status: STATUS_KEYS[event.status] || "status1"
+        status: STATUS_KEYS[event.status] || "status1",
         link: event.link || "",
     }));
 
