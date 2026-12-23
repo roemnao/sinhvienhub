@@ -70,7 +70,14 @@ if (remindBtn) {
         remindBtn.classList.remove("remindBtn--open");
     });
 
-    remindConfirm.addEventListener("click", function () {
+    remindConfirm.addEventListener("click", async function () {
+        const ok = await dangKyThongBaoDay(
+            "su-kien-1",
+            "Ngày hội Việc làm & Thực tập 2026",
+            new Date(Date.now() + 60000).toISOString()
+        );
+        if (!ok) return; 
+
         const info = remindConfig[selectedRemind];
         remindDoneTitle.textContent = `Đã đặt nhắc · trước ${info.label}`;
         remindDoneSub.textContent = info.doneSub;
@@ -92,4 +99,57 @@ if (remindBtn) {
         remindBtn.classList.remove("remindBtn--active");
         remindBtn.querySelector("span").textContent = "Nhắc tôi";
     });
+}
+
+const VAPID_PUBLIC_KEY = "BLTENYYW_NwZuvtWhVqMZzH5GrnVYhFsEgKK6-y248YceXWUkqEa2u63xpVki01Ef_Yilw8snUMedCDgKmk_glk";
+
+function urlBase64ToUint8Array(base64String) {
+    const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+    const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+    const rawData = window.atob(base64);
+    return Uint8Array.from([...rawData].map((char) => char.charCodeAt(0)));
+}
+
+async function dangKyThongBaoDay(eventId, eventTitle, remindAtISO) {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+        alert("Trình duyệt của bạn không hỗ trợ thông báo đẩy.");
+        return false;
+    }
+
+    const permission = await Notification.requestPermission();
+    if (permission !== "granted") {
+        alert("Bạn cần cho phép thông báo để nhận lời nhắc.");
+        return false;
+    }
+
+    const reg = await navigator.serviceWorker.register("/sw.js");
+    await navigator.serviceWorker.ready;
+
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+        sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+        });
+    }
+
+    const { data: { session } } = await db.auth.getSession();
+    if (!session) {
+        alert("Vui lòng đăng nhập để đặt nhắc.");
+        return false;
+    }
+
+    const { error } = await db.from("reminders").insert({
+        user_id: session.user.id,
+        event_id: eventId,
+        event_title: eventTitle,
+        remind_at: remindAtISO,
+        subscription: sub.toJSON()
+    });
+
+    if (error) {
+        console.error("Lỗi lưu lịch nhắc:", error);
+        return false;
+    }
+    return true;
 }
