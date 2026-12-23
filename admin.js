@@ -338,10 +338,12 @@ localButton.addEventListener("click", async () => {
     }, 1500);
 });
 
+loadAdminProfile().then(isAdmin => {
+    if (isAdmin) {
+        loadAdminEvents();
+    }
+});
 
-loadAdminEvents();
-
-// Lấy thông tin tài khoản Google
 async function loadAdminProfile() {
     const { data, error } = await db.auth.getUser();
 
@@ -352,7 +354,6 @@ async function loadAdminProfile() {
 
     const user = data.user;
 
-    // Kiểm tra đúng tài khoản Admin
     const ADMIN_UID = "58e4ecac-2cc4-4ce9-ad91-093949486c8c";
 
     if (user.id !== ADMIN_UID) {
