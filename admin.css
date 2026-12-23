@@ -47,16 +47,14 @@
     gap: 35px;
 }
 
-.user-info {
-    width: 205px;
-    height: 60px;
-    background-color: #1D1F23;
-    border-radius: 12px;
-    border: 1px solid #2C2F35;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
+.user-info .avatar {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
 }
 
 .username {
