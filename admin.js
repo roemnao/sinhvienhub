@@ -208,6 +208,7 @@ async function submitEvent() {
         name: inputName.value.trim(),
         type: inputType.value,
         time: inputTime.value,
+        endTime: inputEndTime.value,
         address: inputAddress.value.trim(),
         description: inputDescription.value.trim(),
         status: inputStatus.value || "status1"
