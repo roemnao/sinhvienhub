@@ -32,7 +32,7 @@
         </section>
 
         <section class="login__panel">
-            <form class="form">
+            <form class="form" id="loginForm" method="post">
                 <h2 class="form__title">Đăng nhập</h2>
                 <p class="form__subtitle">Đăng nhập bằng email hoặc tài khoản Google</p>
 
@@ -56,11 +56,11 @@
                         <input class="form__checkbox" type="checkbox" name="remember" checked>
                         Ghi nhớ đăng nhập
                     </label>
-                    <a class="form__link" href="#">Quên mật khẩu?</a>
+                    <a class="form__link" id="openForgot" href="#">Quên mật khẩu?</a>
                 </div>
                 <p class="login__alert" id="login__alert">*Đăng nhập thất bại, email hoặc mật khẩu không đúng vui lòng thử lại*</p>
 
-                <button class="button--primary" id="submit" type="button">
+                <button class="button--primary" id="submit" type="submit">
                     Đăng nhập
                     <img class="button__icon" src="assets/icons/right-arrow.svg" alt="">
                 </button>
@@ -72,10 +72,69 @@
                     Đăng nhập bằng Google
                 </button>
 
-                <p class="form__signup">Chưa có tài khoản? <a class="form__link" href="#">Đăng ký</a></p>
+                <p class="form__signup">Chưa có tài khoản? <a class="form__link" id="openSignup" href="#">Đăng ký</a></p>
             </form>
         </section>
     </main>
+
+    <dialog class="modal" id="signupDialog">
+        <form class="modal__card" id="signupForm" method="dialog">
+            <h2 class="modal__title">Đăng ký tài khoản</h2>
+
+            <div>
+                <label class="form__label" for="signupEmail">Email</label>
+                <div class="field">
+                    <img class="field__icon" src="assets/icons/mail.svg" alt="">
+                    <input class="field__input" id="signupEmail" name="email" type="email" placeholder="Nhập email" autocomplete="email" required>
+                </div>
+            </div>
+
+            <div>
+                <label class="form__label" for="signupPassword">Mật khẩu</label>
+                <div class="field">
+                    <img class="field__icon" src="assets/icons/lock.svg" alt="">
+                    <input class="field__input" id="signupPassword" name="password" type="password" placeholder="Ít nhất 6 ký tự" autocomplete="new-password" required>
+                </div>
+            </div>
+
+            <div>
+                <label class="form__label" for="signupConfirm">Nhập lại mật khẩu</label>
+                <div class="field">
+                    <img class="field__icon" src="assets/icons/lock.svg" alt="">
+                    <input class="field__input" id="signupConfirm" name="confirm" type="password" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required>
+                </div>
+            </div>
+
+            <p class="login__alert" id="signupAlert"></p>
+
+            <div class="modal__actions">
+                <button class="button--outline" type="button" id="signupCancel">Hủy</button>
+                <button class="button--light" type="submit" id="signupSubmit">Đăng ký</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="modal" id="forgotDialog">
+        <form class="modal__card" id="forgotForm" method="dialog">
+            <h2 class="modal__title">Quên mật khẩu</h2>
+
+            <div>
+                <label class="form__label" for="forgotEmail">Email</label>
+                <div class="field">
+                    <img class="field__icon" src="assets/icons/mail.svg" alt="">
+                    <input class="field__input" id="forgotEmail" name="email" type="email" placeholder="Nhập email đã đăng ký" autocomplete="email" required>
+                </div>
+            </div>
+
+            <p class="login__alert" id="forgotAlert"></p>
+
+            <div class="modal__actions">
+                <button class="button--outline" type="button" id="forgotCancel">Hủy</button>
+                <button class="button--light" type="submit" id="forgotSubmit">Gửi</button>
+            </div>
+        </form>
+    </dialog>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/database.js"></script>
     <script src="js/main.js"></script>

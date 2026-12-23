@@ -22,6 +22,14 @@ input {
     font: inherit;
 }
 
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #fff;
+    caret-color: #fff;
+    transition: background-color 600000s 0s;
+}
+
 img {
     display: block;
 }
@@ -374,6 +382,13 @@ img {
     color: #d4d6db;
     font-size: 12px;
     font-weight: 600;
+    overflow: hidden;
+}
+
+.user__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .user__name {
@@ -534,13 +549,21 @@ img {
 }
 
 .select__value {
+    appearance: none;
+    background: transparent url("../assets/icons/chevron-down.svg") no-repeat right center / 14px;
+    border: 0;
+    outline: 0;
+    padding-right: 22px;
+    field-sizing: content;
+    color: inherit;
+    font: inherit;
     font-weight: 600;
+    cursor: pointer;
 }
 
-.select__icon {
-    width: 14px;
-    height: 14px;
-    margin-left: 4px;
+.select__value option {
+    background: #1b1c20;
+    color: #fff;
 }
 
 .iconButton {
@@ -723,6 +746,10 @@ img {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
+}
+
+#events-featured {
+    grid-template-columns: 1fr;
 }
 
 .settings {
@@ -1000,6 +1027,7 @@ img {
     height: 72px;
     border-radius: 50%;
     background: #33353a;
+    object-fit: cover;
     font-size: 24px;
     font-weight: 700;
 }
@@ -1012,7 +1040,7 @@ img {
 
 .infoGrid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
 }
 
@@ -1802,5 +1830,129 @@ img {
 
     .option {
         flex-wrap: wrap;
+    }
+}
+
+.modal {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+}
+
+.modal::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.modal__card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 400px;
+    max-width: calc(100vw - 32px);
+    padding: 24px;
+    background: #1b1c1f;
+    border: 1px solid #2a2c30;
+    border-radius: 14px;
+}
+
+.modal__title {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.modal__avatarRow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.modal__avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #33353a;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.modal__actions .button--light {
+    flex: 0 0 auto;
+    padding: 0 20px;
+}
+
+.modal__avatar {
+    object-fit: cover;
+}
+
+@supports (appearance: base-select) {
+    .select__value,
+    .select__value::picker(select) {
+        appearance: base-select;
+    }
+
+    .select__value {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        background: transparent;
+        padding: 0;
+        line-height: 1;
+    }
+
+    .select__value::picker-icon {
+        content: "";
+        width: 14px;
+        height: 14px;
+        margin-left: 6px;
+        background: url("../assets/icons/chevron-down.svg") no-repeat center / 14px;
+        transition: rotate 0.2s;
+    }
+
+    .select__value:open::picker-icon {
+        rotate: 180deg;
+    }
+
+    .select__value::picker(select) {
+        margin-top: 8px;
+        padding: 6px;
+        min-width: 220px;
+        max-height: 320px;
+        background: #1b1c20;
+        border: 1px solid #2e3035;
+        border-radius: 10px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .select__value option {
+        padding: 9px 12px;
+        border-radius: 6px;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    .select__value option:hover,
+    .select__value option:focus {
+        background: #2a2c31;
+    }
+
+    .select__value option:checked {
+        background: #33353a;
+        font-weight: 700;
+    }
+
+    .select__value option::checkmark {
+        content: "";
     }
 }

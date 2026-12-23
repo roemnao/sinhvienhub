@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js" defer></script>
+</head>
+<body>
+    <div class="All">
+        <div class="header">
+            <div class="Title">
+                <h1>HỆ THỐNG QUẢN LÝ SỰ KIỆN - BCN</h1>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <img src="adminassets/Avatar.svg" alt="User Avatar" class="avatar">
+                    <span class="username">User Name</span>
+                    <img src="adminassets/logout.svg" alt="Đăng xuất" class="Đăng suất">
+                </div>
+                <div class="local-stronge">
+                    <img src="adminassets/Ellipse 1.svg" alt="Dock" class="Dock">
+                    <p class="local-name">Lưu vào LocalStorage</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="Main">
+            <div class="card-right">
+                <div class="title-card-right">
+                    <h1>HỆ THỐNG QUẢN LÝ SỰ KIỆN - BCN</h1>
+                </div>
+                <div class="name-event">
+                    <p>Tên Sự Kiện</p>
+                    <input type="text" placeholder="Tên sự kiện" class="input-name-event">
+                </div>
+                <div class="type-event">
+                    <p>Loại Sự Kiện</p>
+                    <select class="input-type-event">
+                        <option value="">Học Thuật/Học Bổng</option>
+                        <option value="type1">Học Thuật</option>
+                        <option value="type2">Học Bổng</option>
+                        <option value="type3">Học Phí</option>
+                    </select>
+                </div>
+                <div class="time-address">
+                    <div class="time">
+                        <p>Ngày giờ</p>
+                        <input type="datetime-local" class="input-time">
+                    </div>
+                    <div class="address">
+                        <p>Địa điểm</p>
+                        <input type="text" placeholder="Địa điểm" class="input-address">
+                    </div>
+                </div>
+                <hr class="divider" />
+                <div class="description">
+                    <p>Mô tả</p>
+                    <input placeholder="Mô tả sự kiện" class="input-description"></input>
+                </div>
+                <div class="status">
+                    <p>Trạng thái</p>
+                    <select class="input-status">
+                        <option value="">Đang diễn ra</option>
+                        <option value="status1">Đang diễn ra</option>
+                        <option value="status2">Sắp diễn ra</option>
+                        <option value="status3">Đã kết thúc</option>
+                    </select>
+                </div>
+                <div class="button">
+                    <button class="btn-submit">Đăng sự kiện</button>
+                </div>
+            </div>
+
+            <div class="card-left">
+                <div class="event-list">
+                    <div class="event-item">
+                        <div class="event-top">
+                            <div class="event-status">
+                                <img src="adminassets/Ellipse.svg" alt="Event 1">
+                                <p>Đang diễn ra</p>
+                            </div>
+                            <div class="event-top-type">
+                                <p>Học Thuật</p>
+                            </div>
+                        </div>
+                        <div class="event-mid">
+                            <div class="event-mid-name">
+                                <p>Tên sự kiện</p>
+                            </div>
+                        </div>
+                        <div class="event-bottom">
+                            <div class="bottom-layout">
+                                <div class="event-bottom-time">
+                                    <img src="adminassets/cal.svg" alt="Time">
+                                    <p>Hôm nay</p>
+                                    <p>08:00 AM</p>
+                                </div>
+                                <div class="event-bottom-address">
+                                    <img src="adminassets/pin.svg" alt="Location">
+                                    <p>Địa điểm</p>
+                                </div>
+                            </div>
+                            <div class="button-left">
+                                <button class="btn-view">Sửa</button>
+                                <button class="btn-edit">Xóa</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-top">
+                            <div class="event-status">
+                                <img src="adminassets/Ellipse.svg" alt="Event 1">
+                                <p>Đang diễn ra</p>
+                            </div>
+                            <div class="event-top-type">
+                                <p>Học Thuật</p>
+                            </div>
+                        </div>
+                        <div class="event-mid">
+                            <div class="event-mid-name">
+                                <p>Tên sự kiện</p>
+                            </div>
+                        </div>
+                        <div class="event-bottom">
+                            <div class="bottom-layout">
+                                <div class="event-bottom-time">
+                                    <img src="adminassets/cal.svg" alt="Time">
+                                    <p>Hôm nay</p>
+                                    <p>08:00 AM</p>
+                                </div>
+                                <div class="event-bottom-address">
+                                    <img src="adminassets/pin.svg" alt="Location">
+                                    <p>Địa điểm</p>
+                                </div>
+                            </div>
+                            <div class="button-left">
+                                <button class="btn-view">Sửa</button>
+                                <button class="btn-edit">Xóa</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-top">
+                            <div class="event-status">
+                                <img src="adminassets/Ellipse.svg" alt="Event 1">
+                                <p>Đang diễn ra</p>
+                            </div>
+                            <div class="event-top-type">
+                                <p>Học Thuật</p>
+                            </div>
+                        </div>
+                        <div class="event-mid">
+                            <div class="event-mid-name">
+                                <p>Tên sự kiện</p>
+                            </div>
+                        </div>
+                        <div class="event-bottom">
+                            <div class="bottom-layout">
+                                <div class="event-bottom-time">
+                                    <img src="adminassets/cal.svg" alt="Time">
+                                    <p>Hôm nay</p>
+                                    <p>08:00 AM</p>
+                                </div>
+                                <div class="event-bottom-address">
+                                    <img src="adminassets/pin.svg" alt="Location">
+                                    <p>Địa điểm</p>
+                                </div>
+                            </div>
+                            <div class="button-left">
+                                <button class="btn-view">Sửa</button>
+                                <button class="btn-edit">Xóa</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-top">
+                            <div class="event-status">
+                                <img src="adminassets/Ellipse.svg" alt="Event 1">
+                                <p>Đang diễn ra</p>
+                            </div>
+                            <div class="event-top-type">
+                                <p>Học Thuật</p>
+                            </div>
+                        </div>
+                        <div class="event-mid">
+                            <div class="event-mid-name">
+                                <p>Tên sự kiện</p>
+                            </div>
+                        </div>
+                        <div class="event-bottom">
+                            <div class="bottom-layout">
+                                <div class="event-bottom-time">
+                                    <img src="adminassets/cal.svg" alt="Time">
+                                    <p>Hôm nay</p>
+                                    <p>08:00 AM</p>
+                                </div>
+                                <div class="event-bottom-address">
+                                    <img src="adminassets/pin.svg" alt="Location">
+                                    <p>Địa điểm</p>
+                                </div>
+                            </div>
+                            <div class="button-left">
+                                <button class="btn-view">Sửa</button>
+                                <button class="btn-edit">Xóa</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-top">
+                            <div class="event-status">
+                                <img src="adminassets/Ellipse.svg" alt="Event 1">
+                                <p>Đang diễn ra</p>
+                            </div>
+                            <div class="event-top-type">
+                                <p>Học Thuật</p>
+                            </div>
+                        </div>
+                        <div class="event-mid">
+                            <div class="event-mid-name">
+                                <p>Tên sự kiện</p>
+                            </div>
+                        </div>
+                        <div class="event-bottom">
+                            <div class="bottom-layout">
+                                <div class="event-bottom-time">
+                                    <img src="adminassets/cal.svg" alt="Time">
+                                    <p>Hôm nay</p>
+                                    <p>08:00 AM</p>
+                                </div>
+                                <div class="event-bottom-address">
+                                    <img src="adminassets/pin.svg" alt="Location">
+                                    <p>Địa điểm</p>
+                                </div>
+                            </div>
+                            <div class="button-left">
+                                <button class="btn-view">Sửa</button>
+                                <button class="btn-edit">Xóa</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

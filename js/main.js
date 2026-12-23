@@ -25,6 +25,9 @@ customElements.define("event-card", class extends HTMLElement {
         }
 
         let text = statusText[card.status] || "Không xác định";
+        let state = card.status === "upcoming" && Number(card.remaining) > 0
+            ? `${text} · còn ${card.remaining} ngày`
+            : text;
         
         if (this.classList.contains("eventCard--saved")) {
             this.innerHTML = `
@@ -66,7 +69,7 @@ customElements.define("event-card", class extends HTMLElement {
                 <div class="eventCard__body">
                     <div class="eventCard__header">
                         <div class="eventCard__badge"><img class="eventCard__star" src="assets/icons/star.svg" alt="">Nổi bật</div>
-                        <div class="eventCard__state">sắp diễn ra - còn ${card.remaining} ngày</div>
+                        <div class="eventCard__state">${state}</div>
                     </div>
                     <h3 class="eventCard__title">${card.title}</h3>
                     <p class="eventCard__desc">${card.disc}</p>
@@ -122,7 +125,7 @@ customElements.define("event-card", class extends HTMLElement {
         }
     }
 });
-function splitDate(iso) {
+function splitDate(iso = "") {
     const tmp = new Date(iso);
     return {
         month:   "THG " + (tmp.getMonth() + 1),                                    
@@ -132,34 +135,48 @@ function splitDate(iso) {
         year:    tmp.getFullYear()                                                 
     };
 }
-function createEventCard(role, count) {
-    loadEvents().then(function(events){
-        for(let i = 0; i < count; i++){
-            if(!events[i]) break;
-            let card = document.createElement("event-card");
-            card.className = role;
+//eventCard eventCard--mini eventCard--featured
+function createEventCard(role = "", events = [], count = 0, outID = "") {
+    document.getElementById(outID).replaceChildren();
+    for(let i = 0; i < count; i++){
+        if(!events[i]) break;
+        let card = document.createElement("event-card");
+        card.className = role;
 
-            let tmp =   {status: events[i].status ?? "",
-                        classify: events[i].classify ?? "", 
-                        title: events[i].title ?? "", 
-                        disc: events[i].disc ?? "", 
-                        date: events[i].date ?? "", 
-                        venue: events[i].venue ?? "", 
-                        organizers: events[i].organizers ?? "",  
-                        link: events[i].link ?? "", 
-                        day: events[i].start_time ? splitDate(events[i].start_time).day : "", 
-                        month: events[i].start_time ? splitDate(events[i].start_time).month : "", 
-                        weekday: events[i].start_time ? splitDate(events[i].start_time).weekday : "", 
-                        remaining: String((new Date(events[i].start_time) - Date.now()) / 8640000)};
-            for (const key in tmp) {
-                card.setAttribute(key, tmp[key]);
-            }
-            document.getElementById("events").appendChild(card);
+        let tmp =   {status: events[i].status ?? "",
+                    classify: events[i].classify ?? "", 
+                    title: events[i].title ?? "", 
+                    disc: events[i].disc ?? "", 
+                    date: events[i].date ?? "", 
+                    venue: events[i].venue ?? "", 
+                    organizers: events[i].organizers ?? "",  
+                    link: events[i].link ?? "", 
+                    day: events[i].start ? splitDate(events[i].start).day : "", 
+                    month: events[i].start ? splitDate(events[i].start).month : "", 
+                    weekday: events[i].start ? splitDate(events[i].start).weekday : "", 
+                    remaining: events[i].start ? String((new Date(events[i].start) - Date.now()) / 86400000) : ""};
+        for (const key in tmp) {
+            card.setAttribute(key, tmp[key]);
         }
-    });
+        
+        document.getElementById(outID).appendChild(card);
+    }
 }
-function loadweb(){
-    
+async function initProfile() {
+    const session = (await db.auth.getSession()).data.session;
+    if (!session) return false;
+
+    const meta = session.user.user_metadata;
+    const defaultUser = {
+        user_name: meta.full_name || "user",
+        email: session.user.email,
+        avatar_url: meta.avatar_url || "https://uqfcdqsrqytejjrbjdan.supabase.co/storage/v1/object/public/avatars/avatermeme.jpg",
+        role: "user"
+    }
+    await saveUserData(defaultUser);
+    return defaultUser;
+}
+async function loadweb(){
     if (!(location.pathname == "/" || location.pathname.endsWith("/index") || location.pathname.endsWith("/index.html"))) {
         db.auth.getSession().then(function(result) {
             if (!result.data.session) location.href = "/";
@@ -168,15 +185,20 @@ function loadweb(){
 
     const logout = document.getElementById("logout");
     if (logout) {
-        logout.onclick = async function(tag) {
+        logout.onclick = async function() {
             await db.auth.signOut();
             location.href = "/";
         };
     }
-    loadUserData().then(function(user){
+    
+    loadUserData().then(async function(user){
+        if (!user){
+            user = await initProfile();
+        }
+        if (!document.getElementById("userName")) return;
         document.getElementById("userName").textContent = user.user_name || "User name";
+        document.getElementById("avatar").src = user.avatar_url || "";
     });
 }
 
 loadweb();
-
