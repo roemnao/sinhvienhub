@@ -613,3 +613,37 @@
     font-weight: 500;
     color: #FFFFFF;
 }
+.status-link {
+    width: 564px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.status-link .status,
+.status-link .link-event {
+    width: 50%;
+    height: 77px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.status-link p {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    line-height: 24px;
+    color: #FFFFFF;
+}
+
+.input-link {
+    width: 100%;
+    height: 48px;
+    background-color: #1D1F23;
+    border: 1px solid #2C2F35;
+    border-radius: 8px;
+    padding: 0 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #FFFFFF;
+}
