@@ -1896,6 +1896,29 @@ img {
     object-fit: cover;
 }
 
+.eventCard__iconBtn--remind,
+.eventCard__bell {
+    cursor: pointer;
+    border: 1px solid #e4e4e7;
+}
+
+.eventCard__bell.is-reminded {
+    background: #111214;
+    border-color: #111214;
+}
+
+.eventCard__bell.is-reminded img {
+    filter: brightness(0) invert(1);
+}
+
+.remindPopover--floating {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: auto;
+    z-index: 1000;
+}
+
 @supports (appearance: base-select) {
     .select__value,
     .select__value::picker(select) {

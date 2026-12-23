@@ -12,7 +12,9 @@ customElements.define("event-card", class extends HTMLElement {
             day: "00" , 
             month: "THG 0", 
             weekday: "Chủ nhật",
-            remaining: "0"
+            remaining: "0",
+            "event-id": "",
+            start: ""
         };
         let statusText = {
             ongoing: "Đang diễn ra",
@@ -40,8 +42,9 @@ customElements.define("event-card", class extends HTMLElement {
                     <div class="eventCard__header">
                         <div class="eventCard__badge"><img class="eventCard__star" src="assets/icons/star.svg" alt="">Nổi bật</div>
                         <div class="eventCard__state">Sắp diễn ra · còn ${card.remaining} ngày</div>
-                        <span class="eventCard__bell"><img src="assets/icons/bell.svg" alt=""></span>
-                    </div>
+                        <button type="button" class="eventCard__bell" data-remind-btn data-event-id="${card["event-id"]}" data-event-title="${card.title}" data-event-start="${card.start}" title="Nhắc sự kiện">
+                            <img src="assets/icons/bell.svg" alt="Nhắc sự kiện">
+                        </button>
                     <h3 class="eventCard__title">${card.title}</h3>
                     <p class="eventCard__desc">${card.disc}</p>
                     <div class="eventCard__info">
@@ -70,6 +73,9 @@ customElements.define("event-card", class extends HTMLElement {
                     <div class="eventCard__header">
                         <div class="eventCard__badge"><img class="eventCard__star" src="assets/icons/star.svg" alt="">Nổi bật</div>
                         <div class="eventCard__state">${state}</div>
+                        <button type="button" class="eventCard__bell" data-remind-btn data-event-id="${card["event-id"]}" data-event-title="${card.title}" data-event-start="${card.start}" title="Nhắc sự kiện">
+                            <img src="assets/icons/bell.svg" alt="Nhắc sự kiện">
+                        </button>
                     </div>
                     <h3 class="eventCard__title">${card.title}</h3>
                     <p class="eventCard__desc">${card.disc}</p>
@@ -105,9 +111,9 @@ customElements.define("event-card", class extends HTMLElement {
                             <span class="eventCard__iconBtn eventCard__iconBtn--save ${isSaved ? "is-saved" : ""}" title="${isSaved ? "Đã lưu" : "Chưa lưu"}">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
                             </span>
-                            <span class="eventCard__iconBtn eventCard__iconBtn--remind ${isReminded ? "is-reminded" : ""}" title="${isReminded ? "Đang nhắc" : "Chưa đặt nhắc"}">
+                            <button type="button" class="eventCard__iconBtn eventCard__iconBtn--remind ${isReminded ? "is-reminded" : ""}" data-remind-btn data-event-id="${card["event-id"]}" data-event-title="${card.title}" data-event-start="${card.start}" title="${isReminded ? "Đang nhắc" : "Đặt nhắc sự kiện"}">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-                            </span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -143,18 +149,22 @@ function createEventCard(role = "", events = [], count = 0, outID = "") {
         let card = document.createElement("event-card");
         card.className = role;
 
-        let tmp =   {status: events[i].status ?? "",
-                    classify: events[i].classify ?? "", 
-                    title: events[i].title ?? "", 
-                    disc: events[i].disc ?? "", 
-                    date: events[i].date ?? "", 
-                    venue: events[i].venue ?? "", 
-                    organizers: events[i].organizers ?? "",  
-                    link: events[i].link ?? "", 
-                    day: events[i].start ? splitDate(events[i].start).day : "", 
-                    month: events[i].start ? splitDate(events[i].start).month : "", 
-                    weekday: events[i].start ? splitDate(events[i].start).weekday : "", 
-                    remaining: events[i].start ? String((new Date(events[i].start) - Date.now()) / 86400000) : ""};
+        let tmp = {
+            "event-id": events[i].id ?? "",
+            start: events[i].start ?? "",
+            status: events[i].status ?? "",
+            classify: events[i].classify ?? "",
+            title: events[i].title ?? "",
+            disc: events[i].disc ?? "",
+            date: events[i].date ?? "",
+            venue: events[i].venue ?? "",
+            organizers: events[i].organizers ?? "",
+            link: events[i].link ?? "",
+            day: events[i].start ? splitDate(events[i].start).day : "",
+            month: events[i].start ? splitDate(events[i].start).month : "",
+            weekday: events[i].start ? splitDate(events[i].start).weekday : "",
+            remaining: events[i].start ? String(Math.ceil((new Date(events[i].start) - Date.now()) / 86400000)) : ""
+        };
         for (const key in tmp) {
             card.setAttribute(key, tmp[key]);
         }
