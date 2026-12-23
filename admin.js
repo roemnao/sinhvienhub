@@ -9,6 +9,7 @@ const inputAddress = $(".input-address");
 const inputDescription = $(".input-description");
 const inputStatus = $(".input-status");
 const btnSubmit = $(".btn-submit");
+const inputLink = $(".input-link");
 const eventList = $(".event-list");
 const localButton = $(".local-stronge");
 const localName = $(".local-name");
@@ -79,6 +80,7 @@ async function loadAdminEvents() {
         address: event.venue || "",
         description: event.disc || "",
         status: STATUS_KEYS[event.status] || "status1"
+        link: event.link || "",
     }));
 
     render();
@@ -233,7 +235,7 @@ const row = {
     end: new Date(data.endTime).toISOString(),
     status: STATUS_DB[data.status],
     organizers: "BCN",
-    link: "detail.html"
+    link: inputLink.value.trim() || null
 };
 
     btnSubmit.disabled = true;
