@@ -569,3 +569,47 @@
 .event-list::-webkit-scrollbar-thumb:hover {
     background-color: #525763;
 }
+
+
+/* Chỉnh đồng bộ 3 ô thời gian và địa điểm */
+.time-address {
+    width: 564px;
+    height: 77px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+}
+
+.time-address .time,
+.time-address .address {
+    width: 100%;
+    min-width: 0;
+    height: 77px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.time-address .input-time,
+.time-address .input-end-time,
+.time-address .input-address {
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding: 0 10px;
+    background-color: #1D1F23;
+    border: 1px solid #2C2F35;
+    border-radius: 8px;
+    color: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.time-address p {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: #FFFFFF;
+}
