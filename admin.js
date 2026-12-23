@@ -390,14 +390,21 @@ async function loadAdminProfile() {
 
 const logoutButton = $('img[alt="Đăng xuất"]');
 
-logoutButton.style.cursor = "pointer";
+if (logoutButton) {
+    logoutButton.style.cursor = "pointer";
 
-logoutButton.addEventListener("click", () => {
-    if (!confirm("Bạn muốn đăng xuất?")) return;
+    logoutButton.addEventListener("click", async () => {
+        if (!confirm("Bạn muốn đăng xuất?")) return;
 
-    sessionStorage.removeItem("role");
-    sessionStorage.removeItem("name");
-    sessionStorage.removeItem("avatar");
+        const { error } = await db.auth.signOut();
 
-    location.replace("login.html");
-});
+        if (error) {
+            alert("Lỗi đăng xuất: " + error.message);
+            return;
+        }
+
+        sessionStorage.clear();
+
+        location.replace("index.html");
+    });
+}
