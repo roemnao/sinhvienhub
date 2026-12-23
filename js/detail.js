@@ -1,5 +1,6 @@
 const registerBtn = document.getElementById("registerBtn");
 const saveEventBtn = document.getElementById("saveEventBtn");
+const currentEventId = new URLSearchParams(location.search).get("id") || "su-kien-1";
 
 if (registerBtn) {
     registerBtn.addEventListener("click", function () {
@@ -163,8 +164,6 @@ async function dangKyThongBaoDay(eventId, eventTitle, remindAtISO) {
     }
     return true;
 }
-
-const currentEventId = new URLSearchParams(location.search).get("id") || "su-kien-1";
 
 async function xoaLichNhac(eventId) {
     const { data: { session } } = await db.auth.getSession();
