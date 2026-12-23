@@ -341,11 +341,50 @@ localButton.addEventListener("click", async () => {
 
 loadAdminEvents();
 
-$(".username").textContent =
-    sessionStorage.getItem("name") || "User Name";
+// Lấy thông tin tài khoản Google
+async function loadAdminProfile() {
+    const { data, error } = await db.auth.getUser();
 
-$(".avatar").src =
-    sessionStorage.getItem("avatar") || "adminassets/Avatar.svg";
+    if (error || !data.user) {
+        location.replace("index.html");
+        return;
+    }
+
+    const user = data.user;
+
+    // Kiểm tra đúng tài khoản Admin
+    const ADMIN_UID = "58e4ecac-2cc4-4ce9-ad91-093949486c8c";
+
+    if (user.id !== ADMIN_UID) {
+        alert("Bạn không có quyền truy cập trang Admin!");
+        location.replace("event.html");
+        return;
+    }
+
+    const googleInfo = user.user_metadata || {};
+
+    const name =
+        googleInfo.full_name ||
+        googleInfo.name ||
+        user.email ||
+        "Admin";
+
+    const avatar =
+        googleInfo.avatar_url ||
+        googleInfo.picture ||
+        "adminassets/Avatar.svg";
+
+    $(".username").textContent = name;
+    $(".avatar").src = avatar;
+
+    $(".avatar").referrerPolicy = "no-referrer";
+
+    $(".avatar").onerror = function () {
+        this.src = "adminassets/Avatar.svg";
+    };
+
+    return true;
+}
 
 
 const logoutButton = $('img[alt="Đăng xuất"]');
