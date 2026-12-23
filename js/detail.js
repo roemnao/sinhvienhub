@@ -76,8 +76,9 @@ if (remindBtn) {
         remindDoneSub.textContent = info.doneSub;
 
         remindPopover.hidden = true;
-        remindBtn.hidden = true;
         remindBtn.classList.remove("remindBtn--open");
+        remindBtn.classList.add("remindBtn--active");
+        remindBtn.querySelector("span").textContent = "Đang nhắc";
         remindDone.hidden = false;
     });
 
@@ -88,6 +89,7 @@ if (remindBtn) {
     remindOff.addEventListener("click", function () {
         remindDone.hidden = true;
         remindPopover.hidden = true;
-        remindBtn.hidden = false;
+        remindBtn.classList.remove("remindBtn--active");
+        remindBtn.querySelector("span").textContent = "Nhắc tôi";
     });
 }

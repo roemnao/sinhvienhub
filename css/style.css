@@ -1726,6 +1726,16 @@ img {
     font-weight: 700;
 }
 
+.remindBtn--active {
+    background: #f4f4f5;
+    border-color: #e4e4e7;
+    color: #111214;
+}
+
+.remindBtn--active .remindBtn__icon {
+    fill: #111214;
+}
+
 @media (max-width: 960px) {
     .detailGrid {
         grid-template-columns: 1fr;
