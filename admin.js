@@ -219,17 +219,18 @@ async function submitEvent() {
         return;
     }
 
-    const row = {
-        title: data.name,
-        classify: TYPES[data.type],
-        venue: data.address,
-        disc: data.description,
-        date: new Date(data.time).toLocaleString("vi-VN"),
-        start: new Date(data.time).toISOString(),
-        status: STATUS_DB[data.status],
-        organizers: "BCN",
-        link: "detail.html"
-    };
+const row = {
+    title: data.name,
+    classify: TYPES[data.type],
+    venue: data.address,
+    disc: data.description,
+    date: new Date(data.time).toLocaleString("vi-VN"),
+    start: new Date(data.time).toISOString(),
+    end: new Date(data.endTime).toISOString(),
+    status: STATUS_DB[data.status],
+    organizers: "BCN",
+    link: "detail.html"
+};
 
     btnSubmit.disabled = true;
 
