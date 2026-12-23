@@ -93,12 +93,17 @@ if (remindBtn) {
         remindPopover.hidden = false;
     });
 
-    remindOff.addEventListener("click", function () {
+    remindOff.addEventListener("click", async function () {
+        const ok = await xoaLichNhac(currentEventId);
+        if (!ok) return;
+
         remindDone.hidden = true;
         remindPopover.hidden = true;
         remindBtn.classList.remove("remindBtn--active");
         remindBtn.querySelector("span").textContent = "Nhắc tôi";
     });
+
+    taiTrangThaiNhac(currentEventId);
 }
 
 const VAPID_PUBLIC_KEY = "BLTENYYW_NwZuvtWhVqMZzH5GrnVYhFsEgKK6-y248YceXWUkqEa2u63xpVki01Ef_Yilw8snUMedCDgKmk_glk";
@@ -139,6 +144,11 @@ async function dangKyThongBaoDay(eventId, eventTitle, remindAtISO) {
         return false;
     }
 
+    await db
+        .from("reminders")
+        .delete()
+        .eq("user_id", session.user.id)
+        .eq("event_id", eventId);
     const { error } = await db.from("reminders").insert({
         user_id: session.user.id,
         event_id: eventId,
@@ -152,4 +162,55 @@ async function dangKyThongBaoDay(eventId, eventTitle, remindAtISO) {
         return false;
     }
     return true;
+}
+
+const currentEventId = new URLSearchParams(location.search).get("id") || "su-kien-1";
+
+async function xoaLichNhac(eventId) {
+    const { data: { session } } = await db.auth.getSession();
+    if (!session) return false;
+
+    const { error } = await db
+        .from("reminders")
+        .delete()
+        .eq("user_id", session.user.id)
+        .eq("event_id", eventId);
+
+    if (error) {
+        console.error("Lỗi xóa lịch nhắc:", error);
+        alert("Không thể tắt nhắc, vui lòng thử lại!");
+        return false;
+    }
+    return true;
+}
+
+async function taiTrangThaiNhac(eventId) {
+    const { data: { session } } = await db.auth.getSession();
+    if (!session) return;
+
+    const { data, error } = await db
+        .from("reminders")
+        .select("*")
+        .eq("user_id", session.user.id)
+        .eq("event_id", eventId)
+        .eq("sent", false)
+        .order("created_at", { ascending: false })
+        .limit(1);
+
+    if (error || !data || data.length === 0) return;
+
+    const item = data[0];
+    const remindTime = new Date(item.remind_at).toLocaleString("vi-VN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+    });
+
+    remindBtn.classList.add("remindBtn--active");
+    remindBtn.querySelector("span").textContent = "Đang nhắc";
+    if (remindDoneTitle) remindDoneTitle.textContent = "Đã đặt nhắc";
+    if (remindDoneSub) remindDoneSub.textContent = `Sẽ thông báo lúc ${remindTime}`;
+    remindDone.hidden = false;
 }
