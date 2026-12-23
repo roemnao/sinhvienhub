@@ -86,25 +86,29 @@ async function loadAdminEvents() {
 
 
 function formatDate(value) {
+    if (!value) return {
+        day: "",
+        time: ""
+    };
+
     const date = new Date(value);
 
     return {
         day: date.toLocaleDateString("vi-VN", {
+            timeZone: "Asia/Ho_Chi_Minh",
             day: "2-digit",
             month: "2-digit",
-            year: "numeric",
-            timeZone: "Asia/Ho_Chi_Minh"
+            year: "numeric"
         }),
 
         time: date.toLocaleTimeString("vi-VN", {
+            timeZone: "Asia/Ho_Chi_Minh",
             hour: "2-digit",
             minute: "2-digit",
-            hour12: false,
-            timeZone: "Asia/Ho_Chi_Minh"
+            hour12: false
         })
     };
 }
-
 
 function createEventItem(event) {
     const item = document.createElement("div");
