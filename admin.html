@@ -66,14 +66,24 @@
                     <p>Mô tả</p>
                     <input placeholder="Mô tả sự kiện" class="input-description"></input>
                 </div>
-                <div class="status">
-                    <p>Trạng thái</p>
-                    <select class="input-status">
-                        <option value="">Đang diễn ra</option>
-                        <option value="status1">Đang diễn ra</option>
-                        <option value="status2">Sắp diễn ra</option>
-                        <option value="status3">Đã kết thúc</option>
-                    </select>
+                <div class="status-link">
+                    <div class="status">
+                        <p>Trạng thái</p>
+                        <select class="input-status">
+                            <option value="status2">Sắp diễn ra</option>
+                            <option value="status1">Đang diễn ra</option>
+                            <option value="status3">Đã kết thúc</option>
+                        </select>
+                    </div>
+
+                    <div class="link-event">
+                        <p>Link</p>
+                        <input
+                            type="url"
+                            class="input-link"
+                            placeholder="Link sự kiện"
+                        >
+                    </div>
                 </div>
                 <div class="button">
                     <button class="btn-submit">Đăng sự kiện</button>
