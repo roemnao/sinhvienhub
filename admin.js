@@ -49,6 +49,7 @@ function toLocalDateTime(value) {
     if (!value) return "";
 
     const date = new Date(value);
+
     const offset = date.getTimezoneOffset();
 
     return new Date(date.getTime() - offset * 60000)
@@ -87,10 +88,18 @@ function formatDate(value) {
     const date = new Date(value);
 
     return {
-        day: date.toLocaleDateString("vi-VN"),
+        day: date.toLocaleDateString("vi-VN", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            timeZone: "Asia/Ho_Chi_Minh"
+        }),
+
         time: date.toLocaleTimeString("vi-VN", {
             hour: "2-digit",
-            minute: "2-digit"
+            minute: "2-digit",
+            hour12: false,
+            timeZone: "Asia/Ho_Chi_Minh"
         })
     };
 }
