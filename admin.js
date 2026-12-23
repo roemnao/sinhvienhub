@@ -4,6 +4,7 @@ const $ = (selector) => document.querySelector(selector);
 const inputName = $(".input-name-event");
 const inputType = $(".input-type-event");
 const inputTime = $(".input-time");
+const inputEndTime = $(".input-end-time");
 const inputAddress = $(".input-address");
 const inputDescription = $(".input-description");
 const inputStatus = $(".input-status");
