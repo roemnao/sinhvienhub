@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+    <title>svhub</title>
+</head>
+<body>
+    <main class="login">
+        <section class="login__intro">
+            <header class="brand">
+                <div class="brand__logo"><img class="brand__image" src="assets/logo.svg" alt="logo"></div>
+                <div class="brand__text">
+                    <p class="brand__name">svhub</p>
+                    <p class="brand__tagline">Bảng tin sinh viên</p>
+                </div>
+            </header>
+            <div class="hero__events" id="events">
+                    
+            </div>
+            
+            <footer class="login__copyright">© 2026 svhub · Dành cho sinh viên</footer>
+        </section>
+
+        <section class="login__panel">
+            <form class="form" id="resetForm" method="post">
+                <h2 class="form__title">Đặt lại mật khẩu</h2>
+                <p class="form__subtitle">Nhập mật khẩu mới cho tài khoản của bạn</p>
+
+                <label class="form__label" for="newPassword">Mật khẩu mới</label>
+                <div class="field">
+                    <img class="field__icon" src="assets/icons/lock.svg" alt="">
+                    <input class="field__input" id="newPassword" name="password" type="password" placeholder="Ít nhất 6 ký tự" autocomplete="new-password" required>
+                </div>
+
+                <label class="form__label" for="confirmPassword">Nhập lại mật khẩu</label>
+                <div class="field">
+                    <img class="field__icon" src="assets/icons/lock.svg" alt="">
+                    <input class="field__input" id="confirmPassword" name="confirm" type="password" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required>
+                </div>
+
+                <p class="login__alert" id="resetAlert"></p>
+
+                <button class="button--primary" type="submit">
+                    Lưu mật khẩu
+                    <img class="button__icon" src="assets/icons/right-arrow.svg" alt="">
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/database.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/reset.js"></script>
+</body>
+</html>
