@@ -177,7 +177,7 @@ async function initProfile() {
     return defaultUser;
 }
 async function loadweb(){
-    if (!(location.pathname == "/" || location.pathname.endsWith("/index") || location.pathname.endsWith("/index.html"))) {
+    if (!(location.pathname == "/" || location.pathname.endsWith("/index") || location.pathname.endsWith("/index.html") || location.pathname.endsWith("/reset") || location.pathname.endsWith("/reset.html"))) {
         db.auth.getSession().then(function(result) {
             if (!result.data.session) location.href = "/";
         });
