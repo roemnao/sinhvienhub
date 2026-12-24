@@ -40,7 +40,6 @@ customElements.define("event-card", class extends HTMLElement {
                 </div>
                 <div class="eventCard__body">
                     <div class="eventCard__header">
-                        <div class="eventCard__badge"><img class="eventCard__star" src="assets/icons/star.svg" alt="">Nổi bật</div>
                         <div class="eventCard__state">${state}</div>
                         <button type="button" class="eventCard__bell" data-remind-btn data-event-id="${card["event-id"]}" data-event-title="${card.title}" data-event-start="${card.start}" title="Nhắc sự kiện">
                             <img src="assets/icons/bell.svg" alt="Nhắc sự kiện">
