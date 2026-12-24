@@ -65,6 +65,9 @@ async function loadweb(){
         showProfile(userName, avatar);
         document.getElementById("editProfile").close();
     };
+    document.getElementById("changePassword").onclick = function(){
+        location.href = "reset.html";
+    }
 
 }
 loadweb();
