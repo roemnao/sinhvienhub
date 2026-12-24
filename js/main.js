@@ -27,6 +27,13 @@ customElements.define("event-card", class extends HTMLElement {
         }
 
         let text = statusText[card.status] || "Không xác định";
+        let countdownText = card.status === "upcoming" ? formatCountdown(card.start) : "";
+        let countdownHTML = countdownText
+            ? `<p class="eventCard__meta eventCard__countdown">
+                   <img class="eventCard__icon" src="assets/icons/clock.svg" alt="">
+                   ${countdownText}
+               </p>`
+            : "";
         let state = card.status === "upcoming" && Number(card.remaining) > 0
             ? `${text} · còn ${card.remaining} ngày`
             : text;
@@ -40,7 +47,7 @@ customElements.define("event-card", class extends HTMLElement {
                 </div>
                 <div class="eventCard__body">
                     <div class="eventCard__header">
-                        <div class="eventCard__state">${state}</div>
+                        <div class="eventCard__state">${text}</div>
                         <button type="button" class="eventCard__bell" data-remind-btn data-event-id="${card["event-id"]}" data-event-title="${card.title}" data-event-start="${card.start}" title="Nhắc sự kiện">
                             <img src="assets/icons/bell.svg" alt="Nhắc sự kiện">
                         </button>
@@ -50,6 +57,7 @@ customElements.define("event-card", class extends HTMLElement {
                     <div class="eventCard__info">
                         <p class="eventCard__meta"><img class="eventCard__icon" src="assets/icons/calender.svg" alt="">${card.date}</p>
                         <p class="eventCard__meta"><img class="eventCard__icon" src="assets/icons/pin.svg" alt="">${card.venue}</p>
+                        ${countdownHTML}
                     </div>
                 </div>
                 <div class="eventCard__actions">
@@ -72,7 +80,7 @@ customElements.define("event-card", class extends HTMLElement {
                 <div class="eventCard__body">
                     <div class="eventCard__header">
                         <div class="eventCard__badge"><img class="eventCard__star" src="assets/icons/star.svg" alt="">Nổi bật</div>
-                        <div class="eventCard__state">${state}</div>
+                        <div class="eventCard__state">${text}</div>
                         <button type="button" class="eventCard__bell" data-remind-btn data-event-id="${card["event-id"]}" data-event-title="${card.title}" data-event-start="${card.start}" title="Nhắc sự kiện">
                             <img src="assets/icons/bell.svg" alt="Nhắc sự kiện">
                         </button>
@@ -82,6 +90,7 @@ customElements.define("event-card", class extends HTMLElement {
                     <div class="eventCard__info">
                         <p class="eventCard__meta"><img class="eventCard__icon" src="assets/icons/calender.svg" alt="">${card.date}</p>
                         <p class="eventCard__meta"><img class="eventCard__icon" src="assets/icons/pin.svg" alt="">${card.venue}</p>
+                        ${countdownHTML}
                     </div>
                 </div>
                 <div class="eventCard__actions">
@@ -123,6 +132,7 @@ customElements.define("event-card", class extends HTMLElement {
                 <div class="eventCard__info">
                     <p class="eventCard__meta"><img class="eventCard__icon" src="assets/icons/calender.svg" alt="">${card.date}</p>
                     <p class="eventCard__meta"><img class="eventCard__icon" src="assets/icons/pin.svg" alt="">${card.venue}</p>
+                    ${countdownHTML}
                 </div>
                 <div class="eventCard__footer">
                     <p class="eventCard__organizers">${card.organizers}</p>
@@ -131,6 +141,22 @@ customElements.define("event-card", class extends HTMLElement {
         }
     }
 });
+
+function formatCountdown(iso = "") {
+    if (!iso) return "";
+    const diffMs = new Date(iso).getTime() - Date.now();
+    if (isNaN(diffMs) || diffMs <= 0) return "";
+
+    const diffMins = Math.floor(diffMs / 60000);
+    const diffHours = Math.floor(diffMs / 3600000);
+    const diffDays = Math.floor(diffMs / 86400000);
+
+    if (diffDays >= 1) return `Còn ${diffDays} ngày`;
+    if (diffHours >= 1) return `Còn ${diffHours} giờ`;
+    if (diffMins >= 1) return `Còn ${diffMins} phút`;
+    return "Sắp bắt đầu";
+}
+
 function splitDate(iso = "") {
     const tmp = new Date(iso);
     return {
