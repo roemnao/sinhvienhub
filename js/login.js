@@ -1,18 +1,17 @@
-const toggle = document.getElementById("toggle");
-const password = document.getElementById("password");
-const email = document.getElementById("email");
-const loginForm = document.getElementById("loginForm");
 const loginAlert = document.getElementById("login__alert");
-const google = document.getElementById("google");
+const signupDialog = document.getElementById("signupDialog");
+const signupAlert = document.getElementById("signupAlert");
+const signupPassword = document.getElementById("signupPassword").value;
+const forgotAlert = document.getElementById("forgotAlert");
 
-toggle.onclick = function() {
-    password.type = (password.type == "password") ? "text" : "password"; 
+document.getElementById("toggle").onclick = function() {
+    document.getElementById("password").type = (password.type == "password") ? "text" : "password"; 
 };
-loginForm.onsubmit = async function(e) {
+document.getElementById("loginForm").onsubmit = async function(e) {
     e.preventDefault();
     const result = await db.auth.signInWithPassword({
-        email: email.value.trim(),
-        password: password.value
+        email: document.getElementById("email").value.trim(),
+        password: document.getElementById("password").value
     });
     if (result.error) {
         if (result.error.message.includes("not confirmed")) {
@@ -26,7 +25,7 @@ loginForm.onsubmit = async function(e) {
     }
     location.href = "event.html";
 }
-google.onclick = async function() {
+ document.getElementById("google").onclick = async function() {
     await db.auth.signInWithOAuth({
         provider: "google",
         options: { redirectTo: "https://svhub.vercel.app/event" },
@@ -42,8 +41,6 @@ loadEvents().then(function(events){
     createEventCard("eventCard--mini", events, 2, "events");
 });
 
-const signupDialog = document.getElementById("signupDialog");
-const signupAlert = document.getElementById("signupAlert");
 
 document.getElementById("openSignup").onclick = function(e) {
     e.preventDefault();
@@ -56,8 +53,7 @@ document.getElementById("signupCancel").onclick = function() {
 
 document.getElementById("signupForm").onsubmit = async function(e) {
     e.preventDefault();
-    const signupEmail = document.getElementById("signupEmail").value.trim();
-    const signupPassword = document.getElementById("signupPassword").value;
+    
 
     signupAlert.style.display = "block";
     if (signupPassword.length < 6) {
@@ -69,7 +65,7 @@ document.getElementById("signupForm").onsubmit = async function(e) {
         return;
     }
 
-    const result = await db.auth.signUp({ email: signupEmail, password: signupPassword });
+    const result = await db.auth.signUp({ email: document.getElementById("signupEmail").value.trim(), password: signupPassword });
     if (result.error) {
         if (result.error.message.includes("rate limit")) {
             signupAlert.textContent = "*Gửi email quá nhiều lần, vui lòng thử lại sau 1 giờ*";
@@ -87,16 +83,13 @@ document.getElementById("signupForm").onsubmit = async function(e) {
     }
 };
 
-const forgotDialog = document.getElementById("forgotDialog");
-const forgotAlert = document.getElementById("forgotAlert");
-
 document.getElementById("openForgot").onclick = function(e) {
     e.preventDefault();
     forgotAlert.style.display = "none";
-    forgotDialog.showModal();
+    document.getElementById("forgotDialog").showModal();
 };
 document.getElementById("forgotCancel").onclick = function() {
-    forgotDialog.close();
+    document.getElementById("forgotDialog").close();
 };
 
 document.getElementById("forgotForm").onsubmit = async function(e) {
