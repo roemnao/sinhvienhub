@@ -50,3 +50,40 @@ async function loadEvents() {
     const result = await db.from("events").select("*");
     return result.data ?? []
 }
+
+async function loadSavedEventIds() {
+    const { data: { session } } = await db.auth.getSession();
+    if (!session) return [];
+    const { data, error } = await db
+        .from("saved_events")
+        .select("event_id")
+        .eq("user_id", session.user.id);
+    if (error) {
+        console.error("Lỗi tải danh sách đã lưu:", error.message);
+        return [];
+    }
+    return (data ?? []).map(row => String(row.event_id));
+}
+
+async function saveEventForUser(eventId) {
+    const { data: { session } } = await db.auth.getSession();
+    if (!session) return false;
+    const { error } = await db.from("saved_events").upsert(
+        { user_id: session.user.id, event_id: Number(eventId) },
+        { onConflict: "user_id,event_id" }
+    );
+    if (error) console.error("Lỗi lưu sự kiện:", error.message);
+    return !error;
+}
+
+async function unsaveEventForUser(eventId) {
+    const { data: { session } } = await db.auth.getSession();
+    if (!session) return false;
+    const { error } = await db
+        .from("saved_events")
+        .delete()
+        .eq("user_id", session.user.id)
+        .eq("event_id", Number(eventId));
+    if (error) console.error("Lỗi bỏ lưu sự kiện:", error.message);
+    return !error;
+}

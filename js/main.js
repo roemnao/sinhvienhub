@@ -41,10 +41,11 @@ customElements.define("event-card", class extends HTMLElement {
                 <div class="eventCard__body">
                     <div class="eventCard__header">
                         <div class="eventCard__badge"><img class="eventCard__star" src="assets/icons/star.svg" alt="">Nổi bật</div>
-                        <div class="eventCard__state">Sắp diễn ra · còn ${card.remaining} ngày</div>
+                        <div class="eventCard__state">${state}</div>
                         <button type="button" class="eventCard__bell" data-remind-btn data-event-id="${card["event-id"]}" data-event-title="${card.title}" data-event-start="${card.start}" title="Nhắc sự kiện">
                             <img src="assets/icons/bell.svg" alt="Nhắc sự kiện">
                         </button>
+                    </div>
                     <h3 class="eventCard__title">${card.title}</h3>
                     <p class="eventCard__desc">${card.disc}</p>
                     <div class="eventCard__info">
@@ -54,9 +55,9 @@ customElements.define("event-card", class extends HTMLElement {
                 </div>
                 <div class="eventCard__actions">
                     <a class="eventCard__detail" href="${card.link}">Xem chi tiết <img class="eventCard__arrow" src="assets/icons/arrow-white.svg" alt=""></a>
-                    <button class="eventCard__savedBtn" type="button">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="#4b3610" stroke="#4b3610" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-                        Đã lưu
+                    <button class="eventCard__savedBtn is-saved" type="button" data-save-btn data-event-id="${card["event-id"]}">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                        <span>Đã lưu</span>
                     </button>
                 </div>
             `;
@@ -86,9 +87,9 @@ customElements.define("event-card", class extends HTMLElement {
                 </div>
                 <div class="eventCard__actions">
                     <a class="eventCard__detail" href="${card.link}">Xem chi tiết <img class="eventCard__arrow" src="assets/icons/arrow-white.svg" alt=""></a>
-                    <button class="eventCard__savedBtn" type="button">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="#4b3610" stroke="#4b3610" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-                        Đã lưu
+                    <button class="eventCard__savedBtn" type="button" data-save-btn data-event-id="${card["event-id"]}">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                        <span>Lưu sự kiện</span>
                     </button>
                 </div>
                 
@@ -108,9 +109,9 @@ customElements.define("event-card", class extends HTMLElement {
                     <div class="eventCard__topRight">
                         <p class="eventCard__classify">${card.classify}</p>
                         <div class="eventCard__quickActions">
-                            <span class="eventCard__iconBtn eventCard__iconBtn--save ${isSaved ? "is-saved" : ""}" title="${isSaved ? "Đã lưu" : "Chưa lưu"}">
+                            <button type="button" class="eventCard__iconBtn eventCard__iconBtn--save ${isSaved ? "is-saved" : ""}" data-save-btn data-event-id="${card["event-id"]}" title="${isSaved ? "Đã lưu" : "Lưu sự kiện"}">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-                            </span>
+                            </button>
                             <button type="button" class="eventCard__iconBtn eventCard__iconBtn--remind ${isReminded ? "is-reminded" : ""}" data-remind-btn data-event-id="${card["event-id"]}" data-event-title="${card.title}" data-event-start="${card.start}" title="${isReminded ? "Đang nhắc" : "Đặt nhắc sự kiện"}">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
                             </button>

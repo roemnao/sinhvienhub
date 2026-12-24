@@ -87,6 +87,7 @@ async function loadweb(){
         createEventCard("eventCard--featured", events, 1, "events-featured");
         createEventCard("eventCard", events, 100, "events");
         syncBellButtons();
+        syncSaveButtons();
     });
 }
 
@@ -294,3 +295,43 @@ document.getElementById("remindOffBtn").addEventListener("click", async () => {
 });
 
 loadUserReminders();
+
+let savedSet = new Set();
+
+async function loadUserSaved() {
+    const ids = await loadSavedEventIds();
+    savedSet = new Set(ids);
+    syncSaveButtons();
+}
+
+function syncSaveButtons() {
+    document.querySelectorAll("[data-save-btn]").forEach(btn => {
+        const id = String(btn.dataset.eventId);
+        const isSaved = savedSet.has(id);
+        btn.classList.toggle("is-saved", isSaved);
+        btn.title = isSaved ? "Bỏ lưu sự kiện" : "Lưu sự kiện";
+        const label = btn.querySelector("span");
+        if (label) label.textContent = isSaved ? "Đã lưu" : "Lưu sự kiện";
+    });
+}
+
+document.addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-save-btn]");
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+
+    const id = String(btn.dataset.eventId);
+    if (!id) return;
+
+    if (savedSet.has(id)) {
+        const ok = await unsaveEventForUser(id);
+        if (ok) savedSet.delete(id);
+    } else {
+        const ok = await saveEventForUser(id);
+        if (ok) savedSet.add(id);
+    }
+    syncSaveButtons();
+});
+
+loadUserSaved();

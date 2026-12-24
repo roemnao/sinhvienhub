@@ -61,22 +61,40 @@
             <section class="savedBody">
                 <p class="saved__count"><span id="savedCount">1</span> sự kiện đã lưu</p>
                 <div class="eventList" id="events">
-                    <event-card
-                        class="eventCard--featured eventCard--saved"
-                        status="upcoming"
-                        title="Ngày hội Việc làm &amp; Thực tập 2026"
-                        disc="Hơn 60 doanh nghiệp tuyển dụng trực tiếp, phỏng vấn tại chỗ và tư vấn CV miễn phí cho sinh viên năm 3, năm 4."
-                        date="07:30 – 16:30"
-                        venue="Sân vận động trung tâm"
-                        month="THG 12"
-                        day="05"
-                        weekday="Thứ Bảy"
-                        remaining="2"
-                        link="detail.html">
-                    </event-card>
+                    
                 </div>
             </section>
         </main>
+    </div>
+
+    <div class="remindPopover remindPopover--floating" id="eventRemindPopover" hidden>
+        <div id="remindPickView">
+            <p class="remindPopover__title">Nhắc trước sự kiện</p>
+            <div class="remindPopover__options">
+                <button type="button" class="remindOpt" data-offset="15">15 phút</button>
+                <button type="button" class="remindOpt remindOpt--active" data-offset="60">1 giờ</button>
+                <button type="button" class="remindOpt" data-offset="1440">1 ngày</button>
+            </div>
+            <p class="remindPopover__note" id="remindPreviewText"></p>
+            <div class="remindPopover__actions">
+                <button type="button" class="remindPopover__cancel" id="remindCancelBtn">Hủy</button>
+                <button type="button" class="remindPopover__confirm" id="remindConfirmBtn">Đặt nhắc</button>
+            </div>
+        </div>
+
+        <div id="remindDoneView" hidden>
+            <div class="remindDone__box">
+                <span class="remindDone__check">✓</span>
+                <div>
+                    <p class="remindDone__title">Đã đặt nhắc</p>
+                    <p class="remindDone__sub" id="remindDoneTime"></p>
+                </div>
+            </div>
+            <div class="remindDone__actions">
+                <button type="button" class="remindDone__change" id="remindChangeBtn">Đổi giờ nhắc</button>
+                <button type="button" class="remindDone__off" id="remindOffBtn">Tắt nhắc</button>
+            </div>
+        </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

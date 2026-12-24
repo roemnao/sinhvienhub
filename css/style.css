@@ -1609,6 +1609,31 @@ img {
     fill: #111214;
 }
 
+.eventCard__iconBtn--save {
+    cursor: pointer;
+}
+
+.eventCard__savedBtn {
+    background: #fff;
+    border-color: #d8dce3;
+    color: #111214;
+}
+
+.eventCard__savedBtn:hover {
+    background: #f4f4f5;
+}
+
+.eventCard__savedBtn.is-saved {
+    background: #fef9e7;
+    border-color: #fde68a;
+    color: #4b3610;
+}
+
+.eventCard__savedBtn.is-saved svg {
+    fill: #4b3610;
+    stroke: #4b3610;
+}
+
 @media (max-width: 960px) {
     .detailGrid {
         grid-template-columns: 1fr;
