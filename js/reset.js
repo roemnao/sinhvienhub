@@ -16,10 +16,13 @@ document.getElementById("resetForm").onsubmit = async function(e) {
         resetAlert.textContent = "*Mật khẩu nhập lại không khớp*";
         return;
     }
+    
+    
 
     const result = await db.auth.updateUser({ password: newPassword });
     if (result.error) {
-        resetAlert.textContent = "*" + result.error.message + "*";
+        if(result.error.includes("Auth")) resetAlert.textContent = "*Không tìm thấy người dùng*";
+        else resetAlert.textContent = "*" + result.error.message + "*";
         return;
     }
     resetAlert.style.color = "#8bffb0";
