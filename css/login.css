@@ -199,6 +199,10 @@
     color: #111214;
 }
 
+#resetForm .button--primary {
+    margin-top: 22px;
+}
+
 .button--primary:hover {
     background: #dfe1e5;
 }
