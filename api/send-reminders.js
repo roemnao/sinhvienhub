@@ -1,0 +1,53 @@
+const webpush = require("web-push");
+const { createClient } = require("@supabase/supabase-js");
+
+module.exports = async (req, res) => {
+    if (req.query.secret !== process.env.CRON_SECRET) {
+        return res.status(401).json({ error: "Sai mã bí mật!" });
+    }
+
+    const supabase = createClient(
+        process.env.SUPABASE_URL,
+        process.env.SUPABASE_SERVICE_ROLE_KEY
+    );
+
+    webpush.setVapidDetails(
+        "mailto:admin@svhub.vercel.app",
+        process.env.VAPID_PUBLIC_KEY,
+        process.env.VAPID_PRIVATE_KEY
+    );
+
+    const now = new Date().toISOString();
+    const { data: reminders, error } = await supabase
+        .from("reminders")
+        .select("*")
+        .eq("sent", false)
+        .lte("remind_at", now);
+
+    if (error) {
+        return res.status(500).json({ error: error.message });
+    }
+
+    let sentCount = 0;
+
+    for (const item of reminders) {
+        const payload = JSON.stringify({
+            title: "svhub · Nhắc sự kiện",
+            body: `Sự kiện "${item.event_title}" sắp diễn ra!`,
+            url: `/detail?id=${item.event_id}`
+        });
+
+        try {
+            await webpush.sendNotification(item.subscription, payload);
+            await supabase
+                .from("reminders")
+                .update({ sent: true })
+                .eq("id", item.id);
+            sentCount++;
+        } catch (err) {
+            console.error("Lỗi gửi push:", err);
+        }
+    }
+
+    return res.status(200).json({ message: "Xong!", sent: sentCount });
+};

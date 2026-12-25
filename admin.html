@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Trang Quản Lý Sự Kiện</title>
     <link rel="stylesheet" href="admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/database.js" defer></script>
     <script src="admin.js" defer></script>
 </head>
 <body>
@@ -46,8 +48,13 @@
                 </div>
                 <div class="time-address">
                     <div class="time">
-                        <p>Ngày giờ</p>
+                        <p>Thời gian bắt đầu</p>
                         <input type="datetime-local" class="input-time">
+                    </div>
+
+                    <div class="time">
+                        <p>Thời gian kết thúc</p>
+                        <input type="datetime-local" class="input-end-time">
                     </div>
                     <div class="address">
                         <p>Địa điểm</p>
@@ -59,14 +66,24 @@
                     <p>Mô tả</p>
                     <input placeholder="Mô tả sự kiện" class="input-description"></input>
                 </div>
-                <div class="status">
-                    <p>Trạng thái</p>
-                    <select class="input-status">
-                        <option value="">Đang diễn ra</option>
-                        <option value="status1">Đang diễn ra</option>
-                        <option value="status2">Sắp diễn ra</option>
-                        <option value="status3">Đã kết thúc</option>
-                    </select>
+                <div class="status-link">
+                    <div class="status">
+                        <p>Trạng thái</p>
+                        <select class="input-status">
+                            <option value="status2">Sắp diễn ra</option>
+                            <option value="status1">Đang diễn ra</option>
+                            <option value="status3">Đã kết thúc</option>
+                        </select>
+                    </div>
+
+                    <div class="link-event">
+                        <p>Link</p>
+                        <input
+                            type="url"
+                            class="input-link"
+                            placeholder="Link sự kiện"
+                        >
+                    </div>
                 </div>
                 <div class="button">
                     <button class="btn-submit">Đăng sự kiện</button>

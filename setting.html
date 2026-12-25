@@ -118,28 +118,21 @@
                             <span class="option__icon"><img class="option__image" src="assets/icons/bell.svg" alt=""></span>
                             <div class="option__text">
                                 <p class="option__title">Nhắc trước sự kiện</p>
-                                <p class="option__desc">Với các sự kiện bạn đã đăng ký</p>
+                                <p class="option__desc">Mốc thời gian chọn sẵn khi đặt nhắc</p>
                             </div>
                             <div class="segment">
-                                <label class="segment__item"><input class="segment__input" type="radio" name="remind" value="15m"><span class="segment__text">15 phút</span></label>
-                                <label class="segment__item"><input class="segment__input" type="radio" name="remind" value="1h" checked><span class="segment__text">1 giờ</span></label>
-                                <label class="segment__item"><input class="segment__input" type="radio" name="remind" value="1d"><span class="segment__text">1 ngày</span></label>
+                                <label class="segment__item"><input class="segment__input" type="radio" name="remind" value="15"><span class="segment__text">15 phút</span></label>
+                                <label class="segment__item"><input class="segment__input" type="radio" name="remind" value="60" checked><span class="segment__text">1 giờ</span></label>
+                                <label class="segment__item"><input class="segment__input" type="radio" name="remind" value="1440"><span class="segment__text">1 ngày</span></label>
                             </div>
                         </div>
                         <div class="option">
                             <span class="option__icon"><img class="option__image" src="assets/icons/moon.svg" alt=""></span>
                             <div class="option__text">
                                 <p class="option__title">Giờ yên lặng</p>
-                                <p class="option__desc">22:00 – 07:00 · tạm dừng thông báo đẩy</p>
+                                <p class="option__desc">22:00 – 07:00 · dời thông báo đẩy sang 07:00</p>
                             </div>
-                            <label class="switch"><input class="switch__input" type="checkbox" checked><span class="switch__slider"></span></label>
-                        </div>
-                        <div class="option">
-                            <div class="option__text">
-                                <p class="option__title">Bản tin tổng hợp hằng tuần</p>
-                                <p class="option__desc">Gửi email vào sáng thứ Hai</p>
-                            </div>
-                            <label class="switch"><input class="switch__input" type="checkbox"><span class="switch__slider"></span></label>
+                            <label class="switch"><input class="switch__input" id="quietHoursSwitch" type="checkbox" checked><span class="switch__slider"></span></label>
                         </div>
                     </section>
                 </div>
@@ -150,8 +143,8 @@
                     <div class="preview__list" id="events">
                     </div>
                     <div class="preview__actions">
-                        <button class="button--light" type="button">Lưu thay đổi</button>
-                        <button class="button--outline" type="button">Đặt lại</button>
+                        <button class="button--light" id="saveSettingsBtn" type="button">Lưu thay đổi</button>
+                        <button class="button--outline" id="resetSettingsBtn" type="button">Đặt lại</button>
                     </div>
                 </aside>
             </div>

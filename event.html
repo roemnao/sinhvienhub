@@ -124,6 +124,36 @@
         </main>
     </div>
 
+    <div class="remindPopover remindPopover--floating" id="eventRemindPopover" hidden>
+        <div id="remindPickView">
+            <p class="remindPopover__title">Nhắc trước sự kiện</p>
+            <div class="remindPopover__options">
+                <button type="button" class="remindOpt" data-offset="15">15 phút</button>
+                <button type="button" class="remindOpt remindOpt--active" data-offset="60">1 giờ</button>
+                <button type="button" class="remindOpt" data-offset="1440">1 ngày</button>
+            </div>
+            <p class="remindPopover__note" id="remindPreviewText"></p>
+            <div class="remindPopover__actions">
+                <button type="button" class="remindPopover__cancel" id="remindCancelBtn">Hủy</button>
+                <button type="button" class="remindPopover__confirm" id="remindConfirmBtn">Đặt nhắc</button>
+            </div>
+        </div>
+
+        <div id="remindDoneView" hidden>
+            <div class="remindDone__box">
+                <span class="remindDone__check">✓</span>
+                <div>
+                    <p class="remindDone__title">Đã đặt nhắc</p>
+                    <p class="remindDone__sub" id="remindDoneTime"></p>
+                </div>
+            </div>
+            <div class="remindDone__actions">
+                <button type="button" class="remindDone__change" id="remindChangeBtn">Đổi giờ nhắc</button>
+                <button type="button" class="remindDone__off" id="remindOffBtn">Tắt nhắc</button>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/database.js"></script>
     <script src="js/main.js"></script>
