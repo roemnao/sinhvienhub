@@ -167,29 +167,70 @@ function splitDate(iso = "") {
         year:    tmp.getFullYear()                                                 
     };
 }
+function convertTimeRange(time = ""){
+    let start = 0;
+    let end = 0;
+    if(time == "thisYear"){
+        start = new Date(new Date().getFullYear(), 0, 1).setHours(0,0,0,0);
+        end = new Date(new Date().getFullYear() + 1, 0, 1).setHours(0,0,0,0);
+    }
+    else if(time == "thisMonth"){
+        start = new Date(new Date().getFullYear(), new Date().getMonth(), 1).getTime();
+        end = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1).getTime();
+    }
+    else if(time == "thisWeek"){
+        start = new Date().setHours(0,0,0,0) - (new Date().getDay() + 6)%7*86400000;
+        end = start + 7*86400000;
+    }
+    else if(time == "today"){
+        start = new Date().setHours(0,0,0,0);
+        end = start + 86400000;
+    }
+    else return {start: 0, end: 0};
+
+    return {start: start, end: end};
+}
 //eventCard eventCard--mini eventCard--featured
 function createEventCard(role = "", events = [], count = 0, outID = "") {
     document.getElementById(outID).replaceChildren();
     for(let i = 0; i < count; i++){
         if(!events[i]) break;
+        const start = new Date(events[i].start);
+        const end = new Date(events[i].end);
         let card = document.createElement("event-card");
         card.className = role;
 
         let tmp = {
             "event-id": events[i].id ?? "",
             start: events[i].start ?? "",
-            status: events[i].status ?? "",
+            status: events[i].start && events[i].end ? (function(){
+                if(start > Date.now()) return "upcoming";
+                else if(end > Date.now()) return "ongoing";
+                else return "ended";
+            })() : "",
             classify: events[i].classify ?? "",
             title: events[i].title ?? "",
             disc: events[i].disc ?? "",
-            date: events[i].date ?? "",
+            date: events[i].start && events[i].end ? (function() {
+                const startTime = splitDate(events[i].start);
+                const endTime = splitDate(events[i].end);
+                
+                const isStartInWeek = convertTimeRange("thisWeek").start <= start && convertTimeRange("thisWeek").end > start;
+                const isEndInWeek = convertTimeRange("thisWeek").start <= end && convertTimeRange("thisWeek").end > end;
+                if(start.toDateString() == end.toDateString()){
+                    return startTime.time + "-" + endTime.time + " " + (isStartInWeek? startTime.weekday : new Date(events[i].start).toLocaleDateString("vi-VN"));
+                }
+                else{
+                    return startTime.time + " " + (isStartInWeek? startTime.weekday : start.toLocaleDateString("vi-VN")) + " - " + endTime.time + " " + (isEndInWeek? endTime.weekday : end.toLocaleDateString("vi-VN"));
+                }
+            })() : "",
             venue: events[i].venue ?? "",
             organizers: events[i].organizers ?? "",
             link: events[i].link ?? "",
             day: events[i].start ? splitDate(events[i].start).day : "",
             month: events[i].start ? splitDate(events[i].start).month : "",
             weekday: events[i].start ? splitDate(events[i].start).weekday : "",
-            remaining: events[i].start ? String(Math.ceil((new Date(events[i].start) - Date.now()) / 86400000)) : ""
+            remaining: events[i].start ? String(Math.ceil((start - Date.now()) / 86400000)) : ""
         };
         for (const key in tmp) {
             card.setAttribute(key, tmp[key]);
