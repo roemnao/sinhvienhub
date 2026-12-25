@@ -372,14 +372,17 @@ async function loadAdminProfile() {
 
     const user = data.user;
 
-    const ADMIN_UID = "58e4ecac-2cc4-4ce9-ad91-093949486c8c";
+    const { data: profile } = await db
+        .from("settings")
+        .select("role")
+        .eq("user_id", user.id)
+        .single();
 
-    if (user.id !== ADMIN_UID) {
+    if (!profile || profile.role !== "admin") {
         alert("Bạn không có quyền truy cập trang Admin!");
         location.replace("event.html");
         return;
     }
-
     const googleInfo = user.user_metadata || {};
 
     const name =
