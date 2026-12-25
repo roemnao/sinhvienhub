@@ -14,7 +14,7 @@ module.exports = async (req, res) => {
 
         webpush.setVapidDetails(
             "mailto:admin@svhub.vercel.app",
-            (process.env.VAPID_PUBLIC_KEY || "").trim(),
+            "BLTENYYW_NwZuvtWhVqMZzH5GrnVYhFsEgKK6-y248YceXWUkqEa2u63xpVki01Ef_Yilw8snUMedCDgKmk_glk",
             (process.env.VAPID_PRIVATE_KEY || "").trim()
         );
 
@@ -57,7 +57,7 @@ module.exports = async (req, res) => {
             sent: sentCount,
             errors
         });
-        
+
     } catch (err) {
         return res.status(500).json({ error: err.message });
     }
