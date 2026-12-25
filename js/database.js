@@ -22,6 +22,8 @@ async function saveUserData(obj) {
         mssv: obj.mssv || lastData.mssv,
         avatar_url: obj.avatar_url || lastData.avatar_url,
         role: obj.role || lastData.role
+        default_remind_minutes: obj.default_remind_minutes ?? lastData.default_remind_minutes ?? 60,
+        quiet_hours: obj.quiet_hours ?? lastData.quiet_hours ?? true
     });
     if (result.error) console.error(result.error.message);
 }
@@ -86,4 +88,27 @@ async function unsaveEventForUser(eventId) {
         .eq("event_id", Number(eventId));
     if (error) console.error("Lỗi bỏ lưu sự kiện:", error.message);
     return !error;
+}
+
+function computeRemindTime(startIso, offsetMinutes, quietHoursEnabled) {
+    const startMs = new Date(startIso).getTime();
+    if (isNaN(startMs)) return null;
+
+    const rawDate = new Date(startMs - offsetMinutes * 60000);
+    if (!quietHoursEnabled) {
+        return { remindDate: rawDate, rawDate, deferred: false };
+    }
+
+    const hour = rawDate.getHours();
+    if (hour >= 22 || hour < 7) {
+        const deferredDate = new Date(rawDate);
+        if (hour >= 22) deferredDate.setDate(deferredDate.getDate() + 1);
+        deferredDate.setHours(7, 0, 0, 0);
+
+        if (deferredDate.getTime() < startMs) {
+            return { remindDate: deferredDate, rawDate, deferred: true };
+        }
+    }
+
+    return { remindDate: rawDate, rawDate, deferred: false };
 }

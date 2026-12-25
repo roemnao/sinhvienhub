@@ -5,6 +5,22 @@ let savedSet = new Set();
 let remindedMap = new Map();
 let activeEvent = null;
 let selectedMinutes = 60;
+let defaultRemindMinutes = 60;
+let quietHoursEnabled = true;
+
+loadUserData().then(user => {
+    if (!user) return;
+    defaultRemindMinutes = user.default_remind_minutes ?? 60;
+    quietHoursEnabled = user.quiet_hours ?? true;
+    selectedMinutes = defaultRemindMinutes;
+});
+
+function selectRemindOption(minutes) {
+    selectedMinutes = minutes;
+    optBtns.forEach(b => {
+        b.classList.toggle("remindOpt--active", Number(b.dataset.offset) === minutes);
+    });
+}
 
 const searchInput = document.getElementById("search");
 const savedCountEl = document.getElementById("savedCount");
@@ -61,10 +77,17 @@ function updatePreview() {
         previewText.textContent = "Sự kiện chưa có giờ bắt đầu hợp lệ.";
         return;
     }
-    const remindDate = new Date(new Date(activeEvent.start).getTime() - selectedMinutes * 60000);
-    previewText.textContent = remindDate.getTime() <= Date.now()
-        ? `Mốc ${formatVNTime(remindDate)} đã qua rồi, hãy chọn mốc gần hơn.`
-        : `Sẽ gửi thông báo lúc ${formatVNTime(remindDate)}.`;
+    const calc = computeRemindTime(activeEvent.start, selectedMinutes, quietHoursEnabled);
+    if (!calc) return;
+
+    if (calc.remindDate.getTime() <= Date.now()) {
+        previewText.textContent = `Mốc ${formatVNTime(calc.remindDate)} đã qua rồi, hãy chọn mốc gần hơn.`;
+    } else if (calc.deferred) {
+        const rawHour = calc.rawDate.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+        previewText.textContent = `Do giờ yên lặng, thông báo đẩy sẽ đến lúc 07:00 thay vì ${rawHour}.`;
+    } else {
+        previewText.textContent = `Sẽ gửi thông báo lúc ${formatVNTime(calc.remindDate)}.`;
+    }
 }
 
 function positionPopover(btn) {
@@ -112,6 +135,7 @@ document.addEventListener("click", async (e) => {
         } else {
             doneView.hidden = true;
             pickView.hidden = false;
+            selectRemindOption(defaultRemindMinutes);
             updatePreview();
         }
         positionPopover(bellBtn);
@@ -144,11 +168,13 @@ document.getElementById("remindConfirmBtn").addEventListener("click", async () =
     const { data: { session } } = await db.auth.getSession();
     if (!session) return alert("Bạn cần đăng nhập để đặt nhắc sự kiện!");
 
-    const startMs = new Date(activeEvent.start).getTime();
-    if (isNaN(startMs)) return alert("Sự kiện này chưa có thời gian bắt đầu!");
+    const calc = computeRemindTime(activeEvent.start, selectedMinutes, quietHoursEnabled);
+    if (!calc) return alert("Sự kiện này chưa có thời gian bắt đầu!");
 
-    const remindAtMs = startMs - selectedMinutes * 60000;
-    if (remindAtMs <= Date.now()) return alert("Thời điểm nhắc đã qua rồi, hãy chọn mốc gần hơn!");
+    const remindAtMs = calc.remindDate.getTime();
+    if (remindAtMs <= Date.now()) {
+        return alert("Thời điểm nhắc đã qua rồi, hãy chọn mốc gần hơn!");
+    }
 
     const permission = await Notification.requestPermission();
     if (permission !== "granted") return alert("Bạn cần cho phép thông báo trên trình duyệt!");
