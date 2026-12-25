@@ -8,7 +8,7 @@ module.exports = async (req, res) => {
         }
 
         const supabase = createClient(
-            (process.env.SUPABASE_URL || "").trim(),
+            "https://uqfcdqsrqytejjrbjdan.supabase.co",
             (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim()
         );
 
