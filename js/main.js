@@ -217,11 +217,13 @@ function createEventCard(role = "", events = [], count = 0, outID = "") {
                 
                 const isStartInWeek = convertTimeRange("thisWeek").start <= start && convertTimeRange("thisWeek").end > start;
                 const isEndInWeek = convertTimeRange("thisWeek").start <= end && convertTimeRange("thisWeek").end > end;
+                const isStartToday = convertTimeRange("today").start <= start && convertTimeRange("today").end > start;
+                const isEndToday = convertTimeRange("today").start <= end && convertTimeRange("today").end > end;
                 if(start.toDateString() == end.toDateString()){
-                    return startTime.time + "-" + endTime.time + " " + (isStartInWeek? startTime.weekday : new Date(events[i].start).toLocaleDateString("vi-VN"));
+                    return startTime.time + "-" + endTime.time + " " + (isStartToday? "hôm nay" : isStartInWeek? startTime.weekday : new Date(events[i].start).toLocaleDateString("vi-VN"));
                 }
                 else{
-                    return startTime.time + " " + (isStartInWeek? startTime.weekday : start.toLocaleDateString("vi-VN")) + " - " + endTime.time + " " + (isEndInWeek? endTime.weekday : end.toLocaleDateString("vi-VN"));
+                    return startTime.time + " " + (isStartToday? "hôm nay" : isStartInWeek? startTime.weekday : new Date(events[i].start).toLocaleDateString("vi-VN")) + " - " + (isEndToday? "hôm nay" : isEndInWeek? endTime.weekday : new Date(events[i].end).toLocaleDateString("vi-VN"));
                 }
             })() : "",
             venue: events[i].venue ?? "",
@@ -230,7 +232,7 @@ function createEventCard(role = "", events = [], count = 0, outID = "") {
             day: events[i].start ? splitDate(events[i].start).day : "",
             month: events[i].start ? splitDate(events[i].start).month : "",
             weekday: events[i].start ? splitDate(events[i].start).weekday : "",
-            remaining: events[i].start ? String(Math.ceil((start - Date.now()) / 86400000)) : ""
+            remaining: events[i].start ? String(Math.floor((start - Date.now()) / 86400000)) : ""
         };
         for (const key in tmp) {
             card.setAttribute(key, tmp[key]);
