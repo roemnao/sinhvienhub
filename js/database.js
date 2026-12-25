@@ -21,7 +21,7 @@ async function saveUserData(obj) {
         email: obj.email || lastData.email,
         mssv: obj.mssv || lastData.mssv,
         avatar_url: obj.avatar_url || lastData.avatar_url,
-        role: obj.role || lastData.role
+        role: obj.role || lastData.role,
         default_remind_minutes: obj.default_remind_minutes ?? lastData.default_remind_minutes ?? 60,
         quiet_hours: obj.quiet_hours ?? lastData.quiet_hours ?? true
     });
