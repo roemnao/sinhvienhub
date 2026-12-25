@@ -30,6 +30,7 @@ module.exports = async (req, res) => {
         }
 
         let sentCount = 0;
+        let errors = [];
 
         for (const item of reminders) {
             const payload = JSON.stringify({
@@ -46,12 +47,19 @@ module.exports = async (req, res) => {
                     .eq("id", item.id);
                 sentCount++;
             } catch (err) {
-                console.error("Lỗi gửi push:", err);
+                errors.push(err.body || err.message);
             }
         }
 
-        return res.status(200).json({ message: "Xong!", sent: sentCount });
+        return res.status(200).json({
+            message: "Xong!",
+            found: reminders.length,
+            sent: sentCount,
+            errors
+        });
+        
     } catch (err) {
         return res.status(500).json({ error: err.message });
     }
 };
+
