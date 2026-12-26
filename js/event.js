@@ -6,9 +6,7 @@ function countStatus(events = []){
         ended: 0
     }
     for(let event of events){
-        if(event.status in output){
-            output[event.status] += 1;
-        }
+        output[checkEventStatus(event)] += 1;
     }
     return output;
 }
@@ -21,15 +19,16 @@ function filterEvents(events = [], classify = "",organizers = "",timeRange = {st
             && ((timeRange.start <= eventStart && eventStart <= timeRange.end) || timeRange.start == 0);
     });
 }
-function filterStatus(events = [],status = ""){
+function applySearch(events = [],search = ""){
     return events.filter(event => {
-        const eventStart = new Date(event.start).getTime();
-        return (event.status == status || status == "all");
+        return ((event.title ?? "").toLowerCase().includes(search.trim().toLowerCase()));    
     });
 }
 function applyStatus(events) {
     const status = document.getElementById("ongoingTab").checked ? "ongoing" : document.getElementById("upcomingTab").checked ? "upcoming" : "all";
-    return filterStatus(events, status);
+    return events.filter(event => {
+        return (checkEventStatus(event) == status || status == "all");
+    });
 }
 function applyFilter(events) {
     const classify = document.getElementById("classifySelect");
@@ -52,6 +51,7 @@ async function loadweb(){
     loadEvents().then(function(events){
         createFilterOption("organizers",events,"organizersSelect");
         createFilterOption("classify",events,"classifySelect")
+        events = applySearch(events,document.getElementById("search").value || "");
         events = applyFilter(events);
 
         const count = countStatus(events);
@@ -75,6 +75,9 @@ document.getElementById("filters").addEventListener("change", function () {
     loadweb();   
 });
 document.getElementById("tabs").addEventListener("change", function () {
+    loadweb();   
+});
+document.getElementById("search").addEventListener("change", function () {
     loadweb();   
 });
 
