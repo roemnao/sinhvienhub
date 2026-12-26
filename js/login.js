@@ -1,7 +1,6 @@
 const loginAlert = document.getElementById("login__alert");
 const signupDialog = document.getElementById("signupDialog");
 const signupAlert = document.getElementById("signupAlert");
-const signupPassword = document.getElementById("signupPassword").value;
 const forgotAlert = document.getElementById("forgotAlert");
 
 document.getElementById("toggle").onclick = function() {
@@ -53,8 +52,7 @@ document.getElementById("signupCancel").onclick = function() {
 
 document.getElementById("signupForm").onsubmit = async function(e) {
     e.preventDefault();
-    
-
+    const signupPassword = document.getElementById("signupPassword").value;
     signupAlert.style.display = "block";
     if (signupPassword.length < 6) {
         signupAlert.textContent = "*Mật khẩu phải có ít nhất 6 ký tự*";
