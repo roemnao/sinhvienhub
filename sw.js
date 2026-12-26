@@ -4,7 +4,7 @@ self.addEventListener("push", function (event) {
     const options = {
         body: data.body || "Sự kiện bạn quan tâm sắp diễn ra!",
         icon: "/assets/icons/bell.svg",
-        data: { url: data.url || "/detail" }
+        data: { url: data.url || "/event" }
     };
 
     event.waitUntil(self.registration.showNotification(title, options));

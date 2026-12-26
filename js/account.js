@@ -1,5 +1,3 @@
-
-
 function showProfile(name,avatar) {
     document.getElementById("profileAvatar").src = avatar;
     document.getElementById("profileName").textContent = name;
@@ -8,11 +6,9 @@ function showProfile(name,avatar) {
 }
 
 
-async function loadweb(){
-    
+async function loadAccount(){
     const nameInput = document.getElementById("nameInput");
     const avatarPreview = document.getElementById("avatarPreview");
-    let reader;
 
     let avatar = "";
     let userName = "";
@@ -46,7 +42,7 @@ async function loadweb(){
     };
 
     document.getElementById("avatarInput").onchange = function () {
-        reader = new FileReader();
+        const reader = new FileReader();
         reader.onload = function(){
             avatarPreview.src = reader.result;
         }
@@ -70,4 +66,4 @@ async function loadweb(){
     }
 
 }
-loadweb();
+loadAccount();

@@ -49,7 +49,7 @@
             <header class="page">
                 <div class="page__heading">
                     <h1 class="page__title">Cài đặt</h1>
-                    <p class="page__desc">Chọn loại tin bạn quan tâm và cách bạn muốn được nhắc</p>
+                    <p class="page__desc">Chọn cách bạn muốn được nhắc về sự kiện</p>
                 </div>
             </header>
 
@@ -58,55 +58,31 @@
                     <section class="panel">
                         <div class="panel__header">
                             <h2 class="panel__title">Kênh nhận thông báo</h2>
-                            <p class="panel__desc">Tin quan trọng luôn được gửi qua email trường</p>
+                            <p class="panel__desc">Lời nhắc sự kiện được gửi bằng thông báo đẩy</p>
                         </div>
                         <div class="option">
                             <span class="option__icon"><img class="option__image" src="assets/icons/mail-light.svg" alt=""></span>
                             <div class="option__text">
                                 <p class="option__title">Email</p>
-                                <p class="option__desc">example@gmail.com</p>
+                                <p class="option__desc">Chưa hỗ trợ</p>
                             </div>
-                            <label class="switch"><input class="switch__input" type="checkbox" checked><span class="switch__slider"></span></label>
+                            <label class="switch"><input class="switch__input" type="checkbox" disabled><span class="switch__slider"></span></label>
                         </div>
                         <div class="option">
                             <span class="option__icon"><img class="option__image" src="assets/icons/monitor.svg" alt=""></span>
                             <div class="option__text">
                                 <p class="option__title">Thông báo trên trình duyệt</p>
-                                <p class="option__desc">Hiện popup khi có tin mới</p>
+                                <p class="option__desc" id="pushDesc">Đang kiểm tra...</p>
                             </div>
-                            <label class="switch"><input class="switch__input" type="checkbox" checked><span class="switch__slider"></span></label>
+                            <label class="switch"><input class="switch__input" id="pushSwitch" type="checkbox" disabled><span class="switch__slider"></span></label>
                         </div>
                         <div class="option">
                             <span class="option__icon"><img class="option__image" src="assets/icons/phone.svg" alt=""></span>
                             <div class="option__text">
                                 <p class="option__title">Ứng dụng di động</p>
-                                <p class="option__desc">Đẩy thông báo tới điện thoại đã liên kết</p>
+                                <p class="option__desc">Chưa hỗ trợ</p>
                             </div>
-                            <label class="switch"><input class="switch__input" type="checkbox"><span class="switch__slider"></span></label>
-                        </div>
-                    </section>
-
-                    <section class="panel">
-                        <div class="panel__header--plain">
-                            <h2 class="panel__title">Loại tin quan tâm</h2>
-                            <p class="panel__desc">Chỉ nhận thông báo từ các loại tin</p>
-                        </div>
-                        <div class="chips">
-                            <label class="chip"><input class="chip__input" type="checkbox" checked><span class="chip__text">Học thuật</span></label>
-                            <label class="chip"><input class="chip__input" type="checkbox" checked><span class="chip__text">Học bổng</span></label>
-                            <label class="chip"><input class="chip__input" type="checkbox" checked><span class="chip__text">Hành chính – Đào tạo</span></label>
-                            <label class="chip"><input class="chip__input" type="checkbox"><span class="chip__text">Thể thao</span></label>
-                            <label class="chip"><input class="chip__input" type="checkbox"><span class="chip__text">Văn hoá – Văn nghệ</span></label>
-                            <label class="chip"><input class="chip__input" type="checkbox" checked><span class="chip__text">Kỹ năng – Việc làm</span></label>
-                            <label class="chip"><input class="chip__input" type="checkbox"><span class="chip__text">CLB &amp; Đoàn hội</span></label>
-                            <label class="chip"><input class="chip__input" type="checkbox"><span class="chip__text">Tình nguyện</span></label>
-                        </div>
-                        <div class="source">
-                            <span class="source__label">Nguồn tin:</span>
-                            <button class="select" type="button">
-                                <span class="select__value">Khoa CNTT + Toàn trường</span>
-                                <img class="select__icon" src="assets/icons/chevron-down.svg" alt="">
-                            </button>
+                            <label class="switch"><input class="switch__input" type="checkbox" disabled><span class="switch__slider"></span></label>
                         </div>
                     </section>
 
@@ -139,7 +115,7 @@
 
                 <aside class="preview">
                     <h2 class="panel__title">Xem trước</h2>
-                    <p class="preview__desc">Thông báo bạn sẽ nhận với cài đặt hiện tại</p>
+                    <p class="preview__desc">Giờ nhắc của các sự kiện sắp tới với lựa chọn hiện tại</p>
                     <div class="preview__list" id="events">
                     </div>
                     <div class="preview__actions">

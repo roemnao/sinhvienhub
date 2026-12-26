@@ -26,6 +26,7 @@ async function saveUserData(obj) {
         quiet_hours: obj.quiet_hours ?? lastData.quiet_hours ?? true
     });
     if (result.error) console.error(result.error.message);
+    return !result.error;
 }
 
 async function saveEvents(obj) {
@@ -111,4 +112,24 @@ function computeRemindTime(startIso, offsetMinutes, quietHoursEnabled) {
     }
 
     return { remindDate: rawDate, rawDate, deferred: false };
+}
+
+const VAPID_PUBLIC_KEY = "BLTENYYW_NwZuvtWhVqMZzH5GrnVYhFsEgKK6-y248YceXWUkqEa2u63xpVki01Ef_Yilw8snUMedCDgKmk_glk";
+
+function urlBase64ToUint8Array(base64String) {
+    const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+    const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+    return Uint8Array.from([...atob(base64)].map(c => c.charCodeAt(0)));
+}
+
+// Xin quyền và đăng ký thông báo đẩy, trả về null nếu người dùng không cho phép
+async function subscribePush() {
+    if (await Notification.requestPermission() !== "granted") return null;
+
+    await navigator.serviceWorker.register("/sw.js");
+    const reg = await navigator.serviceWorker.ready;
+    return reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+    });
 }

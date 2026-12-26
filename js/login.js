@@ -1,11 +1,11 @@
 const loginAlert = document.getElementById("login__alert");
 const signupDialog = document.getElementById("signupDialog");
 const signupAlert = document.getElementById("signupAlert");
-const signupPassword = document.getElementById("signupPassword").value;
 const forgotAlert = document.getElementById("forgotAlert");
 
 document.getElementById("toggle").onclick = function() {
-    document.getElementById("password").type = (password.type == "password") ? "text" : "password"; 
+    const password = document.getElementById("password");
+    password.type = (password.type == "password") ? "text" : "password";
 };
 document.getElementById("loginForm").onsubmit = async function(e) {
     e.preventDefault();
@@ -33,7 +33,7 @@ document.getElementById("loginForm").onsubmit = async function(e) {
 };
 
 
-db.auth.getSession().then(async function(result) {
+db.auth.getSession().then(function(result) {
     if (result.data.session) location.href = "event.html";
 });
 
@@ -53,7 +53,7 @@ document.getElementById("signupCancel").onclick = function() {
 
 document.getElementById("signupForm").onsubmit = async function(e) {
     e.preventDefault();
-    
+    const signupPassword = document.getElementById("signupPassword").value;
 
     signupAlert.style.display = "block";
     if (signupPassword.length < 6) {

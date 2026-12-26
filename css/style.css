@@ -493,7 +493,6 @@ img {
 }
 
 .tabs__input,
-.chip__input,
 .segment__input,
 .switch__input {
     display: none;
@@ -886,47 +885,6 @@ img {
     transform: translateX(16px);
 }
 
-.chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.chip {
-    display: block;
-    cursor: pointer;
-}
-
-.chip__text {
-    display: block;
-    padding: 6px 12px;
-    border: 1px solid #2e3035;
-    border-radius: 999px;
-    color: #8b8e96;
-    font-size: 13px;
-    line-height: 18px;
-}
-
-.chip__input:checked + .chip__text {
-    padding-left: 30px;
-    background: #26272b url("../assets/icons/check.svg") no-repeat 12px center;
-    background-size: 13px 13px;
-    border-color: #4a4d54;
-    color: #fff;
-}
-
-.source {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 20px;
-    font-size: 13px;
-}
-
-.source__label {
-    color: #8b8e96;
-}
-
 .segment {
     display: flex;
     flex-shrink: 0;
@@ -962,6 +920,15 @@ img {
     flex-direction: column;
     gap: 14px;
     margin-top: 12px;
+}
+
+.preview .eventCard__quickActions {
+    display: none;
+}
+
+.switch__input:disabled + .switch__slider {
+    opacity: 0.4;
+    cursor: not-allowed;
 }
 
 .preview__actions {

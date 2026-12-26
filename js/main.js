@@ -12,7 +12,6 @@ customElements.define("event-card", class extends HTMLElement {
             day: "00" , 
             month: "THG 0", 
             weekday: "Chủ nhật",
-            remaining: "0",
             "event-id": "",
             start: ""
         };
@@ -34,43 +33,9 @@ customElements.define("event-card", class extends HTMLElement {
                    ${countdownText}
                </p>`
             : "";
-        let state = card.status === "upcoming" && Number(card.remaining) > 0
-            ? `${text} · còn ${card.remaining} ngày`
-            : text;
-        
-        if (this.classList.contains("eventCard--saved")) {
-            this.innerHTML = `
-                <div class="eventCard__date">
-                    <div class="eventCard__month">${card.month}</div>
-                    <div class="eventCard__day">${card.day}</div>
-                    <div class="eventCard__weekday">${card.weekday}</div>
-                </div>
-                <div class="eventCard__body">
-                    <div class="eventCard__header">
-                        <div class="eventCard__state">${text}</div>
-                        <button type="button" class="eventCard__bell" data-remind-btn data-event-id="${card["event-id"]}" data-event-title="${card.title}" data-event-start="${card.start}" title="Nhắc sự kiện">
-                            <img src="assets/icons/bell.svg" alt="Nhắc sự kiện">
-                        </button>
-                    </div>
-                    <h3 class="eventCard__title">${card.title}</h3>
-                    <p class="eventCard__desc">${card.disc}</p>
-                    <div class="eventCard__info">
-                        <p class="eventCard__meta"><img class="eventCard__icon" src="assets/icons/calender.svg" alt="">${card.date}</p>
-                        <p class="eventCard__meta"><img class="eventCard__icon" src="assets/icons/pin.svg" alt="">${card.venue}</p>
-                        ${countdownHTML}
-                    </div>
-                </div>
-                <div class="eventCard__actions">
-                    <a class="eventCard__detail" href="${card.link}">Xem chi tiết <img class="eventCard__arrow" src="assets/icons/arrow-white.svg" alt=""></a>
-                    <button class="eventCard__savedBtn is-saved" type="button" data-save-btn data-event-id="${card["event-id"]}">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-                        <span>Đã lưu</span>
-                    </button>
-                </div>
-            `;
-        }
 
-        else if (this.classList.contains("eventCard--featured")) {
+        if (this.classList.contains("eventCard--featured")) {
+            const isSavedPage = this.classList.contains("eventCard--saved");
             this.innerHTML = `
                 <div class="eventCard__date">
                     <div class="eventCard__month">${card.month}</div>
@@ -79,7 +44,7 @@ customElements.define("event-card", class extends HTMLElement {
                 </div>
                 <div class="eventCard__body">
                     <div class="eventCard__header">
-                        <div class="eventCard__badge"><img class="eventCard__star" src="assets/icons/star.svg" alt="">Nổi bật</div>
+                        ${isSavedPage ? "" : `<div class="eventCard__badge"><img class="eventCard__star" src="assets/icons/star.svg" alt="">Nổi bật</div>`}
                         <div class="eventCard__state">${text}</div>
                         <button type="button" class="eventCard__bell" data-remind-btn data-event-id="${card["event-id"]}" data-event-title="${card.title}" data-event-start="${card.start}" title="Nhắc sự kiện">
                             <img src="assets/icons/bell.svg" alt="Nhắc sự kiện">
@@ -95,9 +60,9 @@ customElements.define("event-card", class extends HTMLElement {
                 </div>
                 <div class="eventCard__actions">
                     <a class="eventCard__detail" href="${card.link}">Xem chi tiết <img class="eventCard__arrow" src="assets/icons/arrow-white.svg" alt=""></a>
-                    <button class="eventCard__savedBtn" type="button" data-save-btn data-event-id="${card["event-id"]}">
+                    <button class="eventCard__savedBtn ${isSavedPage ? "is-saved" : ""}" type="button" data-save-btn data-event-id="${card["event-id"]}">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-                        <span>Lưu sự kiện</span>
+                        <span>${isSavedPage ? "Đã lưu" : "Lưu sự kiện"}</span>
                     </button>
                 </div>
                 
@@ -105,9 +70,6 @@ customElements.define("event-card", class extends HTMLElement {
         }
 
         else {
-            const isSaved = this.getAttribute("saved") === "true";
-            const isReminded = this.getAttribute("reminded") === "true";
-
             this.innerHTML = `
                 <div class="eventCard__header">
                     <div class="eventCard__status--${card.status}">
@@ -117,10 +79,10 @@ customElements.define("event-card", class extends HTMLElement {
                     <div class="eventCard__topRight">
                         <p class="eventCard__classify">${card.classify}</p>
                         <div class="eventCard__quickActions">
-                            <button type="button" class="eventCard__iconBtn eventCard__iconBtn--save ${isSaved ? "is-saved" : ""}" data-save-btn data-event-id="${card["event-id"]}" title="${isSaved ? "Đã lưu" : "Lưu sự kiện"}">
+                            <button type="button" class="eventCard__iconBtn eventCard__iconBtn--save" data-save-btn data-event-id="${card["event-id"]}" title="Lưu sự kiện">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
                             </button>
-                            <button type="button" class="eventCard__iconBtn eventCard__iconBtn--remind ${isReminded ? "is-reminded" : ""}" data-remind-btn data-event-id="${card["event-id"]}" data-event-title="${card.title}" data-event-start="${card.start}" title="${isReminded ? "Đang nhắc" : "Đặt nhắc sự kiện"}">
+                            <button type="button" class="eventCard__iconBtn eventCard__iconBtn--remind" data-remind-btn data-event-id="${card["event-id"]}" data-event-title="${card.title}" data-event-start="${card.start}" title="Đặt nhắc sự kiện">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
                             </button>
                         </div>
@@ -163,8 +125,7 @@ function splitDate(iso = "") {
         month:   "THG " + (tmp.getMonth() + 1),                                    
         day:     String(tmp.getDate()).padStart(2, "0"),                           
         weekday: tmp.toLocaleDateString("vi-VN", { weekday: "long" }),             
-        time:    tmp.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }), 
-        year:    tmp.getFullYear()                                                 
+        time:    tmp.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })
     };
 }
 function convertTimeRange(time = ""){
@@ -191,59 +152,56 @@ function convertTimeRange(time = ""){
     return {start: start, end: end};
 }
 function checkEventStatus(event){
-    const start = new Date(event.start);
-    const end = new Date(event.end);
     if (!event.start || !event.end) return "ended";
 
     if (new Date(event.start) > Date.now()) return "upcoming";
     else if (new Date(event.end) > Date.now()) return "ongoing";
     else return "ended";
 }
+// "Hôm nay", thứ trong tuần này, hoặc ngày/tháng/năm
+function formatDay(iso) {
+    const date = new Date(iso);
+    const today = convertTimeRange("today");
+    const week = convertTimeRange("thisWeek");
+    if (today.start <= date && date < today.end) return "Hôm nay";
+    if (week.start <= date && date < week.end) return splitDate(iso).weekday;
+    return date.toLocaleDateString("vi-VN");
+}
+function formatEventDate(start, end) {
+    if (!start || !end) return "";
+    const startTime = splitDate(start).time;
+    const endTime = splitDate(end).time;
+    if (new Date(start).toDateString() == new Date(end).toDateString()) {
+        return `${startTime}-${endTime} ${formatDay(start)}`;
+    }
+    return `${startTime} ${formatDay(start)} - ${endTime} ${formatDay(end)}`;
+}
 //eventCard eventCard--mini eventCard--featured
 function createEventCard(role = "", events = [], count = 0, outID = "") {
-    document.getElementById(outID).replaceChildren();
-    for(let i = 0; i < count; i++){
-        if(!events[i]) break;
-        const start = new Date(events[i].start);
-        const end = new Date(events[i].end);
-        let card = document.createElement("event-card");
-        card.className = role;
-
-        let tmp = {
-            "event-id": events[i].id ?? "",
-            start: events[i].start ?? "",
-            status: checkEventStatus(events[i]),
-            classify: events[i].classify ?? "",
-            title: events[i].title ?? "",
-            disc: events[i].disc ?? "",
-            date: events[i].start && events[i].end ? (function() {
-                const startTime = splitDate(events[i].start);
-                const endTime = splitDate(events[i].end);
-                
-                const isStartInWeek = convertTimeRange("thisWeek").start <= start && convertTimeRange("thisWeek").end > start;
-                const isEndInWeek = convertTimeRange("thisWeek").start <= end && convertTimeRange("thisWeek").end > end;
-                const isStartToday = convertTimeRange("today").start <= start && convertTimeRange("today").end > start;
-                const isEndToday = convertTimeRange("today").start <= end && convertTimeRange("today").end > end;
-                if(start.toDateString() == end.toDateString()){
-                    return startTime.time + "-" + endTime.time + " " + (isStartToday? "Hôm nay" : isStartInWeek? startTime.weekday : new Date(events[i].start).toLocaleDateString("vi-VN"));
-                }
-                else{
-                    return startTime.time + " " + (isStartToday? "Hôm nay" : isStartInWeek? startTime.weekday : new Date(events[i].start).toLocaleDateString("vi-VN")) + " - " + endTime.time + " " + (isEndToday? "Hôm nay" : isEndInWeek? endTime.weekday : new Date(events[i].end).toLocaleDateString("vi-VN"));
-                }
-            })() : "",
-            venue: events[i].venue ?? "",
-            organizers: events[i].organizers ?? "",
-            link: events[i].link ?? "",
-            day: events[i].start ? splitDate(events[i].start).day : "",
-            month: events[i].start ? splitDate(events[i].start).month : "",
-            weekday: events[i].start ? splitDate(events[i].start).weekday : "",
-            remaining: events[i].start ? String(Math.floor((start - Date.now()) / 86400000)) : ""
+    const out = document.getElementById(outID);
+    out.replaceChildren();
+    for (const event of events.slice(0, count)) {
+        const { day, month, weekday } = event.start ? splitDate(event.start) : {};
+        const attributes = {
+            "event-id": event.id,
+            start: event.start,
+            status: checkEventStatus(event),
+            classify: event.classify,
+            title: event.title,
+            disc: event.disc,
+            date: formatEventDate(event.start, event.end),
+            venue: event.venue,
+            organizers: event.organizers,
+            link: event.link,
+            day, month, weekday
         };
-        for (const key in tmp) {
-            card.setAttribute(key, tmp[key]);
+
+        const card = document.createElement("event-card");
+        card.className = role;
+        for (const key in attributes) {
+            card.setAttribute(key, attributes[key] ?? "");
         }
-        
-        document.getElementById(outID).appendChild(card);
+        out.appendChild(card);
     }
 }
 async function initProfile() {
@@ -261,11 +219,11 @@ async function initProfile() {
     return defaultUser;
 }
 async function loadweb(){
-    // if (!(location.pathname == "/" || location.pathname.endsWith("/index") || location.pathname.endsWith("/index.html") || location.pathname.endsWith("/reset") || location.pathname.endsWith("/reset.html"))) {
-    //     db.auth.getSession().then(function(result) {
-    //         if (!result.data.session) location.href = "/";
-    //     });
-    // }
+    if (!(location.pathname == "/" || location.pathname.endsWith("/index") || location.pathname.endsWith("/index.html") || location.pathname.endsWith("/reset") || location.pathname.endsWith("/reset.html"))) {
+        db.auth.getSession().then(function(result) {
+            if (!result.data.session) location.href = "/";
+        });
+    }
 
     const logout = document.getElementById("logout");
     if (logout) {
@@ -279,10 +237,22 @@ async function loadweb(){
         if (!user){
             user = await initProfile();
         }
+        if (user && user.role === "admin") addAdminMenu();
         if (!document.getElementById("userName")) return;
         document.getElementById("userName").textContent = user.user_name || "User name";
         document.getElementById("avatar").src = user.avatar_url || "";
     });
+}
+
+// Chỉ admin mới thấy mục "Quản lý" trên sidebar
+function addAdminMenu() {
+    const menu = document.querySelector(".menu");
+    if (!menu || menu.querySelector('a[href="admin.html"]')) return;
+    menu.insertAdjacentHTML("beforeend", `
+        <a class="menu__item" href="admin.html">
+            <img class="menu__icon" src="assets/icons/edit.svg" alt="">
+            <span class="menu__text">Quản lý</span>
+        </a>`);
 }
 
 loadweb();

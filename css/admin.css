@@ -1,0 +1,158 @@
+/* Chỉ chứa phần riêng của trang admin, phần còn lại dùng chung style.css */
+
+.admin {
+    display: grid;
+    grid-template-columns: 380px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.adminForm {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color-scheme: dark;
+}
+
+.adminForm .panel__header {
+    margin-bottom: 0;
+}
+
+.adminForm__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.adminForm__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.adminForm__label {
+    font-size: 13px;
+    color: #8b8e96;
+}
+
+.adminForm__control {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    background: #111214;
+    border: 1px solid #2e3035;
+    border-radius: 8px;
+    outline: 0;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+}
+
+textarea.adminForm__control {
+    height: auto;
+    padding: 10px 12px;
+    line-height: 20px;
+    resize: vertical;
+}
+
+.adminForm__control:focus {
+    border-color: #5a5d64;
+}
+
+.adminForm__message {
+    font-size: 13px;
+    color: #f87171;
+}
+
+.adminForm__message.is-success {
+    color: #4ade80;
+}
+
+.adminForm__message:empty {
+    display: none;
+}
+
+.adminForm__actions {
+    display: flex;
+    gap: 10px;
+}
+
+.adminForm__actions [hidden] {
+    display: none;
+}
+
+.button--light:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.adminSection {
+    margin-top: 0;
+}
+
+.eventList.adminList {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.adminList__empty {
+    font-size: 14px;
+    color: #8b8e96;
+}
+
+/* Trang admin không cần nút lưu / nhắc trên card */
+.eventCard--admin .eventCard__quickActions {
+    display: none;
+}
+
+.eventCard--admin .eventCard__title,
+.eventCard--admin .eventCard__desc {
+    overflow-wrap: anywhere;
+}
+
+.eventCard--admin.is-editing {
+    outline: 3px solid #4ade80;
+}
+
+.eventCard__adminActions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.eventCard__adminBtn {
+    height: 36px;
+    border: 1px solid #d8dce3;
+    border-radius: 8px;
+    background: #fff;
+    color: #111214;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.eventCard__adminBtn:hover {
+    background: #e4e7ec;
+}
+
+.eventCard__adminBtn--delete {
+    color: #dc2626;
+}
+
+.eventCard__adminBtn--delete:hover {
+    background: #fee2e2;
+    border-color: #fecaca;
+}
+
+@media (max-width: 1200px) {
+    .admin {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .adminForm__row {
+        grid-template-columns: 1fr;
+    }
+}

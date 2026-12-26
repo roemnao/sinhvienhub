@@ -28,13 +28,27 @@ module.exports = async (req, res) => {
         return res.status(500).json({ error: error.message });
     }
 
+    // Lấy link của các sự kiện cần nhắc để bấm thông báo là mở đúng trang
+    const { data: events, error: eventError } = await supabase
+        .from("events")
+        .select("id, link")
+        .in("id", reminders.map(item => item.event_id));
+
+    if (eventError) {
+        return res.status(500).json({ error: eventError.message });
+    }
+
+    const links = new Map(events.map(event => [String(event.id), event.link]));
+
     let sentCount = 0;
 
     for (const item of reminders) {
+        const link = links.get(String(item.event_id));
         const payload = JSON.stringify({
             title: "svhub · Nhắc sự kiện",
             body: `Sự kiện "${item.event_title}" sắp diễn ra!`,
-            url: `/detail?id=${item.event_id}`
+            // Sự kiện không có link thì mở trang Sự kiện
+            url: /^https?:\/\//i.test(link) ? link : "/event"
         });
 
         try {

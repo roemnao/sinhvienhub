@@ -1,265 +1,144 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang Quản Lý Sự Kiện</title>
-    <link rel="stylesheet" href="admin.css">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/database.js" defer></script>
-    <script src="admin.js" defer></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <title>svhub · Quản lý sự kiện</title>
 </head>
 <body>
-    <div class="All">
-        <div class="header">
-            <div class="Title">
-                <h1>HỆ THỐNG QUẢN LÝ SỰ KIỆN - BCN</h1>
-            </div>
-            <div class="header-right">
-                <div class="user-info">
-                    <img src="adminassets/Avatar.svg" alt="User Avatar" class="avatar">
-                    <span class="username">User Name</span>
-                    <img src="adminassets/logout.svg" alt="Đăng xuất" class="Đăng suất">
+    <div class="app">
+        <aside class="sidebar">
+            <a class="brand" href="event.html">
+                <div class="brand__logo"><img class="brand__image" src="assets/logo.svg" alt="logo"></div>
+                <div class="brand__text">
+                    <p class="brand__name">svhub</p>
+                    <p class="brand__tagline">Bảng tin sinh viên</p>
                 </div>
-                <div class="local-stronge">
-                    <img src="adminassets/Ellipse 1.svg" alt="Dock" class="Dock">
-                    <p class="local-name">Lưu vào LocalStorage</p>
-                </div>
-            </div>
-        </div>
+            </a>
 
-        <div class="Main">
-            <div class="card-right">
-                <div class="title-card-right">
-                    <h1>HỆ THỐNG QUẢN LÝ SỰ KIỆN - BCN</h1>
-                </div>
-                <div class="name-event">
-                    <p>Tên Sự Kiện</p>
-                    <input type="text" placeholder="Tên sự kiện" class="input-name-event">
-                </div>
-                <div class="type-event">
-                    <p>Loại Sự Kiện</p>
-                    <select class="input-type-event">
-                        <option value="">Học Thuật/Học Bổng</option>
-                        <option value="type1">Học Thuật</option>
-                        <option value="type2">Học Bổng</option>
-                        <option value="type3">Học Phí</option>
-                    </select>
-                </div>
-                <div class="time-address">
-                    <div class="time">
-                        <p>Thời gian bắt đầu</p>
-                        <input type="datetime-local" class="input-time">
-                    </div>
+            <p class="sidebar__label">MENU</p>
+            <nav class="menu">
+                <a class="menu__item" href="event.html">
+                    <img class="menu__icon" src="assets/icons/calendar-check.svg" alt="">
+                    <span class="menu__text">Sự kiện</span>
+                </a>
+                <a class="menu__item" href="saved.html">
+                    <img class="menu__icon" src="assets/icons/bookmark.svg" alt="">
+                    <span class="menu__text">Đã lưu</span>
+                </a>
+                <a class="menu__item" href="setting.html">
+                    <img class="menu__icon" src="assets/icons/settings.svg" alt="">
+                    <span class="menu__text">Cài đặt</span>
+                </a>
+                <a class="menu__item" href="account.html">
+                    <img class="menu__icon" src="assets/icons/user.svg" alt="">
+                    <span class="menu__text">Tài khoản</span>
+                </a>
+                <a class="menu__item--active" href="admin.html">
+                    <img class="menu__icon" src="assets/icons/edit.svg" alt="">
+                    <span class="menu__text">Quản lý</span>
+                </a>
+            </nav>
 
-                    <div class="time">
-                        <p>Thời gian kết thúc</p>
-                        <input type="datetime-local" class="input-end-time">
-                    </div>
-                    <div class="address">
-                        <p>Địa điểm</p>
-                        <input type="text" placeholder="Địa điểm" class="input-address">
-                    </div>
+            <div class="user">
+                <div class="user__avatar"><img src="#" id="avatar" alt="avatar" referrerpolicy="no-referrer"></div>
+                <div class="user__name" id="userName">User name</div>
+                <a class="user__logout" id="logout" href="#"><img class="user__icon" src="assets/icons/logout.svg" alt="Đăng xuất"></a>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="page">
+                <div class="page__heading">
+                    <h1 class="page__title">Quản lý sự kiện</h1>
+                    <p class="page__desc">Đăng, chỉnh sửa và xóa sự kiện hiển thị trên bảng tin</p>
                 </div>
-                <hr class="divider" />
-                <div class="description">
-                    <p>Mô tả</p>
-                    <input placeholder="Mô tả sự kiện" class="input-description"></input>
-                </div>
-                <div class="status-link">
-                    <div class="status">
-                        <p>Trạng thái</p>
-                        <select class="input-status">
-                            <option value="status2">Sắp diễn ra</option>
-                            <option value="status1">Đang diễn ra</option>
-                            <option value="status3">Đã kết thúc</option>
-                        </select>
+                <label class="search">
+                    <img class="search__icon" src="assets/icons/search.svg" alt="">
+                    <input class="search__input" id="search" type="text" placeholder="Tìm tên sự kiện">
+                </label>
+            </header>
+
+            <div class="admin">
+                <form class="panel adminForm" id="eventForm" novalidate>
+                    <div class="panel__header panel__header--plain">
+                        <h2 class="panel__title" id="formTitle">Thêm sự kiện</h2>
+                        <p class="panel__desc">Các ô có dấu * là bắt buộc</p>
                     </div>
 
-                    <div class="link-event">
-                        <p>Link</p>
-                        <input
-                            type="url"
-                            class="input-link"
-                            placeholder="Link sự kiện"
-                        >
-                    </div>
-                </div>
-                <div class="button">
-                    <button class="btn-submit">Đăng sự kiện</button>
-                </div>
-            </div>
+                    <label class="adminForm__field">
+                        <span class="adminForm__label">Tên sự kiện *</span>
+                        <input class="adminForm__control" id="title" type="text" placeholder="Tên sự kiện">
+                    </label>
 
-            <div class="card-left">
-                <div class="event-list">
-                    <div class="event-item">
-                        <div class="event-top">
-                            <div class="event-status">
-                                <img src="adminassets/Ellipse.svg" alt="Event 1">
-                                <p>Đang diễn ra</p>
-                            </div>
-                            <div class="event-top-type">
-                                <p>Học Thuật</p>
-                            </div>
-                        </div>
-                        <div class="event-mid">
-                            <div class="event-mid-name">
-                                <p>Tên sự kiện</p>
-                            </div>
-                        </div>
-                        <div class="event-bottom">
-                            <div class="bottom-layout">
-                                <div class="event-bottom-time">
-                                    <img src="adminassets/cal.svg" alt="Time">
-                                    <p>Hôm nay</p>
-                                    <p>08:00 AM</p>
-                                </div>
-                                <div class="event-bottom-address">
-                                    <img src="adminassets/pin.svg" alt="Location">
-                                    <p>Địa điểm</p>
-                                </div>
-                            </div>
-                            <div class="button-left">
-                                <button class="btn-view">Sửa</button>
-                                <button class="btn-edit">Xóa</button>
-                            </div>
-                        </div>
+                    <div class="adminForm__row">
+                        <label class="adminForm__field">
+                            <span class="adminForm__label">Loại sự kiện *</span>
+                            <select class="adminForm__control" id="classify">
+                                <option value="" disabled selected>Chọn loại</option>
+                                <option value="Học Thuật">Học Thuật</option>
+                                <option value="Học Bổng">Học Bổng</option>
+                                <option value="Học Phí">Học Phí</option>
+                            </select>
+                        </label>
+                        <label class="adminForm__field">
+                            <span class="adminForm__label">Đơn vị tổ chức *</span>
+                            <input class="adminForm__control" id="organizers" type="text" value="BCN" list="organizerList">
+                            <datalist id="organizerList"></datalist>
+                        </label>
                     </div>
-                    <div class="event-item">
-                        <div class="event-top">
-                            <div class="event-status">
-                                <img src="adminassets/Ellipse.svg" alt="Event 1">
-                                <p>Đang diễn ra</p>
-                            </div>
-                            <div class="event-top-type">
-                                <p>Học Thuật</p>
-                            </div>
-                        </div>
-                        <div class="event-mid">
-                            <div class="event-mid-name">
-                                <p>Tên sự kiện</p>
-                            </div>
-                        </div>
-                        <div class="event-bottom">
-                            <div class="bottom-layout">
-                                <div class="event-bottom-time">
-                                    <img src="adminassets/cal.svg" alt="Time">
-                                    <p>Hôm nay</p>
-                                    <p>08:00 AM</p>
-                                </div>
-                                <div class="event-bottom-address">
-                                    <img src="adminassets/pin.svg" alt="Location">
-                                    <p>Địa điểm</p>
-                                </div>
-                            </div>
-                            <div class="button-left">
-                                <button class="btn-view">Sửa</button>
-                                <button class="btn-edit">Xóa</button>
-                            </div>
-                        </div>
+
+                    <div class="adminForm__row">
+                        <label class="adminForm__field">
+                            <span class="adminForm__label">Bắt đầu *</span>
+                            <input class="adminForm__control" id="start" type="datetime-local">
+                        </label>
+                        <label class="adminForm__field">
+                            <span class="adminForm__label">Kết thúc *</span>
+                            <input class="adminForm__control" id="end" type="datetime-local">
+                        </label>
                     </div>
-                    <div class="event-item">
-                        <div class="event-top">
-                            <div class="event-status">
-                                <img src="adminassets/Ellipse.svg" alt="Event 1">
-                                <p>Đang diễn ra</p>
-                            </div>
-                            <div class="event-top-type">
-                                <p>Học Thuật</p>
-                            </div>
-                        </div>
-                        <div class="event-mid">
-                            <div class="event-mid-name">
-                                <p>Tên sự kiện</p>
-                            </div>
-                        </div>
-                        <div class="event-bottom">
-                            <div class="bottom-layout">
-                                <div class="event-bottom-time">
-                                    <img src="adminassets/cal.svg" alt="Time">
-                                    <p>Hôm nay</p>
-                                    <p>08:00 AM</p>
-                                </div>
-                                <div class="event-bottom-address">
-                                    <img src="adminassets/pin.svg" alt="Location">
-                                    <p>Địa điểm</p>
-                                </div>
-                            </div>
-                            <div class="button-left">
-                                <button class="btn-view">Sửa</button>
-                                <button class="btn-edit">Xóa</button>
-                            </div>
-                        </div>
+
+                    <label class="adminForm__field">
+                        <span class="adminForm__label">Địa điểm *</span>
+                        <input class="adminForm__control" id="venue" type="text" placeholder="Địa điểm">
+                    </label>
+
+                    <label class="adminForm__field">
+                        <span class="adminForm__label">Mô tả</span>
+                        <textarea class="adminForm__control" id="disc" rows="4" placeholder="Mô tả sự kiện"></textarea>
+                    </label>
+
+                    <label class="adminForm__field">
+                        <span class="adminForm__label">Link sự kiện</span>
+                        <input class="adminForm__control" id="link" type="url" placeholder="https://...">
+                    </label>
+
+                    <p class="adminForm__message" id="formMessage" role="status"></p>
+
+                    <div class="adminForm__actions">
+                        <button class="button--outline" type="button" id="cancelEdit" hidden>Hủy</button>
+                        <button class="button--light" type="submit" id="submitBtn">Đăng sự kiện</button>
                     </div>
-                    <div class="event-item">
-                        <div class="event-top">
-                            <div class="event-status">
-                                <img src="adminassets/Ellipse.svg" alt="Event 1">
-                                <p>Đang diễn ra</p>
-                            </div>
-                            <div class="event-top-type">
-                                <p>Học Thuật</p>
-                            </div>
-                        </div>
-                        <div class="event-mid">
-                            <div class="event-mid-name">
-                                <p>Tên sự kiện</p>
-                            </div>
-                        </div>
-                        <div class="event-bottom">
-                            <div class="bottom-layout">
-                                <div class="event-bottom-time">
-                                    <img src="adminassets/cal.svg" alt="Time">
-                                    <p>Hôm nay</p>
-                                    <p>08:00 AM</p>
-                                </div>
-                                <div class="event-bottom-address">
-                                    <img src="adminassets/pin.svg" alt="Location">
-                                    <p>Địa điểm</p>
-                                </div>
-                            </div>
-                            <div class="button-left">
-                                <button class="btn-view">Sửa</button>
-                                <button class="btn-edit">Xóa</button>
-                            </div>
-                        </div>
+                </form>
+
+                <section>
+                    <div class="section adminSection">
+                        <h2 class="section__title">Tất cả sự kiện (<span id="eventCount">0</span>)</h2>
+                        <button class="section__sort" type="button" id="reloadBtn">Tải lại ↻</button>
                     </div>
-                    <div class="event-item">
-                        <div class="event-top">
-                            <div class="event-status">
-                                <img src="adminassets/Ellipse.svg" alt="Event 1">
-                                <p>Đang diễn ra</p>
-                            </div>
-                            <div class="event-top-type">
-                                <p>Học Thuật</p>
-                            </div>
-                        </div>
-                        <div class="event-mid">
-                            <div class="event-mid-name">
-                                <p>Tên sự kiện</p>
-                            </div>
-                        </div>
-                        <div class="event-bottom">
-                            <div class="bottom-layout">
-                                <div class="event-bottom-time">
-                                    <img src="adminassets/cal.svg" alt="Time">
-                                    <p>Hôm nay</p>
-                                    <p>08:00 AM</p>
-                                </div>
-                                <div class="event-bottom-address">
-                                    <img src="adminassets/pin.svg" alt="Location">
-                                    <p>Địa điểm</p>
-                                </div>
-                            </div>
-                            <div class="button-left">
-                                <button class="btn-view">Sửa</button>
-                                <button class="btn-edit">Xóa</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                    <div class="eventList adminList" id="events"></div>
+                </section>
             </div>
-        </div>
+        </main>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/database.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
 </body>
 </html>
