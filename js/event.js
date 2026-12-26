@@ -6,9 +6,7 @@ function countStatus(events = []){
         ended: 0
     }
     for(let event of events){
-        if(event.status in output){
-            output[event.status] += 1;
-        }
+        output[checkEventStatus(event)] += 1;
     }
     return output;
 }
@@ -21,15 +19,16 @@ function filterEvents(events = [], classify = "",organizers = "",timeRange = {st
             && ((timeRange.start <= eventStart && eventStart <= timeRange.end) || timeRange.start == 0);
     });
 }
-function filterStatus(events = [],status = ""){
+function applySearch(events = [],search = ""){
     return events.filter(event => {
-        const eventStart = new Date(event.start).getTime();
-        return (event.status == status || status == "all");
+        return ((event.title ?? "").toLowerCase().includes(search.trim().toLowerCase()));    
     });
 }
 function applyStatus(events) {
     const status = document.getElementById("ongoingTab").checked ? "ongoing" : document.getElementById("upcomingTab").checked ? "upcoming" : "all";
-    return filterStatus(events, status);
+    return events.filter(event => {
+        return (checkEventStatus(event) == status || status == "all");
+    });
 }
 function applyFilter(events) {
     const classify = document.getElementById("classifySelect");
@@ -37,29 +36,7 @@ function applyFilter(events) {
     const timeRange = document.getElementById("timeSelect");
     return filterEvents(events, classify.value || "all", organizers.value || "all", convertTimeRange(timeRange.value));
 }
-function convertTimeRange(time = ""){
-    let start = 0;
-    let end = 0;
-    if(time == "thisYear"){
-        start = new Date(new Date().getFullYear(), 0, 1).setHours(0,0,0,0);
-        end = new Date(new Date().getFullYear() + 1, 0, 1).setHours(0,0,0,0);
-    }
-    else if(time == "thisMonth"){
-        start = new Date(new Date().getFullYear(), new Date().getMonth(), 1).getTime();
-        end = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1).getTime();
-    }
-    else if(time == "thisWeek"){
-        start = new Date().setHours(0,0,0,0) - (new Date().getDay() + 6)%7*86400000;
-        end = start + 7*86400000;
-    }
-    else if(time == "today"){
-        start = new Date().setHours(0,0,0,0);
-        end = start + 86400000;
-    }
-    else return {start: 0, end: 0};
 
-    return {start: start, end: end};
-}
 function createFilterOption(filerBy = "", events = [], outID = "") {
     if (document.getElementById(outID).options.length > 1) return;
     events = [...new Set(events.map(event => event[filerBy]))];
@@ -74,6 +51,7 @@ async function loadweb(){
     loadEvents().then(function(events){
         createFilterOption("organizers",events,"organizersSelect");
         createFilterOption("classify",events,"classifySelect")
+        events = applySearch(events,document.getElementById("search").value || "");
         events = applyFilter(events);
 
         const count = countStatus(events);
@@ -97,6 +75,9 @@ document.getElementById("filters").addEventListener("change", function () {
     loadweb();   
 });
 document.getElementById("tabs").addEventListener("change", function () {
+    loadweb();   
+});
+document.getElementById("search").addEventListener("change", function () {
     loadweb();   
 });
 
