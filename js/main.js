@@ -190,6 +190,15 @@ function convertTimeRange(time = ""){
 
     return {start: start, end: end};
 }
+function checkEventStatus(event){
+    const start = new Date(event.start);
+    const end = new Date(event.end);
+    if (!event.start || !event.end) return "ended";
+
+    if (new Date(event.start) > Date.now()) return "upcoming";
+    else if (new Date(event.end) > Date.now()) return "ongoing";
+    else return "ended";
+}
 //eventCard eventCard--mini eventCard--featured
 function createEventCard(role = "", events = [], count = 0, outID = "") {
     document.getElementById(outID).replaceChildren();
@@ -203,11 +212,7 @@ function createEventCard(role = "", events = [], count = 0, outID = "") {
         let tmp = {
             "event-id": events[i].id ?? "",
             start: events[i].start ?? "",
-            status: events[i].start && events[i].end ? (function(){
-                if(start > Date.now()) return "upcoming";
-                else if(end > Date.now()) return "ongoing";
-                else return "ended";
-            })() : "",
+            status: checkEventStatus(events[i]),
             classify: events[i].classify ?? "",
             title: events[i].title ?? "",
             disc: events[i].disc ?? "",
@@ -220,10 +225,10 @@ function createEventCard(role = "", events = [], count = 0, outID = "") {
                 const isStartToday = convertTimeRange("today").start <= start && convertTimeRange("today").end > start;
                 const isEndToday = convertTimeRange("today").start <= end && convertTimeRange("today").end > end;
                 if(start.toDateString() == end.toDateString()){
-                    return startTime.time + "-" + endTime.time + " " + (isStartToday? "hôm nay" : isStartInWeek? startTime.weekday : new Date(events[i].start).toLocaleDateString("vi-VN"));
+                    return startTime.time + "-" + endTime.time + " " + (isStartToday? "Hôm nay" : isStartInWeek? startTime.weekday : new Date(events[i].start).toLocaleDateString("vi-VN"));
                 }
                 else{
-                    return startTime.time + " " + (isStartToday? "hôm nay" : isStartInWeek? startTime.weekday : new Date(events[i].start).toLocaleDateString("vi-VN")) + " - " + (isEndToday? "hôm nay" : isEndInWeek? endTime.weekday : new Date(events[i].end).toLocaleDateString("vi-VN"));
+                    return startTime.time + " " + (isStartToday? "Hôm nay" : isStartInWeek? startTime.weekday : new Date(events[i].start).toLocaleDateString("vi-VN")) + " - " + endTime.time + " " + (isEndToday? "Hôm nay" : isEndInWeek? endTime.weekday : new Date(events[i].end).toLocaleDateString("vi-VN"));
                 }
             })() : "",
             venue: events[i].venue ?? "",
@@ -256,11 +261,11 @@ async function initProfile() {
     return defaultUser;
 }
 async function loadweb(){
-    if (!(location.pathname == "/" || location.pathname.endsWith("/index") || location.pathname.endsWith("/index.html") || location.pathname.endsWith("/reset") || location.pathname.endsWith("/reset.html"))) {
-        db.auth.getSession().then(function(result) {
-            if (!result.data.session) location.href = "/";
-        });
-    }
+    // if (!(location.pathname == "/" || location.pathname.endsWith("/index") || location.pathname.endsWith("/index.html") || location.pathname.endsWith("/reset") || location.pathname.endsWith("/reset.html"))) {
+    //     db.auth.getSession().then(function(result) {
+    //         if (!result.data.session) location.href = "/";
+    //     });
+    // }
 
     const logout = document.getElementById("logout");
     if (logout) {
