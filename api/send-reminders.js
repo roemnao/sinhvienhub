@@ -14,7 +14,7 @@ module.exports = async (req, res) => {
 
         webpush.setVapidDetails(
             "mailto:admin@svhub.vercel.app",
-            "BLTENYYW_NwZuvtWhVqMZzH5GrnVYhFsEgKK6-y248YceXWUkqEa2u63xpVki01Ef_Yilw8snUMedCDgKmk_glk",
+            "BBDMO0rbFWzw8PZpoJNSxjhgDFdzlSrOh7XXDcoPTXYQR9z-50hl3Vyy86dmQKQ8qvgHP0iO4gtdhbix0w-B8q",
             (process.env.VAPID_PRIVATE_KEY || "").trim()
         );
 

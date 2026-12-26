@@ -100,7 +100,7 @@ document.getElementById("tabs").addEventListener("change", function () {
     loadweb();   
 });
 
-const VAPID_PUBLIC_KEY = "BLTENYYW_NwZuvtWhVqMZzH5GrnVYhFsEgKK6-y248YceXWUkqEa2u63xpVki01Ef_Yilw8snUMedCDgKmk_glk";
+const VAPID_PUBLIC_KEY = "BBDMO0rbFWzw8PZpoJNSxjhgDFdzlSrOh7XXDcoPTXYQR9z-50hl3Vyy86dmQKQ8qvgHP0iO4gtdhbix0w-B8q";
 
 const popover = document.getElementById("eventRemindPopover");
 const pickView = document.getElementById("remindPickView");
