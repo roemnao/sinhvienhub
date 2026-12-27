@@ -38,10 +38,8 @@ document.getElementById("postForm").onsubmit = async function (e) {
     const isSaved = await saveEvents({
         ...data,
         link: data.link || null,
-        date: new Date(data.start).toLocaleString("vi-VN"),
         start: new Date(data.start).toISOString(),
-        end: new Date(data.end).toISOString(),
-        status: checkEventStatus(data)
+        end: new Date(data.end).toISOString()
     });
 
     e.submitter.disabled = false;
