@@ -1,4 +1,4 @@
-const VAPID_PUBLIC_KEY = "BBDMO0rbFWzw8PZpoJNSxjhgDFdzlSrOh7XXDcoPTXYQR9z-50hl3Vyy86dmQKQ8qvgHP0iO4gtdhbix0w-B8q";
+const VAPID_PUBLIC_KEY = "BBDMO0rbFWzw8PZpoJNSxjhgDFdzlSrOh7XXDcoPTXYQR9z-50hl3Vyy86dmQKQ8qvgHP0iO4gtdhbix0w-B8qI";
 
 let allEvents = [];
 let savedSet = new Set();
