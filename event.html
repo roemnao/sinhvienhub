@@ -145,9 +145,55 @@
         </div>
     </div>
 
+    <button class="fab" id="openPost" type="button" title="Đăng bài" aria-label="Đăng bài" hidden>+</button>
+
+    <dialog class="modal" id="postDialog">
+        <form class="modal__card postCard" id="postForm">
+            <h2 class="modal__title">Đăng bài</h2>
+            <label class="infoGrid__field">
+                <span class="infoGrid__label">Tên sự kiện</span>
+                <span class="input"><input class="input__control" name="title" type="text" required></span>
+            </label>
+            <label class="infoGrid__field">
+                <span class="infoGrid__label">Loại sự kiện</span>
+                <span class="input"><select class="input__control" name="classify" required><option>Học Thuật</option><option>Học Bổng</option><option>Học Phí</option></select></span>
+            </label>
+            <label class="infoGrid__field">
+                <span class="infoGrid__label">Ban tổ chức</span>
+                <span class="input"><input class="input__control" name="organizers" type="text" value="BCN" required></span>
+            </label>
+            <label class="infoGrid__field">
+                <span class="infoGrid__label">Thời gian bắt đầu</span>
+                <span class="input"><input class="input__control" name="start" type="datetime-local" required></span>
+            </label>
+            <label class="infoGrid__field">
+                <span class="infoGrid__label">Thời gian kết thúc</span>
+                <span class="input"><input class="input__control" name="end" type="datetime-local" required></span>
+            </label>
+            <label class="infoGrid__field">
+                <span class="infoGrid__label">Địa điểm</span>
+                <span class="input"><input class="input__control" name="venue" type="text" required></span>
+            </label>
+            <label class="infoGrid__field">
+                <span class="infoGrid__label">Mô tả</span>
+                <span class="input"><input class="input__control" name="disc" type="text"></span>
+            </label>
+            <label class="infoGrid__field">
+                <span class="infoGrid__label">Link</span>
+                <span class="input"><input class="input__control" name="link" type="url" placeholder="https://"></span>
+            </label>
+            <p class="postAlert" id="postAlert"></p>
+            <div class="modal__actions">
+                <button class="button--outline" type="button" id="postCancel">Hủy</button>
+                <button class="button--light" type="submit" id="postSubmit">Đăng</button>
+            </div>
+        </form>
+    </dialog>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/database.js"></script>
     <script src="js/main.js"></script>
     <script src="js/event.js"></script>
+    <script src="js/post.js"></script>
 </body>
 </html>
