@@ -70,18 +70,18 @@
                     <div class="infoGrid">
                         <div class="infoGrid__field">
                             <label class="infoGrid__label" for="fullname">Họ và tên</label>
-                            <div class="input"><input class="input__control" id="fullname" type="text" placeholder="Nhập họ và tên"></div>
+                            <div class="input"><input class="input__control" id="fullname" type="text" placeholder="Nhập họ và tên" required></div>
                         </div>
                         <div class="infoGrid__field">
                             <label class="infoGrid__label" for="email">Email</label>
                             <div class="input">
-                                <input class="input__control" id="email" type="email" placeholder="Nhập email">
+                                <input class="input__control" id="email" type="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" placeholder="Nhập email" required>
                             </div>
                         </div>
                         <div class="infoGrid__field">
                             <label class="infoGrid__label" for="mssv">Mã số sinh viên</label>
                             <div class="input">
-                                <input class="input__control" id="mssv" type="text" placeholder="Nhập mã số sinh viên">
+                                <input class="input__control" id="mssv" type="number" placeholder="Nhập mã số sinh viên" required>
                             </div>
                         </div>
                         

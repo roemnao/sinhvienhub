@@ -27,12 +27,15 @@ async function loadweb(){
     }
 
     document.getElementById("fullname").onchange = function(){
+        if (!this.reportValidity()) return;
         saveUserData({fullname: this.value});
     }
     document.getElementById("email").onchange = function(){
+        if (!this.reportValidity()) return;
         saveUserData({email: this.value});
     }
     document.getElementById("mssv").onchange = function(){
+        if (!this.reportValidity()) return;
         const mssv = Number(this.value);
         saveUserData({mssv: this.value.trim() && !Number.isNaN(mssv) ? mssv : null});
     }

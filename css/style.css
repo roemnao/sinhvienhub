@@ -1849,3 +1849,59 @@ img {
         content: "";
     }
 }
+
+.fab {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    z-index: 900;
+    width: 56px;
+    height: 56px;
+    border: 0;
+    border-radius: 50%;
+    background: #f5f6f8;
+    color: #111214;
+    font-size: 30px;
+    line-height: 1;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+}
+
+.fab[hidden] {
+    display: none;
+}
+
+.postCard {
+    width: 440px;
+    max-height: 85vh;
+    overflow-y: auto;
+    gap: 12px;
+    color-scheme: dark;
+}
+
+.postCard .input {
+    flex-shrink: 0;
+}
+
+.postCard select option {
+    background: #111214;
+}
+
+.postAlert {
+    font-size: 13px;
+    color: #ff8b8b;
+}
+
+.postAlert:empty {
+    display: none;
+}
+
+.fieldAlert {
+    margin: 4px 0 8px;
+    font-size: 13px;
+    color: #ff8b8b;
+}
+
+.fieldAlert + .form__label {
+    margin-top: 12px;
+}

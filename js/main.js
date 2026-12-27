@@ -199,7 +199,7 @@ function checkEventStatus(event){
     else if (new Date(event.end) > Date.now()) return "ongoing";
     else return "ended";
 }
-//eventCard eventCard--mini eventCard--featured
+//eventCard evenCard--mini eventCard--featured eventCard--saved
 function createEventCard(role = "", events = [], count = 0, outID = "") {
     document.getElementById(outID).replaceChildren();
     for(let i = 0; i < count; i++){
@@ -286,3 +286,19 @@ async function loadweb(){
 }
 
 loadweb();
+
+
+document.addEventListener("invalid", function (e) {
+    e.preventDefault();
+    const input = e.target;
+    const box = input.closest(".field, .input") || input;
+    if (!box.nextElementSibling?.matches(".fieldAlert")) box.insertAdjacentHTML("afterend", '<p class="fieldAlert"></p>');
+    box.nextElementSibling.textContent = input.validity.valueMissing ? "Vui lòng nhập thông tin này"
+        : input.type === "email" ? "Email không đúng định dạng"
+        : "Giá trị không hợp lệ";
+}, true);
+
+document.addEventListener("input", function (e) {
+    const next = (e.target.closest(".field, .input") || e.target).nextElementSibling;
+    if (next?.matches(".fieldAlert")) next.remove();
+});

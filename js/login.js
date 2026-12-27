@@ -73,6 +73,10 @@ document.getElementById("signupForm").onsubmit = async function(e) {
         }
         return;
     }
+    else if (result.data.user?.identities?.length == 0) {
+        signupAlert.textContent = "*Email này đã được đăng ký, hãy đăng nhập hoặc dùng Quên mật khẩu*";
+        return;
+    }
     else {
         signupAlert.style.color = "#8bffb0";
         signupAlert.textContent = "Đăng ký thành công! Hãy kiểm tra email để xác nhận tài khoản.";
