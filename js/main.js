@@ -199,7 +199,6 @@ function checkEventStatus(event){
     else if (new Date(event.end) > Date.now()) return "ongoing";
     else return "ended";
 }
-//eventCard eventCard--mini eventCard--featured
 function createEventCard(role = "", events = [], count = 0, outID = "") {
     document.getElementById(outID).replaceChildren();
     for(let i = 0; i < count; i++){
@@ -286,3 +285,15 @@ async function loadweb(){
 }
 
 loadweb();
+
+
+document.addEventListener("invalid", function (e) {
+    const input = e.target;
+    input.setCustomValidity("");
+    if (input.validity.valueMissing) input.setCustomValidity("Vui lòng nhập thông tin này");
+    else if (input.type === "email" && (input.validity.typeMismatch || input.validity.patternMismatch)) input.setCustomValidity("Email không đúng định dạng");
+}, true);
+
+document.addEventListener("input", function (e) {
+    if (e.target.setCustomValidity) e.target.setCustomValidity("");
+});
