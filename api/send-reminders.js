@@ -36,7 +36,7 @@ module.exports = async (req, res) => {
             const payload = JSON.stringify({
                 title: "🔔 Sắp tới giờ sự kiện rồi!",
                 body: `"${item.event_title}" sắp bắt đầu — bấm để xem chi tiết nhé.`,
-                url: `/detail?id=${item.event_id}`
+                url: "/event"
             });
 
             try {
