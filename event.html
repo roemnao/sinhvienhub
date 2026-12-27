@@ -148,19 +148,19 @@
     <button class="fab" id="openPost" type="button" title="Đăng bài" aria-label="Đăng bài" hidden>+</button>
 
     <dialog class="modal" id="postDialog">
-        <form class="modal__card postCard" id="postForm">
+        <form class="modal__card postCard" id="postForm" novalidate>
             <h2 class="modal__title">Đăng bài</h2>
             <label class="infoGrid__field">
                 <span class="infoGrid__label">Tên sự kiện</span>
-                <span class="input"><input class="input__control" name="title" type="text" required></span>
+                <span class="input"><input class="input__control" name="title" type="text" placeholder="Nhập tên sự kiện" required></span>
             </label>
             <label class="infoGrid__field">
                 <span class="infoGrid__label">Loại sự kiện</span>
-                <span class="input"><select class="input__control" name="classify" required><option>Học Thuật</option><option>Học Bổng</option><option>Học Phí</option></select></span>
+                <span class="input"><select class="input__control" name="classify" required><option value="" disabled selected>Chọn loại sự kiện</option><option>Học Thuật</option><option>Học Bổng</option><option>Học Phí</option></select></span>
             </label>
             <label class="infoGrid__field">
-                <span class="infoGrid__label">Ban tổ chức</span>
-                <span class="input"><input class="input__control" name="organizers" type="text" value="BCN" required></span>
+                <span class="infoGrid__label">Bên tổ chức</span>
+                <span class="input"><input class="input__control" name="organizers" type="text" placeholder="Nhập tên bên tổ chức" required></span>
             </label>
             <label class="infoGrid__field">
                 <span class="infoGrid__label">Thời gian bắt đầu</span>
@@ -172,15 +172,15 @@
             </label>
             <label class="infoGrid__field">
                 <span class="infoGrid__label">Địa điểm</span>
-                <span class="input"><input class="input__control" name="venue" type="text" required></span>
+                <span class="input"><input class="input__control" name="venue" type="text" placeholder="Nhập địa điểm" required></span>
             </label>
             <label class="infoGrid__field">
                 <span class="infoGrid__label">Mô tả</span>
-                <span class="input"><input class="input__control" name="disc" type="text"></span>
+                <span class="input"><input class="input__control" name="disc" type="text" placeholder="Nhập mô tả ngắn"></span>
             </label>
             <label class="infoGrid__field">
                 <span class="infoGrid__label">Link</span>
-                <span class="input"><input class="input__control" name="link" type="url" placeholder="https://"></span>
+                <span class="input"><input class="input__control" name="link" type="url" placeholder="Dán đường link (không bắt buộc)"></span>
             </label>
             <p class="postAlert" id="postAlert"></p>
             <div class="modal__actions">

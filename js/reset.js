@@ -2,6 +2,10 @@ const resetAlert = document.getElementById("resetAlert");
 loadEvents().then(function(events){
     createEventCard("eventCard--mini", events, 2, "events");
 });
+
+db.auth.getSession().then(async function(result) {
+    if (!result.data.session) location.href = "index.html";
+});
 document.getElementById("resetForm").onsubmit = async function(e) {
     e.preventDefault();
     const newPassword = document.getElementById("newPassword").value;
@@ -21,7 +25,7 @@ document.getElementById("resetForm").onsubmit = async function(e) {
 
     const result = await db.auth.updateUser({ password: newPassword });
     if (result.error) {
-        if(result.error.includes("Auth")) resetAlert.textContent = "*Không tìm thấy người dùng*";
+        if(result.error.message.includes("Auth")) resetAlert.textContent = "*Không tìm thấy người dùng*";
         else resetAlert.textContent = "*" + result.error.message + "*";
         return;
     }

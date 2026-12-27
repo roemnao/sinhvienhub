@@ -199,6 +199,7 @@ function checkEventStatus(event){
     else if (new Date(event.end) > Date.now()) return "ongoing";
     else return "ended";
 }
+//eventCard evenCard--mini eventCard--featured eventCard--saved
 function createEventCard(role = "", events = [], count = 0, outID = "") {
     document.getElementById(outID).replaceChildren();
     for(let i = 0; i < count; i++){
@@ -260,11 +261,11 @@ async function initProfile() {
     return defaultUser;
 }
 async function loadweb(){
-    // if (!(location.pathname == "/" || location.pathname.endsWith("/index") || location.pathname.endsWith("/index.html") || location.pathname.endsWith("/reset") || location.pathname.endsWith("/reset.html"))) {
-    //     db.auth.getSession().then(function(result) {
-    //         if (!result.data.session) location.href = "/";
-    //     });
-    // }
+    if (!(location.pathname == "/" || location.pathname.endsWith("/index") || location.pathname.endsWith("/index.html") || location.pathname.endsWith("/reset") || location.pathname.endsWith("/reset.html"))) {
+        db.auth.getSession().then(function(result) {
+            if (!result.data.session) location.href = "/";
+        });
+    }
 
     const logout = document.getElementById("logout");
     if (logout) {
@@ -288,12 +289,16 @@ loadweb();
 
 
 document.addEventListener("invalid", function (e) {
+    e.preventDefault();
     const input = e.target;
-    input.setCustomValidity("");
-    if (input.validity.valueMissing) input.setCustomValidity("Vui lòng nhập thông tin này");
-    else if (input.type === "email" && (input.validity.typeMismatch || input.validity.patternMismatch)) input.setCustomValidity("Email không đúng định dạng");
+    const box = input.closest(".field, .input") || input;
+    if (!box.nextElementSibling?.matches(".fieldAlert")) box.insertAdjacentHTML("afterend", '<p class="fieldAlert"></p>');
+    box.nextElementSibling.textContent = input.validity.valueMissing ? "Vui lòng nhập thông tin này"
+        : input.type === "email" ? "Email không đúng định dạng"
+        : "Giá trị không hợp lệ";
 }, true);
 
 document.addEventListener("input", function (e) {
-    if (e.target.setCustomValidity) e.target.setCustomValidity("");
+    const next = (e.target.closest(".field, .input") || e.target).nextElementSibling;
+    if (next?.matches(".fieldAlert")) next.remove();
 });

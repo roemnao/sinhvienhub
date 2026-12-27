@@ -1,57 +1,50 @@
-const postDialog = document.getElementById("postDialog");
-const postForm = document.getElementById("postForm");
-const postAlert = document.getElementById("postAlert");
-const postSubmit = document.getElementById("postSubmit");
-const openPost = document.getElementById("openPost");
-
 loadUserData().then(user => {
-    openPost.hidden = user?.role !== "admin";
+    document.getElementById("openPost").hidden = 0;//user?.role !== "admin";
 });
 
-openPost.onclick = function () {
-    postAlert.textContent = "";
-    postDialog.showModal();
+document.getElementById("openPost").onclick = function () {
+    document.getElementById("postAlert").textContent = "";
+    document.getElementById("postDialog").showModal();
 };
 
 document.getElementById("postCancel").onclick = function () {
-    postDialog.close();
+    this.closest("dialog").close();
 };
 
-postForm.onsubmit = async function (e) {
+document.getElementById("postForm").onsubmit = async function (e) {
     e.preventDefault();
-    const field = name => postForm.elements[name].value.trim();
-    const start = new Date(field("start"));
-    const end = new Date(field("end"));
+    const data = Object.fromEntries([...new FormData(this)].map(([key, value]) => [key, value.trim()])); 
 
-    if (!field("title") || !field("venue") || !field("organizers")) {
-        postAlert.textContent = "Vui lòng nhập đầy đủ thông tin";
+    const invalid = this.querySelector("input:invalid, select:invalid");
+
+    if (invalid) {
+        const label = invalid.closest("label").querySelector(".infoGrid__label").textContent;
+        document.getElementById("postAlert").textContent = invalid.validity.valueMissing ? `Vui lòng nhập ${label.toLowerCase()}` : `${label} không hợp lệ`;
+        invalid.focus();
         return;
     }
-    if (end <= start) {
-        postAlert.textContent = "Giờ kết thúc phải sau giờ bắt đầu";
+    if (!data.title || !data.venue || !data.organizers) {
+        document.getElementById("postAlert").textContent = "Vui lòng nhập đầy đủ thông tin";
+        return;
+    }
+    if (new Date(data.end) <= new Date(data.start)) {
+        document.getElementById("postAlert").textContent = "Giờ kết thúc phải sau giờ bắt đầu";
         return;
     }
 
-    postAlert.textContent = "";
-    postSubmit.disabled = true;
+    document.getElementById("postAlert").textContent = "";
+    e.submitter.disabled = true;
 
-    const ok = await saveEvents({
-        title: field("title"),
-        classify: field("classify"),
-        organizers: field("organizers"),
-        venue: field("venue"),
-        disc: field("disc"),
-        link: field("link") || null,
-        date: start.toLocaleString("vi-VN"),
-        start: start.toISOString(),
-        end: end.toISOString(),
-        status: checkEventStatus({ start, end })
+    const isSaved = await saveEvents({
+        ...data,
+        link: data.link || null,
+        date: new Date(data.start).toLocaleString("vi-VN"),
+        start: new Date(data.start).toISOString(),
+        end: new Date(data.end).toISOString(),
+        status: checkEventStatus(data)
     });
 
-    postSubmit.disabled = false;
-    if (!ok) {
-        postAlert.textContent = "Không đăng được bài, vui lòng thử lại";
-        return;
-    }
-    location.reload();
+    e.submitter.disabled = false;
+    if (isSaved) location.reload();
+    else document.getElementById("postAlert").textContent = "Không đăng được bài, vui lòng thử lại";
 };

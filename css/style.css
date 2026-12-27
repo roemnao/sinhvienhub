@@ -1895,3 +1895,13 @@ img {
 .postAlert:empty {
     display: none;
 }
+
+.fieldAlert {
+    margin: 4px 0 8px;
+    font-size: 13px;
+    color: #ff8b8b;
+}
+
+.fieldAlert + .form__label {
+    margin-top: 12px;
+}
