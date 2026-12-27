@@ -1,5 +1,5 @@
 loadUserData().then(user => {
-    document.getElementById("openPost").hidden = 0;//user?.role !== "admin";
+    document.getElementById("openPost").hidden = user?.role != "admin";
 });
 
 document.getElementById("openPost").onclick = function () {
