@@ -37,7 +37,7 @@ document.getElementById("postForm").onsubmit = async function (e) {
 
     const isSaved = await saveEvents({
         ...data,
-        link: data.link || null,
+        link: data.link,
         start: new Date(data.start).toISOString(),
         end: new Date(data.end).toISOString()
     });
