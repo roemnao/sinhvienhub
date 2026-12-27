@@ -34,8 +34,8 @@ module.exports = async (req, res) => {
 
         for (const item of reminders) {
             const payload = JSON.stringify({
-                title: "svhub · Nhắc sự kiện",
-                body: `Sự kiện "${item.event_title}" sắp diễn ra!`,
+                title: "🔔 Sắp tới giờ sự kiện rồi!",
+                body: `"${item.event_title}" sắp bắt đầu — bấm để xem chi tiết nhé.`,
                 url: `/detail?id=${item.event_id}`
             });
 
