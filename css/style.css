@@ -1905,3 +1905,14 @@ img {
 .fieldAlert + .form__label {
     margin-top: 12px;
 }
+
+.input--area {
+    height: auto;
+    padding: 10px 14px;
+}
+
+.input--area textarea {
+    font-family: inherit;
+    line-height: 20px;
+    resize: vertical;
+}
